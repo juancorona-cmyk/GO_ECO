@@ -140,11 +140,11 @@
   --fw-label    : 600;
 
   /* ── Escala Display ── */
-  --fs-display-xl : clamp(4.5rem,  10vw,  9rem);
-  --fs-display-lg : clamp(3.2rem,   6vw,  7rem);
-  --fs-display-md : clamp(2rem,   3.2vw,  3.5rem);
-  --fs-display-sm : clamp(1.6rem,  2.4vw,  2.6rem);
-  --fs-display-xs : clamp(1.2rem,  1.8vw,  1.8rem);
+  --fs-display-xl : clamp(6rem,  14vw,  12rem);
+  --fs-display-lg : clamp(4.5rem,  10vw,  9rem);
+  --fs-display-md : clamp(3rem,   6vw,  6rem);
+  --fs-display-sm : clamp(2.2rem,  4vw,  4rem);
+  --fs-display-xs : clamp(1.6rem,  2.5vw,  2.5rem);
 
   /* ── Escala Subtítulo ── */
   --fs-subtitle-lg : clamp(1.4rem,  2.2vw, 2rem);
@@ -152,11 +152,11 @@
   --fs-subtitle-sm : clamp(0.95rem, 1.2vw, 1.15rem);
 
   /* ── Escala Body ── */
-  --fs-body-xl : clamp(1rem,    1.4vw,  1.2rem);
-  --fs-body-lg : clamp(0.95rem, 1.1vw,  1.05rem);
-  --fs-body-md : clamp(0.85rem, 0.95vw, 0.95rem);
-  --fs-body-sm : clamp(0.75rem, 0.85vw, 0.82rem);
-  --fs-body-xs : clamp(0.65rem, 0.75vw, 0.72rem);
+  --fs-body-xl : clamp(1.25rem, 1.8vw, 1.5rem);
+  --fs-body-lg : clamp(1.15rem, 1.5vw, 1.3rem);
+  --fs-body-md : clamp(1.05rem, 1.2vw, 1.15rem);
+  --fs-body-sm : clamp(0.95rem, 1vw, 1rem);
+  --fs-body-xs : clamp(0.85rem, 0.9vw, 0.9rem);
 
   /* ── Line-heights ── */
   --lh-display    : 0.9;

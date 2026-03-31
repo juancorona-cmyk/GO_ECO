@@ -7,10 +7,12 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { DownloadReportButton } from './ReportGenerator';
 import RecruitmentTab from './RecruitmentTab';
+import EmpresasTab from './EmpresasTab';
 
 // ── Roles ──────────────────────────────────────────────────────────────────────
 const ROLES = [
-  { password: 'JCADMIN2847',   name: 'Admin',        color: '#E8521A', tabs: ['overview','activity','products','keywords','messages','distribuidores','recruitment','ai'], canDownload: true  },
+  { password: 'GOSUPER2026',  name: 'SuperAdmin',   color: '#A855F7', tabs: ['empresas','overview','activity','products','keywords','messages','distribuidores','recruitment','ai'], canDownload: true, isSuperAdmin: true },
+  { password: 'JCADMIN2847', name: 'Admin',        color: '#E8521A', tabs: ['overview','activity','products','keywords','messages','distribuidores','recruitment','ai'], canDownload: true  },
   { password: 'RH5931',      name: 'RH',           color: '#8B5CF6', tabs: ['recruitment'],                                                                             canDownload: false },
   { password: 'Dist7462',    name: 'Distribuidor', color: '#22C55E', tabs: ['distribuidores'],                                                                          canDownload: false },
 ];
@@ -484,8 +486,10 @@ function Login({ onLogin }) {
         {ROLES.map(r => (
           <div key={r.name} style={{ display:'flex', alignItems:'center', gap:8, padding:'3px 0' }}>
             <span style={{ width:6, height:6, borderRadius:'50%', background:r.color, flexShrink:0 }}/>
-            <span style={{ color:r.color, fontSize:10, fontFamily:T.mono, fontWeight:500, width:62 }}>{r.name}</span>
-            <span style={{ color:C.textDim, fontSize:10, fontFamily:T.sans }}>{r.canDownload ? 'Acceso total + reportes' : `Solo ${r.tabs.join(', ')}`}</span>
+            <span style={{ color:r.color, fontSize:10, fontFamily:T.mono, fontWeight:500, width:76 }}>{r.name}</span>
+            <span style={{ color:C.textDim, fontSize:10, fontFamily:T.sans }}>
+              {r.isSuperAdmin ? 'Acceso total + gestión de empresas' : r.canDownload ? 'Acceso total + reportes' : `Solo ${r.tabs.join(', ')}`}
+            </span>
           </div>
         ))}
       </div>
@@ -628,6 +632,7 @@ function Dash({ onClose, role }) {
 
   // ── Definición de tabs visibles según rol ──
   const ALL_TABS = [
+    { id:'empresas',       label:'🏢 Empresas' },
     { id:'overview',       label:'Resumen' },
     { id:'activity',       label:'Actividad' },
     { id:'products',       label:'Productos' },
@@ -919,6 +924,11 @@ function Dash({ onClose, role }) {
               )}
             </div>
           </div>
+        )}
+
+        {/* EMPRESAS — solo SuperAdmin */}
+        {tab==='empresas' && canSee('empresas') && (
+          <div key="emp"><EmpresasTab/></div>
         )}
 
         {/* RECRUITMENT */}

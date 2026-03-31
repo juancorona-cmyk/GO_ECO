@@ -13,7 +13,8 @@ export const zh = {
     company: '公司介绍',
     social: '社会影响',
     distributor: '经销商',
-    contact: '联系我们'
+    contact: '联系我们',
+    login: '登录'
   },
 
   // =================================================

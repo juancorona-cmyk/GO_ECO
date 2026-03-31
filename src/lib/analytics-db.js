@@ -1,13 +1,11 @@
 import { createClient } from '@libsql/client';
 
-// Leer las claves de tu archivo .env
 const url = process.env.TURSO_DATABASE_URL || import.meta.env.TURSO_DATABASE_URL;
 const authToken = process.env.TURSO_AUTH_TOKEN || import.meta.env.TURSO_AUTH_TOKEN;
 
 const db = createClient({ url, authToken });
 let isInitialized = false;
 
-// Esta función asegura que las tablas existan antes de guardar o leer algo
 async function ensureInit() {
   if (isInitialized) return;
   

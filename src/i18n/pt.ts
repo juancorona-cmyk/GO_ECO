@@ -13,7 +13,8 @@ export const pt = {
     company: 'A Empresa',
     social: 'Impacto Social',
     distributor: 'Distribuidor',
-    contact: 'Contato'
+    contact: 'Contato',
+    login: 'Iniciar Sessão'
   },
 
   // =================================================

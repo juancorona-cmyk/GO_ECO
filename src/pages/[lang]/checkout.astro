@@ -1,0 +1,818 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { languages, translations } from "../../i18n";
+
+export function getStaticPaths() {
+  return Object.keys(languages).map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const currentLang = lang && lang in translations ? lang : "es";
+const t = translations[currentLang as keyof typeof translations];
+---
+
+<BaseLayout title={`Checkout | Envío y Pago`} currentLang={currentLang}>
+
+  <script is:inline>
+  (function(g){
+    if(document.getElementById('go-modal-styles'))return;
+    const s=document.createElement('style');
+    s.id='go-modal-styles';
+    s.textContent=`
+      .go-modal-backdrop{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;transition:opacity 220ms ease}
+      .go-modal-backdrop.go-visible{opacity:1}
+      .go-modal{background:#1f2937;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.4);padding:2rem 2rem 1.6rem;width:100%;max-width:420px;text-align:center;transform:scale(.88) translateY(20px);transition:transform 260ms cubic-bezier(.34,1.56,.64,1);position:relative}
+      .go-modal-backdrop.go-visible .go-modal{transform:scale(1) translateY(0)}
+      .go-modal-icon{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.1rem}
+      .go-modal-icon.success{background:#ecfdf5;color:#0b7a31}.go-modal-icon.error{background:#fff1f1;color:#c62828}
+      .go-modal-icon.warning{background:#fffbeb;color:#b45309}.go-modal-icon.info{background:#eff6ff;color:#1d4ed8}
+      .go-modal-icon.confirm{background:#fff7ed;color:#e85d04}
+      .go-modal-title{font-size:1.35rem;font-weight:700;color:#f9fafb;margin:0 0 .5rem;font-family:Arial,sans-serif!important;letter-spacing:normal!important;text-transform:none!important}
+      .go-modal-text{font-size:.97rem;color:#9ca3af;margin:0 0 1.4rem;line-height:1.5;font-family:Arial,sans-serif!important;letter-spacing:normal!important}
+      .go-modal-actions{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
+      .go-modal-btn{padding:.65rem 1.6rem;border-radius:10px;font-size:.95rem;font-weight:600;cursor:pointer;border:none;transition:filter 160ms,transform 100ms;min-width:110px;font-family:Arial,sans-serif!important;letter-spacing:normal!important;text-transform:none!important}
+      .go-modal-btn:hover{filter:brightness(1.08)}.go-modal-btn:active{transform:scale(.97)}
+      .go-modal-btn.primary{background:#e85d04;color:#fff}.go-modal-btn.secondary{background:#374151;color:#e5e7eb}
+      .go-modal-btn.danger{background:#c62828;color:#fff}
+      .go-modal-progress{position:absolute;bottom:0;left:0;height:4px;border-radius:0 0 18px 18px;background:#e85d04;width:100%;transform-origin:left;animation:go-progress linear forwards}
+      @keyframes go-progress{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+
+      /* ── Payment Loading Overlay ── */
+      .pay-loading-overlay{position:fixed;inset:0;z-index:19999;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 280ms ease}
+      .pay-loading-overlay.visible{opacity:1;pointer-events:auto}
+      .pay-loading-box{background:#1a1d2e;border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:2.5rem 3rem;text-align:center;box-shadow:0 32px 80px rgba(0,0,0,.6);min-width:280px;max-width:360px}
+      .pay-loading-ring{width:64px;height:64px;margin:0 auto 1.4rem;position:relative}
+      .pay-loading-ring svg{width:64px;height:64px;animation:pay-ring-rotate 1.4s linear infinite}
+      .pay-loading-ring circle{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:130;stroke-dashoffset:0;animation:pay-ring-dash 1.4s ease-in-out infinite}
+      .pay-loading-ring circle.track{stroke:rgba(255,255,255,.08);animation:none;stroke-dasharray:none}
+      .pay-loading-ring circle.arc{stroke:url(#pay-grad)}
+      @keyframes pay-ring-rotate{to{transform:rotate(360deg)}}
+      @keyframes pay-ring-dash{0%{stroke-dashoffset:130}50%{stroke-dashoffset:32}100%{stroke-dashoffset:130}}
+      .pay-loading-title{font-size:1.1rem;font-weight:800;color:#f9fafb;margin:0 0 .4rem;font-family:Arial,sans-serif!important;letter-spacing:normal!important;text-transform:none!important}
+      .pay-loading-sub{font-size:.82rem;color:#9ca3af;margin:0;font-family:Arial,sans-serif!important;letter-spacing:normal!important;min-height:1.2em;transition:opacity .25s ease}
+      .pay-loading-dots::after{content:'';animation:pay-dots 1.4s steps(4,end) infinite}
+      @keyframes pay-dots{0%,100%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+      .pay-loading-lock{font-size:2rem;margin-bottom:.8rem;animation:pay-lock-pulse 2s ease-in-out infinite}
+      @keyframes pay-lock-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.08);opacity:.85}}
+    `;
+    document.head.appendChild(s);
+    const IC={
+      success:`<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+      error:`<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
+      warning:`<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+      info:`<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`,
+      confirm:`<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
+    };
+    function show(o){
+      return new Promise(function(res){
+        var type=o.type||'info',title=o.title||'',text=o.text||'',
+            ct=o.confirmText||'Aceptar',cct=o.cancelText||'Cancelar',
+            sc=o.showCancel||false,ac=o.autoClose||0;
+        var bd=document.createElement('div');
+        bd.className='go-modal-backdrop';
+        bd.innerHTML='<div class="go-modal" role="dialog" aria-modal="true">'+
+          '<div class="go-modal-icon '+type+'">'+(IC[type]||IC.info)+'</div>'+
+          '<h2 class="go-modal-title">'+title+'</h2>'+
+          (text?'<p class="go-modal-text">'+text+'</p>':'')+
+          '<div class="go-modal-actions">'+
+          (sc?'<button class="go-modal-btn secondary" id="gmc">'+cct+'</button>':'')+
+          '<button class="go-modal-btn '+(type==='error'?'danger':'primary')+'" id="gmok">'+ct+'</button>'+
+          '</div>'+
+          (ac?'<div class="go-modal-progress" style="animation-duration:'+ac+'ms"></div>':'')+
+          '</div>';
+        document.body.appendChild(bd);
+        requestAnimationFrame(function(){bd.classList.add('go-visible');});
+        function close(r){bd.classList.remove('go-visible');setTimeout(function(){bd.remove();},260);res(r);}
+        bd.querySelector('#gmok').addEventListener('click',function(){close(true);});
+        var cc=bd.querySelector('#gmc');
+        if(cc)cc.addEventListener('click',function(){close(false);});
+        function onKey(e){if(e.key==='Escape'){close(false);document.removeEventListener('keydown',onKey);}}
+        document.addEventListener('keydown',onKey);
+        if(ac)setTimeout(function(){close(true);},ac);
+      });
+    }
+
+    /* ── Payment loading overlay ── */
+    var _payOverlay=null;
+    function showPayLoading(title,sub){
+      if(_payOverlay) return;
+      _payOverlay=document.createElement('div');
+      _payOverlay.className='pay-loading-overlay';
+      _payOverlay.innerHTML=
+        '<div class="pay-loading-box">'+
+          '<div class="pay-loading-lock">🔒</div>'+
+          '<svg style="position:absolute;width:0;height:0"><defs><linearGradient id="pay-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fb670b"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs></svg>'+
+          '<div class="pay-loading-ring">'+
+            '<svg viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="arc" cx="32" cy="32" r="27"/></svg>'+
+          '</div>'+
+          '<p class="pay-loading-title">'+(title||'Procesando pago')+'</p>'+
+          '<p class="pay-loading-sub pay-loading-dots" id="pay-sub">'+(sub||'Por favor no cierres esta ventana')+'</p>'+
+        '</div>';
+      document.body.appendChild(_payOverlay);
+      requestAnimationFrame(function(){_payOverlay.classList.add('visible');});
+    }
+    function updatePayLoading(sub){
+      var el=document.getElementById('pay-sub');
+      if(el){el.style.opacity='0';setTimeout(function(){el.textContent=sub||'';el.style.opacity='1';},200);}
+    }
+    function hidePayLoading(){
+      if(!_payOverlay)return;
+      _payOverlay.classList.remove('visible');
+      setTimeout(function(){if(_payOverlay){_payOverlay.remove();_payOverlay=null;}},300);
+    }
+
+    g.Modal={
+      success:function(t,x,o){return show(Object.assign({type:'success',title:t,text:x},o||{}));},
+      error:  function(t,x,o){return show(Object.assign({type:'error',  title:t,text:x},o||{}));},
+      warning:function(t,x,o){return show(Object.assign({type:'warning',title:t,text:x},o||{}));},
+      info:   function(t,x,o){return show(Object.assign({type:'info',   title:t,text:x},o||{}));},
+      confirm:function(t,x,o){return show(Object.assign({type:'confirm',title:t,text:x,showCancel:true},o||{}));},
+      showPayLoading:showPayLoading,
+      updatePayLoading:updatePayLoading,
+      hidePayLoading:hidePayLoading,
+    };
+  })(window);
+  </script>
+
+<main class="checkout-page">
+
+<!-- ════ HEADER ════ -->
+<div class="checkout-header">
+  <a href={`/${currentLang}/carrito`} class="back-link">← Volver al carrito</a>
+  <h1 class="checkout-title">Finalizar Compra</h1>
+  <p class="checkout-subtitle">Selecciona tu dirección de envío, elige el carrier y confirma tu pedido</p>
+</div>
+
+<!-- ════ ALERT ════ -->
+<section id="ck-alert" hidden></section>
+
+<!-- ════ AUTH WALL ════ -->
+<section id="ck-auth" hidden>
+  <p>Necesitas iniciar sesión para continuar.</p>
+  <a href={`/${currentLang}/login`} class="ck-link-btn">Iniciar sesión</a>
+</section>
+
+<!-- ════ EMPTY CART ════ -->
+<section id="ck-empty" hidden>
+  <div class="empty-state">
+    <span class="empty-icon">🛒</span>
+    <p>Tu carrito está vacío</p>
+    <a href={`/${currentLang}/productos`} class="ck-link-btn">Ver productos</a>
+  </div>
+</section>
+
+<!-- ════ LOADING ════ -->
+<section id="ck-loading">
+  <div class="loading-spinner">
+    <div class="spinner"></div>
+    <p>Consultando tarifas de envío con FedEx, DHL, Estafeta…</p>
+  </div>
+</section>
+
+<!-- ════ CHECKOUT CONTENT ════ -->
+<section id="ck-content" hidden>
+  <div class="checkout-grid">
+
+    <!-- ──── COLUMNA IZQUIERDA ──── -->
+    <div class="checkout-left">
+
+      <!-- ── STEP 1: Dirección ── -->
+      <div class="ck-step" id="step-address">
+        <div class="step-header">
+          <span class="step-number">1</span>
+          <h2>Dirección de Envío</h2>
+        </div>
+        <div class="step-body">
+          <div id="address-list" class="address-cards"></div>
+          <button type="button" id="btn-change-address" class="btn-outline" hidden>
+            Cambiar dirección y recotizar
+          </button>
+        </div>
+      </div>
+
+      <!-- ── STEP 2: Opciones de Envío ── -->
+      <div class="ck-step" id="step-shipping">
+        <div class="step-header">
+          <span class="step-number">2</span>
+          <h2>Método de Envío</h2>
+        </div>
+        <div class="step-body">
+          <div id="shipping-options" class="shipping-options"></div>
+          <div id="shipping-error" class="shipping-error" hidden></div>
+          <p class="powered-by">Tarifas en tiempo real vía <strong>Envia.com</strong> — FedEx · DHL · Estafeta</p>
+        </div>
+      </div>
+
+      <!-- ── STEP 3: Método de Pago ── -->
+      <div class="ck-step" id="step-payment">
+        <div class="step-header">
+          <span class="step-number">3</span>
+          <h2>Método de Pago</h2>
+        </div>
+        <div class="step-body">
+          <div id="cards-list" class="cards-list"></div>
+          <p id="cards-help" class="checkout-help" hidden></p>
+        </div>
+      </div>
+
+      <!-- ── Notas del cliente ── -->
+      <div class="ck-step">
+        <div class="step-header">
+          <span class="step-number">✎</span>
+          <h2>Notas del pedido <span class="optional">(opcional)</span></h2>
+        </div>
+        <div class="step-body">
+          <textarea id="order-notes" rows="2" placeholder="Instrucciones especiales de entrega, referencia del domicilio, etc."></textarea>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ──── COLUMNA DERECHA: RESUMEN ──── -->
+    <div class="checkout-right">
+      <div class="order-summary-card">
+        <h2>Resumen del Pedido</h2>
+        <div id="summary-items-list" class="summary-items"></div>
+        <div class="summary-divider"></div>
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <strong id="sum-subtotal">$0.00</strong>
+        </div>
+        <div class="summary-line" id="sum-shipping-row">
+          <span>Envío <small id="sum-carrier-name"></small></span>
+          <strong id="sum-shipping">—</strong>
+        </div>
+        <div class="summary-line free-shipping-banner" id="free-shipping-banner" hidden>
+          <span>🎉 ¡Envío estándar GRATIS en compras +$2,500!</span>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-line total">
+          <span>Total a pagar</span>
+          <strong id="sum-total">$0.00</strong>
+        </div>
+        <button id="btn-pay" type="button" class="btn-pay" disabled>
+          🔒 Confirmar y Pagar
+        </button>
+        <div class="security-badges">
+          <span>🔒 Pago seguro</span>
+          <span>📦 Envío rastreable</span>
+          <span>✓ Garantía de entrega</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════ ORDER SUCCESS ════ -->
+<section id="ck-success" hidden>
+  <div class="success-state">
+    <div class="success-icon-wrap">
+      <span class="success-checkmark">✓</span>
+    </div>
+    <h2>¡Pedido Confirmado!</h2>
+    <p id="success-order-number"></p>
+    <p id="success-total"></p>
+    <p id="success-shipping-info"></p>
+    <a href={`/${currentLang}/mi-cuenta`} class="ck-link-btn">Ver mis pedidos</a>
+    <a href={`/${currentLang}/productos`} class="btn-outline" style="margin-top:8px;">Seguir comprando</a>
+  </div>
+</section>
+
+</main>
+
+<script src="https://js.stripe.com/v3/"></script>
+
+<script is:inline define:vars={{ currentLang }}>
+(function(){
+
+const $ = (id) => document.getElementById(id);
+const alertEl        = $("ck-alert");
+const authEl         = $("ck-auth");
+const emptyEl        = $("ck-empty");
+const loadingEl      = $("ck-loading");
+const contentEl      = $("ck-content");
+const successEl      = $("ck-success");
+const sumSubtotal    = $("sum-subtotal");
+const sumShipping    = $("sum-shipping");
+const sumCarrierName = $("sum-carrier-name");
+const sumTotal       = $("sum-total");
+const sumItemsList   = $("summary-items-list");
+const freeShipBanner = $("free-shipping-banner");
+const addressList    = $("address-list");
+const shippingOptions= $("shipping-options");
+const shippingError  = $("shipping-error");
+const cardsList      = $("cards-list");
+const cardsHelp      = $("cards-help");
+const btnChangeAddr  = $("btn-change-address");
+const btnPay         = $("btn-pay");
+const orderNotes     = $("order-notes");
+
+let checkoutData           = null;
+let cardsData              = [];
+let selectedAddr           = null;
+let selectedShip           = null;
+let selectedCardId         = null;
+let pendingPaymentIntentId = null;
+let pendingOrderNumber     = null;
+
+const STRIPE_PK = "pk_test_51TC55cLtwhwZjAzTH3UBqDJojHEqhcpNeVsmxYtszfKbZbeVz15zLvPdJPPm74SUs7buD7lw4bHk15wFRXYYZwUZ00SYAakt1s";
+let stripe = null;
+
+function getStripe() {
+  return new Promise((resolve, reject) => {
+    if (stripe) { resolve(stripe); return; }
+    if (typeof Stripe !== "undefined") { stripe = Stripe(STRIPE_PK); resolve(stripe); return; }
+    const script = document.querySelector('script[src*="stripe"]');
+    if (!script) { reject(new Error("Script de Stripe no encontrado")); return; }
+    script.addEventListener("load",  () => { stripe = Stripe(STRIPE_PK); resolve(stripe); });
+    script.addEventListener("error", () => reject(new Error("Stripe no pudo cargar")));
+  });
+}
+
+const fmt = (v) => `$${Number(v||0).toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2})} MXN`;
+
+function showStatus(message, ok=false) {
+  if(ok) Modal.success('¡Listo!', message, { autoClose: 2500 });
+  else   Modal.error('Error', message);
+}
+
+function showSection(section) {
+  [authEl, emptyEl, loadingEl, contentEl, successEl].forEach(s => { if (s) s.hidden = true; });
+  if (section) section.hidden = false;
+}
+
+async function checkAuth() {
+  const res = await fetch("/api/me", { credentials: "include" });
+  if (!res.ok) return false;
+  const d = await res.json().catch(() => ({}));
+  return Boolean(d.success && d.user);
+}
+
+async function loadCards() {
+  try {
+    const res = await fetch("/api/tarjetas", { credentials: "include" });
+    const d   = await res.json().catch(() => ({}));
+    cardsData = d.success && Array.isArray(d.tarjetas) ? d.tarjetas : [];
+  } catch { cardsData = []; }
+  renderCards();
+}
+
+async function fetchRates(direccionId) {
+  showSection(loadingEl);
+  try {
+    const body = direccionId ? { direccionId } : {};
+    const res  = await fetch("/api/envio/cotizar", {
+      method: "POST", credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    if (res.status === 401) { showSection(authEl); return; }
+    const d = await res.json().catch(() => ({}));
+    if (!res.ok || !d.success) { showStatus(d.error || "Error al obtener cotización"); showSection(emptyEl); return; }
+    if (!d.items || !d.items.length) { showSection(emptyEl); return; }
+    checkoutData = d;
+    selectedAddr = d.direccionSeleccionada ? String(d.direccionSeleccionada) : null;
+    selectedShip = null;
+    showSection(contentEl);
+    renderAll();
+  } catch(err) {
+    console.error("[fetchRates]", err);
+    showStatus("Error de conexión al consultar tarifas");
+    showSection(emptyEl);
+  }
+}
+
+function renderAll() {
+  renderAddresses();
+  renderShipping();
+  renderSummaryItems();
+  updateSummaryTotals();
+  updatePayButton();
+}
+
+function renderAddresses() {
+  if (!addressList || !checkoutData) return;
+  addressList.innerHTML = "";
+  const dirs = checkoutData.direcciones || [];
+  if (btnChangeAddr) btnChangeAddr.hidden = dirs.length <= 1;
+
+  if (!selectedAddr && dirs.length)
+    selectedAddr = String(checkoutData.direccionSeleccionada || dirs[0].id);
+
+  dirs.forEach(dir => {
+    const id   = String(dir.id);
+    const card = document.createElement("label");
+    card.className = `addr-card${id === selectedAddr ? " selected" : ""}`;
+    card.innerHTML = `
+      <input type="radio" name="address" value="${id}" ${id === selectedAddr ? "checked" : ""}>
+      <div class="addr-body">
+        ${dir.nombre ? `<div class="addr-name">${dir.nombre}</div>` : ""}
+        <div class="addr-line">${dir.calle} #${dir.numero}</div>
+        <div class="addr-line">${dir.ciudad}, ${dir.estado} CP ${dir.cp}</div>
+      </div>
+      ${id === selectedAddr ? '<span class="addr-badge">✓ Seleccionada</span>' : ""}
+    `;
+    addressList.appendChild(card);
+  });
+
+  updatePayButton();
+
+  addressList.addEventListener("change", (e) => {
+    if (e.target.name === "address") {
+      const newId = String(e.target.value);
+      if (newId !== selectedAddr) { selectedAddr = newId; fetchRates(newId); }
+    }
+  });
+}
+
+function renderShipping() {
+  if (!shippingOptions || !checkoutData) return;
+  shippingOptions.innerHTML = "";
+  const opciones   = checkoutData.envio?.opciones || [];
+  const envioError = checkoutData.envio?.error;
+
+  if (envioError && !opciones.length) {
+    if (shippingError) { shippingError.hidden = false; shippingError.textContent = envioError; }
+    return;
+  }
+  if (shippingError) shippingError.hidden = true;
+  if (!opciones.length) {
+    shippingOptions.innerHTML = `<p class="no-options">No se encontraron opciones de envío para esta dirección.</p>`;
+    return;
+  }
+
+  if (!selectedShip) selectedShip = String(opciones[0].id);
+
+  opciones.forEach((op, idx) => {
+    const card       = document.createElement("label");
+    const isSelected = String(op.id) === selectedShip;
+    card.className   = `ship-card${isSelected ? " selected" : ""}`;
+    card.innerHTML   = `
+      <input type="radio" name="shipping" value="${op.id}" ${isSelected ? "checked" : ""}>
+      <div class="ship-carrier">
+        <span class="ship-icon" style="background:${op.carrierColor}">${op.carrierIcon}</span>
+        <div>
+          <div class="ship-carrier-name">${op.carrierLabel}</div>
+          <div class="ship-service">${op.serviceDescription || op.service}</div>
+        </div>
+      </div>
+      <div class="ship-details">
+        <div class="ship-estimate">${op.deliveryEstimate || (op.deliveryDays ? op.deliveryDays+" días" : "")}</div>
+        ${op.deliveryDate ? `<div class="ship-date">Llega aprox. ${formatDate(op.deliveryDate)}</div>` : ""}
+      </div>
+      <div class="ship-price">
+        ${op.totalPrice === 0
+          ? '<span class="free-tag">GRATIS</span>'
+          : `<span>${fmt(op.totalPrice)}</span>`}
+        ${idx === 0 && op.totalPrice > 0 ? '<span class="cheapest-tag">Más económico</span>' : ""}
+      </div>
+    `;
+    shippingOptions.appendChild(card);
+  });
+
+  updateSummaryTotals();
+  updatePayButton();
+
+  shippingOptions.addEventListener("change", (e) => {
+    if (e.target.name === "shipping") {
+      selectedShip = String(e.target.value);
+      document.querySelectorAll(".ship-card").forEach(c => c.classList.remove("selected"));
+      e.target.closest(".ship-card")?.classList.add("selected");
+      updateSummaryTotals();
+      updatePayButton();
+    }
+  });
+}
+
+function formatDate(dateStr) {
+  try {
+    const d = new Date(dateStr + "T00:00:00");
+    return d.toLocaleDateString("es-MX", { weekday: "short", month: "short", day: "numeric" });
+  } catch { return dateStr; }
+}
+
+function renderCards() {
+  if (!cardsList) return;
+  cardsList.innerHTML = "";
+
+  if (!cardsData.length) {
+    if (cardsHelp) {
+      cardsHelp.hidden  = false;
+      cardsHelp.innerHTML = `No tienes tarjetas guardadas. <a href="/${currentLang}/mi-cuenta">Agrega una en Mi cuenta</a>.`;
+    }
+    updatePayButton();
+    return;
+  }
+  if (cardsHelp) cardsHelp.hidden = true;
+
+  if (!selectedCardId) {
+    const def      = cardsData.find(c => c.default);
+    selectedCardId = String(def ? def.id : cardsData[0].id);
+  }
+
+  cardsData.forEach(card => {
+    const isSelected = String(card.id) === selectedCardId;
+    const clean      = String(card.numero || "").replace(/\D/g, "");
+    const last4      = clean.slice(-4) || "----";
+    const brand      = String(card.marca || "Tarjeta").toUpperCase();
+    const el         = document.createElement("label");
+    el.className     = `card-option${isSelected ? " selected" : ""}`;
+    el.innerHTML     = `
+      <input type="radio" name="card" value="${card.id}" ${isSelected ? "checked" : ""}>
+      <div class="card-visual">
+        <div class="card-brand">${brand}</div>
+        <div class="card-number">•••• •••• •••• ${last4}</div>
+        <div class="card-holder">${card.titular || "Titular"}</div>
+      </div>
+    `;
+    cardsList.appendChild(el);
+  });
+
+  updatePayButton();
+
+  cardsList.addEventListener("change", (e) => {
+    if (e.target.name === "card") {
+      selectedCardId = String(e.target.value);
+      document.querySelectorAll(".card-option").forEach(c => c.classList.remove("selected"));
+      e.target.closest(".card-option")?.classList.add("selected");
+      updatePayButton();
+    }
+  });
+}
+
+function renderSummaryItems() {
+  if (!sumItemsList || !checkoutData) return;
+  sumItemsList.innerHTML = "";
+  (checkoutData.items || []).forEach(item => {
+    const el = document.createElement("div");
+    el.className  = "sum-item";
+    el.innerHTML  = `
+      <span class="sum-item-name">${item.nombre} <small>×${item.cantidad}</small></span>
+      <span class="sum-item-price">${fmt(item.subtotal)}</span>
+    `;
+    sumItemsList.appendChild(el);
+  });
+}
+
+function updateSummaryTotals() {
+  if (!checkoutData) return;
+  const subtotal   = checkoutData.subtotal || 0;
+  const shipOption = getSelectedShipOption();
+  const shipCost   = shipOption ? shipOption.totalPrice : 0;
+  if (sumSubtotal)    sumSubtotal.textContent    = fmt(subtotal);
+  if (sumShipping)    sumShipping.textContent    = shipCost === 0 ? "GRATIS" : fmt(shipCost);
+  if (sumCarrierName && shipOption) sumCarrierName.textContent = `(${shipOption.carrierLabel})`;
+  if (sumTotal)       sumTotal.textContent       = fmt(subtotal + shipCost);
+  if (freeShipBanner) freeShipBanner.hidden      = subtotal < 2500;
+}
+
+function getSelectedShipOption() {
+  if (!checkoutData || !selectedShip) return null;
+  return (checkoutData.envio?.opciones || []).find(o => String(o.id) === selectedShip) || null;
+}
+
+function updatePayButton() {
+  if (!btnPay) return;
+  btnPay.disabled = !(selectedAddr && selectedShip && selectedCardId && cardsData.length > 0);
+}
+
+// ── Pago con animación de carga ───────────────────────────
+async function handlePay() {
+  if (!checkoutData) return;
+  const shipOption = getSelectedShipOption();
+  if (!shipOption)    { showStatus("Selecciona un método de envío"); return; }
+  if (!selectedCardId){ showStatus("Selecciona una tarjeta de pago"); return; }
+
+  const subtotal = checkoutData.subtotal || 0;
+  const shipCost = shipOption.totalPrice;
+  const total    = subtotal + shipCost;
+  const envioStr = shipCost === 0 ? "GRATIS" : fmt(shipCost);
+
+  const confirmed = await Modal.confirm(
+    "¿Confirmar compra?",
+    `Se cobrará <b>${fmt(total)}</b><br><small>Productos: ${fmt(subtotal)} + Envío ${shipOption.carrierLabel}: ${envioStr}</small>`,
+    { confirmText: "Sí, comprar", cancelText: "Cancelar" }
+  );
+
+  if (!confirmed) {
+    Modal.error("Compra cancelada", "No se realizó ningún cargo. Puedes intentarlo de nuevo cuando quieras.", { confirmText: "Cerrar" });
+    return;
+  }
+
+  // ── Mostrar overlay de carga — bloquea toda interacción ──
+  Modal.showPayLoading("Procesando tu pago", "Iniciando conexión segura");
+  btnPay.disabled = true;
+
+  const envioData = {
+    costo:            shipOption.totalPrice,
+    carrierLabel:     shipOption.carrierLabel,
+    deliveryEstimate: shipOption.deliveryEstimate,
+    deliveryDate:     shipOption.deliveryDate,
+    carrier:          shipOption.carrier,
+    service:          shipOption.service,
+  };
+
+  try {
+    Modal.updatePayLoading("Validando tarjeta con el servidor");
+    const res  = await fetch("/api/pago/tarjeta", {
+      method: "POST", credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ cardId: selectedCardId, direccionId: selectedAddr, envio: envioData, notas: orderNotes?.value || "" }),
+    });
+    const data = await res.json().catch(() => ({}));
+
+    if (!res.ok) {
+      Modal.hidePayLoading();
+      showStatus(data.error || "Error al iniciar el pago");
+      btnPay.disabled = false;
+      return;
+    }
+    if (!data.clientSecret) {
+      Modal.hidePayLoading();
+      showStatus("Respuesta inválida del servidor");
+      btnPay.disabled = false;
+      return;
+    }
+
+    pendingPaymentIntentId = data.paymentIntentId;
+    pendingOrderNumber     = data.orderNumber;
+
+    Modal.updatePayLoading("Conectando con Stripe de forma segura");
+
+    let stripeInstance;
+    try { stripeInstance = await getStripe(); }
+    catch {
+      Modal.hidePayLoading();
+      showStatus("No se pudo cargar Stripe. Recarga la página.");
+      btnPay.disabled = false;
+      return;
+    }
+
+    Modal.updatePayLoading("Autorizando pago con tu banco");
+
+    const { error, paymentIntent } = await stripeInstance.confirmCardPayment(data.clientSecret);
+    if (error) {
+      Modal.hidePayLoading();
+      showStatus(error.message || "El pago no pudo completarse.");
+      btnPay.disabled = false;
+      return;
+    }
+    if (paymentIntent.status !== "succeeded") {
+      Modal.hidePayLoading();
+      Modal.warning("Pago no completado", `Estado inesperado: ${paymentIntent.status}`);
+      btnPay.disabled = false;
+      return;
+    }
+
+    Modal.updatePayLoading("Creando tu pedido");
+
+    const confirmRes  = await fetch("/api/pago/confirmar", {
+      method: "POST", credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ paymentIntentId: paymentIntent.id, orderNumber: pendingOrderNumber, addressId: selectedAddr, cardId: selectedCardId, envioData, notas: orderNotes?.value || "" }),
+    });
+    const confirmData = await confirmRes.json().catch(() => ({}));
+
+    Modal.hidePayLoading();
+
+    if (!confirmRes.ok) {
+      showStatus(confirmData.error || "Error al crear el pedido");
+      btnPay.disabled = false;
+      return;
+    }
+
+    await Modal.success(
+      "¡Compra exitosa! 🎉",
+      `Pedido #${confirmData.order.numero}.<br>Total cobrado: <b>${fmt(confirmData.order.total)}</b>.<br>Envío: ${confirmData.order.carrier} — ${confirmData.order.deliveryEstimate}`,
+      { confirmText: "Ver pedido" }
+    );
+    showSection(successEl);
+
+  } catch {
+    Modal.hidePayLoading();
+    showStatus("Error de red. Inténtalo de nuevo.");
+    btnPay.disabled = false;
+  }
+}
+
+btnPay?.addEventListener("click", handlePay);
+btnChangeAddr?.addEventListener("click", () => {
+  document.querySelectorAll(".addr-card").forEach(c => c.classList.toggle("show-all"));
+});
+
+(async () => {
+  const logged = await checkAuth();
+  if (!logged) { showSection(authEl); return; }
+  await Promise.all([fetchRates(), loadCards()]);
+  updatePayButton();
+  getStripe().catch(() => {});
+})();
+
+})();
+</script>
+
+<style is:global>
+.checkout-page{
+  --ck-bg:#ffffff; --ck-surface:#f8f9fb; --ck-surface2:#f0f2f5;
+  --ck-text:#1f2937; --ck-text2:#6b7280; --ck-border:#e5e7eb;
+  --ck-accent:#fb670b; --ck-accent-hover:#e55a00;
+  --ck-green:#16a34a; --ck-green-bg:rgba(22,163,74,.08);
+  --ck-card-bg:#ffffff; --ck-card-selected:rgba(251,103,11,.06);
+  --ck-card-border-sel:#fb670b; --ck-radius:12px;
+  --ck-shadow:0 1px 3px rgba(0,0,0,.06);
+  width:min(1200px,94vw); margin:auto; padding:80px 0 60px;
+  font-family:var(--fuente-cuerpo,'NeueMontreal',Arial,sans-serif);
+  color:var(--ck-text);
+}
+html.dark .checkout-page{
+  --ck-bg:#0d1117; --ck-surface:#161b22; --ck-surface2:#1c2333;
+  --ck-text:#e5e7eb; --ck-text2:#9ca3af; --ck-border:#30363d;
+  --ck-card-bg:#161b22; --ck-card-selected:rgba(251,103,11,.1);
+  --ck-shadow:0 1px 3px rgba(0,0,0,.3);
+}
+.checkout-header{text-align:center;margin-bottom:32px;}
+.back-link{display:inline-block;margin-bottom:12px;color:var(--ck-accent);text-decoration:none;font-weight:600;font-size:14px;}
+.back-link:hover{text-decoration:underline;}
+.checkout-title{margin:0;font-size:clamp(1.8rem,4vw,2.8rem);font-family:var(--fuente-titulos,'MorganitePro',sans-serif);letter-spacing:.02em;line-height:.92;}
+.checkout-subtitle{margin:8px 0 0;color:var(--ck-text2);font-size:15px;}
+.ck-alert{margin:0 0 16px;padding:12px 16px;border-radius:var(--ck-radius);font-size:14px;font-weight:600;}
+.ck-alert.ok{border:1px solid rgba(34,197,94,.4);background:rgba(34,197,94,.1);color:#22c55e;}
+.ck-alert.error{border:1px solid rgba(248,113,113,.4);background:rgba(248,113,113,.1);color:#f87171;}
+#ck-auth,.empty-state{text-align:center;padding:40px 20px;border:1px dashed var(--ck-border);border-radius:var(--ck-radius);background:var(--ck-surface);color:var(--ck-text2);}
+.empty-icon{font-size:48px;display:block;margin-bottom:12px;}
+.ck-link-btn{display:inline-block;margin-top:12px;padding:10px 24px;background:var(--ck-accent);color:#fff;border-radius:24px;text-decoration:none;font-weight:700;font-size:14px;border:none;cursor:pointer;}
+.loading-spinner{text-align:center;padding:60px 20px;color:var(--ck-text2);}
+.spinner{width:40px;height:40px;margin:0 auto 16px;border:3px solid var(--ck-border);border-top-color:var(--ck-accent);border-radius:50%;animation:ck-spin .8s linear infinite;}
+@keyframes ck-spin{to{transform:rotate(360deg);}}
+.checkout-grid{display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start;}
+.ck-step{background:var(--ck-card-bg);border:1px solid var(--ck-border);border-radius:var(--ck-radius);margin-bottom:16px;box-shadow:var(--ck-shadow);overflow:hidden;}
+.step-header{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--ck-border);background:var(--ck-surface);}
+.step-number{width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:var(--ck-accent);color:#fff;border-radius:50%;font-weight:700;font-size:14px;flex-shrink:0;}
+.step-header h2{margin:0;font-size:15px;font-weight:700;font-family:Arial,sans-serif !important;letter-spacing:0 !important;text-transform:none !important;color:var(--ck-text);}
+.step-body{padding:16px 20px;}
+.optional{font-weight:400;color:var(--ck-text2);font-size:13px;}
+.address-cards{display:grid;gap:8px;}
+.addr-card{display:flex;align-items:center;gap:12px;padding:12px 14px;border:2px solid var(--ck-border);border-radius:8px;cursor:pointer;transition:border-color .2s,background .2s;}
+.addr-card:hover{border-color:var(--ck-accent);background:var(--ck-card-selected);}
+.addr-card.selected{border-color:var(--ck-card-border-sel) !important;background:var(--ck-card-selected) !important;}
+.addr-card:not(.selected){border-color:var(--ck-border) !important;background:transparent !important;}
+.addr-card input[type=radio]{accent-color:var(--ck-accent);margin:0;flex-shrink:0;}
+.addr-body{flex:1;} .addr-name{font-weight:700;font-size:14px;margin-bottom:2px;}
+.addr-line{font-size:13px;color:var(--ck-text2);}
+.addr-badge{font-size:11px;font-weight:700;color:var(--ck-green);background:var(--ck-green-bg);padding:3px 8px;border-radius:12px;white-space:nowrap;}
+.shipping-options{display:grid;gap:8px;}
+.ship-card{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:14px 16px;border:2px solid var(--ck-border);border-radius:8px;cursor:pointer;transition:border-color .2s,background .2s;}
+.ship-card:hover{border-color:var(--ck-accent);background:var(--ck-card-selected);}
+.ship-card.selected{border-color:var(--ck-card-border-sel) !important;background:var(--ck-card-selected) !important;}
+.ship-card:not(.selected){border-color:var(--ck-border) !important;background:transparent !important;}
+.ship-card input[type=radio]{display:none;}
+.ship-carrier{display:flex;align-items:center;gap:10px;}
+.ship-icon{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:20px;flex-shrink:0;color:#fff;}
+.ship-carrier-name{font-weight:700;font-size:15px;} .ship-service{font-size:12px;color:var(--ck-text2);}
+.ship-details{text-align:center;} .ship-estimate{font-size:13px;font-weight:600;color:var(--ck-text);}
+.ship-date{font-size:11px;color:var(--ck-text2);margin-top:2px;}
+.ship-price{text-align:right;} .ship-price span{display:block;font-weight:700;font-size:15px;}
+.free-tag{color:var(--ck-green) !important;font-size:14px !important;}
+.cheapest-tag{font-size:10px;font-weight:700;color:var(--ck-accent);background:rgba(251,103,11,.1);padding:2px 6px;border-radius:8px;margin-top:2px;display:inline-block;}
+.no-options{color:var(--ck-text2);font-size:14px;text-align:center;padding:10px 0;}
+.powered-by{margin:12px 0 0;font-size:11px;color:var(--ck-text2);text-align:center;}
+.shipping-error{padding:10px;border-radius:8px;background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.3);color:#f87171;font-size:13px;text-align:center;}
+.cards-list{display:grid;gap:8px;}
+.card-option{display:flex;align-items:center;gap:12px;padding:14px 16px;border:2px solid var(--ck-border);border-radius:8px;cursor:pointer;transition:border-color .2s,background .2s;}
+.card-option:hover{border-color:var(--ck-accent);background:var(--ck-card-selected);}
+.card-option.selected{border-color:var(--ck-card-border-sel);background:var(--ck-card-selected);}
+.card-option input[type=radio]{accent-color:var(--ck-accent);margin:0;flex-shrink:0;}
+.card-visual{flex:1;} .card-brand{font-weight:700;font-size:13px;letter-spacing:.05em;color:var(--ck-accent);margin-bottom:2px;}
+.card-number{font-size:15px;font-weight:600;letter-spacing:.08em;} .card-holder{font-size:12px;color:var(--ck-text2);margin-top:2px;}
+.checkout-help{font-size:13px;color:var(--ck-text2);} .checkout-help a{color:var(--ck-accent);font-weight:600;}
+#order-notes{width:100%;border:1px solid var(--ck-border);border-radius:8px;padding:10px 12px;font-size:14px;font-family:inherit;background:var(--ck-card-bg);color:var(--ck-text);resize:vertical;}
+.btn-outline{display:inline-block;padding:8px 16px;border:2px solid var(--ck-border);border-radius:24px;background:transparent;color:var(--ck-text);font-weight:600;font-size:13px;cursor:pointer;text-decoration:none;text-align:center;}
+.btn-outline:hover{border-color:var(--ck-accent);color:var(--ck-accent);}
+.order-summary-card{background:var(--ck-card-bg);border:1px solid var(--ck-border);border-radius:var(--ck-radius);padding:20px;box-shadow:var(--ck-shadow);position:sticky;top:90px;}
+.order-summary-card h2{margin:0 0 14px;font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;}
+.summary-items{max-height:200px;overflow-y:auto;}
+.sum-item{display:flex;justify-content:space-between;padding:6px 0;font-size:13px;color:var(--ck-text2);}
+.sum-item-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:12px;}
+.sum-item-name small{opacity:.7;} .sum-item-price{font-weight:600;white-space:nowrap;color:var(--ck-text);}
+.summary-divider{height:1px;background:var(--ck-border);margin:12px 0;}
+.summary-line{display:flex;justify-content:space-between;padding:6px 0;font-size:14px;color:var(--ck-text);}
+.summary-line small{font-size:11px;color:var(--ck-text2);} .summary-line.total{font-size:20px;font-weight:700;}
+.free-shipping-banner{background:var(--ck-green-bg);border-radius:6px;padding:8px 10px !important;font-size:12px !important;color:var(--ck-green) !important;text-align:center;display:block !important;}
+.btn-pay{width:100%;margin-top:16px;padding:14px;background:linear-gradient(135deg,var(--ck-accent),#f59e0b);color:#fff;border:none;border-radius:24px;font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;transition:all .2s;box-shadow:0 4px 16px rgba(251,103,11,.3);}
+.btn-pay:hover:not(:disabled){background:linear-gradient(135deg,var(--ck-accent-hover),#e08a00);transform:translateY(-1px);box-shadow:0 8px 24px rgba(251,103,11,.4);}
+.btn-pay:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none;}
+.security-badges{display:flex;justify-content:center;gap:12px;margin-top:14px;font-size:11px;color:var(--ck-text2);flex-wrap:wrap;}
+.success-state{text-align:center;padding:48px 20px;background:var(--ck-card-bg);border:1px solid var(--ck-border);border-radius:var(--ck-radius);max-width:520px;margin:0 auto;}
+.success-icon-wrap{width:72px;height:72px;margin:0 auto 16px;background:var(--ck-green-bg);border:3px solid var(--ck-green);border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.success-checkmark{font-size:36px;color:var(--ck-green);font-weight:700;}
+.success-state h2{margin:0 0 8px;font-size:24px;} .success-state p{margin:4px 0;color:var(--ck-text2);font-size:14px;}
+@media(max-width:860px){
+  .checkout-grid{grid-template-columns:1fr;gap:16px;}
+  .order-summary-card{position:static;}
+  .ship-card{grid-template-columns:1fr;gap:8px;}
+  .ship-details,.ship-price{text-align:left;}
+}
+</style>
+
+</BaseLayout>

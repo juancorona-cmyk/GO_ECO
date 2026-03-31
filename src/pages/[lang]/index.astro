@@ -1,11 +1,9 @@
 ---
-/* ============================================================================
-   HOME PAGE - INDEX (CON TRADUCCIONES i18n)
-   ============================================================================ */
 import "../../styles/home.css";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Footer from "../../components/Footer.astro";
 import { languages, translations } from '../../i18n';
+import { GET as getCategorias } from '../api/categorias/index.js';
 
 export function getStaticPaths() {
   return Object.keys(languages).map((lang) => ({
@@ -20,6 +18,21 @@ const th = t.home as typeof translations['es']['home'];
 
 const certifications = th.certs.items;
 const certsLoop = [...certifications, ...certifications];
+
+const MAX_CATEGORIAS = 8;
+let allCategorias: any[] = [];
+
+try {
+  const res  = await getCategorias();
+  const data = await res.json();
+  allCategorias = data.categorias ?? [];
+} catch (e) {
+  console.error('Error cargando categorías en home:', e);
+}
+
+const categoriasVisible = allCategorias.slice(0, MAX_CATEGORIAS);
+const totalRestantes    = allCategorias.length - MAX_CATEGORIAS;
+const hayMas            = totalRestantes > 0;
 ---
 
 <BaseLayout title={th.meta_title} currentLang={currentLang}>
@@ -43,7 +56,7 @@ const certsLoop = [...certifications, ...certifications];
         <span class="hero__heading-bottom"><em>{th.hero.title_bot}</em></span>
       </h1>
       <div class="hero__actions hero__actions--center">
-        <a href={`/${currentLang}/productos`} class="btn btn--solid">
+        <a href={`/${currentLang}/productos/todos`} class="btn btn--solid">
           {th.hero.btn_products}
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
@@ -71,7 +84,7 @@ const certsLoop = [...certifications, ...certifications];
 
 
 <!-- ═══════════════════════════════════════
-     DIVISIONES
+     DIVISIONES  — categorías dinámicas
 ═══════════════════════════════════════ -->
 <section class="divisiones">
 
@@ -102,35 +115,66 @@ const certsLoop = [...certifications, ...certifications];
     </div>
 
     <div class="div-grid" id="divGrid">
-      {th.divisiones.items.map((div, i) => (
+
+      {categoriasVisible.map((cat, i) => (
         <a
-          href={(div as any).soon ? undefined : `/${currentLang}/${(div as any).slug}`}
-          class={`div-card${(div as any).soon ? ' div-card--soon' : ''}`}
-          style={`--accent: ${div.color}; --img: url('${div.img}')`}
-          aria-disabled={(div as any).soon ? "true" : undefined}
+          href={`/${currentLang}/productos/categoria/${cat.Id_Categoria}`}
+          class="div-card"
+          style={`--img: url('${cat.Imagen_URL ?? '/images/placeholder-categoria.jpg'}')`}
         >
           <div class="div-card__bg"></div>
           <div class="div-card__overlay"></div>
-          {(div as any).soon && (
-            <span class="div-card__soon-badge">Próximamente</span>
-          )}
+
           <span class="div-card__num">{String(i + 1).padStart(2, '0')}</span>
+
           <div class="div-card__content">
-            <span class="div-card__tag">{div.tag}</span>
-            <h3 class="div-card__title">{div.title}</h3>
-            <p class="div-card__desc">{div.description}</p>
-            {!(div as any).soon && (
-              <span class="div-card__cta">
-                {th.divisiones.link_text}
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </span>
+            {cat.Id_CategoriaPadre && (
+              <span class="div-card__tag">Subcategoría</span>
             )}
+            <h3 class="div-card__title">{cat.Nombre}</h3>
+            {cat.Descripcion && (
+              <p class="div-card__desc">{cat.Descripcion}</p>
+            )}
+            <span class="div-card__cta">
+              {th.divisiones.link_text}
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </span>
           </div>
+
           <div class="div-card__line"></div>
         </a>
       ))}
-    </div>
 
+      {/* Tarjeta "Ver todas" — solo aparece si hay más de 8 categorías */}
+      {hayMas && (
+        <a
+          href={`/${currentLang}/productos/todos`}
+          class="div-card div-card--ver-todas"
+        >
+          <div class="div-card__bg"></div>
+          <div class="div-card__overlay"></div>
+
+          <span class="div-card__num">+{totalRestantes}</span>
+
+          <div class="div-card__content">
+            <h3 class="div-card__title">
+              {(th.divisiones as any).ver_todas ?? 'Ver todas las categorías'}
+            </h3>
+            <span class="div-card__cta">
+              Explorar
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </span>
+          </div>
+
+          <div class="div-card__line"></div>
+        </a>
+      )}
+
+    </div>
   </div>
 
   <div class="div-progress-wrap">
@@ -433,7 +477,7 @@ function initDivGrid() {
   window.addEventListener('resize', updateProgress);
 }
 
-/* ---- VIDEOS LAZY (solo cargan y reproducen al entrar en viewport) ---- */
+/* ---- VIDEOS LAZY ---- */
 function initVideos() {
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {

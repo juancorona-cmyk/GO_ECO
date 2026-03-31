@@ -13,7 +13,8 @@ export const en = {
     company: 'The Company',
     social: 'Social Impact',
     distributor: 'Distributor',
-    contact: 'Contact'
+    contact: 'Contact',
+    login: 'Log In'
   },
 
   // =================================================
