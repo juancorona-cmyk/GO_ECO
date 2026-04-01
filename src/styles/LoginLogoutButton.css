@@ -1,0 +1,212 @@
+/* ── Base compartida ── */
+.nav-login-btn,
+.nav-account-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 50px;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+              box-shadow 0.3s ease,
+              background 0.3s ease,
+              border-color 0.25s ease;
+}
+
+.nav-login-btn svg,
+.nav-account-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* ── Botón iniciar sesión — igual a btn-primary del navbar ── */
+.nav-login-btn {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  color: #fff;
+  border-color: rgba(148, 163, 184, 0.25);
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.35);
+}
+
+.nav-login-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 25px rgba(15, 23, 42, 0.45);
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+/* ── Botón Mi cuenta — mismo estilo que cart-nav-btn ── */
+.account-menu {
+  position: relative;
+}
+
+.nav-account-btn {
+  background: linear-gradient(135deg, #fb670b 0%, #f59e0b 100%);
+  color: #fff;
+  border-color: rgba(255, 159, 110, 0.35);
+  box-shadow: 0 4px 15px rgba(251, 103, 11, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-account-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 25px rgba(251, 103, 11, 0.5);
+  background: linear-gradient(135deg, #f97316 0%, #f59e0b 100%);
+}
+
+/* Efecto shimmer */
+.nav-account-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 32%, rgba(255,255,255,0.22) 50%, transparent 68%);
+  transform: translateX(-130%);
+  transition: transform 0.55s ease;
+}
+
+.nav-account-btn:hover::after {
+  transform: translateX(130%);
+}
+
+/* ── Dropdown ── */
+.account-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 200px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(15, 19, 32, 0.97);
+  backdrop-filter: blur(14px);
+  padding: 8px;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+  z-index: 9999;
+  animation: accountDropdownIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: top right;
+}
+
+/* Flecha del dropdown */
+.account-dropdown::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  right: 20px;
+  border-width: 0 6px 6px 6px;
+  border-style: solid;
+  border-color: transparent transparent rgba(255,255,255,0.1) transparent;
+}
+
+.account-dropdown-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: #e2e8f0;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  opacity: 0;
+  transform: translateY(5px);
+  animation: accountItemIn 0.26s ease forwards;
+  transition: background 0.15s ease, color 0.15s ease, padding-left 0.15s ease;
+}
+
+.account-dropdown-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  padding-left: 18px;
+}
+
+.account-dropdown-item.danger {
+  color: #fca5a5;
+}
+
+.account-dropdown-item.danger:hover {
+  background: rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+}
+
+/* Delays escalonados */
+.account-dropdown .account-dropdown-item:nth-child(1) { animation-delay: 0.03s; }
+.account-dropdown .account-dropdown-item:nth-child(2) { animation-delay: 0.07s; }
+.account-dropdown .account-dropdown-item:nth-child(3) { animation-delay: 0.11s; }
+.account-dropdown .account-dropdown-item:nth-child(4) { animation-delay: 0.15s; }
+
+/* ── Animaciones ── */
+@keyframes accountDropdownIn {
+  from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)  scale(1); }
+}
+
+@keyframes accountItemIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Modo claro ── */
+:global(html:not(.dark)) .nav-login-btn {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  color: #fff;
+  border-color: rgba(31, 41, 55, 0.2);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
+}
+
+:global(html:not(.dark)) .nav-account-btn {
+  background: linear-gradient(135deg, #fb670b 0%, #f59e0b 100%);
+  color: #fff;
+  border-color: rgba(255, 159, 110, 0.3);
+  box-shadow: 0 4px 14px rgba(251, 103, 11, 0.25);
+}
+
+:global(html:not(.dark)) .account-dropdown {
+  border-color: rgba(15, 23, 42, 0.1);
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);
+}
+
+:global(html:not(.dark)) .account-dropdown::before {
+  border-color: transparent transparent rgba(15, 23, 42, 0.1) transparent;
+}
+
+:global(html:not(.dark)) .account-dropdown-item {
+  color: #1f2937;
+}
+
+:global(html:not(.dark)) .account-dropdown-item:hover {
+  background: rgba(15, 23, 42, 0.05);
+  color: #0f172a;
+}
+
+:global(html:not(.dark)) .account-dropdown-item.danger {
+  color: #b91c1c;
+}
+
+:global(html:not(.dark)) .account-dropdown-item.danger:hover {
+  background: rgba(220, 38, 38, 0.07);
+  color: #b91c1c;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .nav-login-btn,
+  .nav-account-btn {
+    height: 40px;
+    padding: 0 16px;
+    font-size: 13px;
+  }
+}
