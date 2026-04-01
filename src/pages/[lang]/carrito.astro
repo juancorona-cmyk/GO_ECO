@@ -1,0 +1,571 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { languages, translations } from "../../i18n";
+
+export function getStaticPaths() {
+  return Object.keys(languages).map((lang) => ({
+    params: { lang },
+  }));
+}
+
+const { lang } = Astro.params;
+const currentLang = lang && lang in translations ? lang : "es";
+const t = translations[currentLang as keyof typeof translations];
+---
+
+<BaseLayout title={`${t.nav.products} | Proceder con el pago`} currentLang={currentLang}>
+<main class="cart-page">
+
+<h1 class="cart-title">Proceder con el pago</h1>
+
+<section id="cart-alert" hidden></section>
+
+<section id="cart-content" hidden>
+
+<div class="cart-table-wrap">
+<table class="cart-table">
+<thead>
+<tr>
+<th>Producto</th>
+<th>Precio</th>
+<th>Cantidad</th>
+<th>Subtotal</th>
+<th></th>
+</tr>
+</thead>
+<tbody id="cart-items"></tbody>
+</table>
+</div>
+
+<div class="cart-bottom">
+<div class="cart-summary">
+<h2>Totales del carrito</h2>
+
+<div class="summary-row">
+<span>Productos</span>
+<strong id="summary-items">0</strong>
+</div>
+
+<div class="summary-row total">
+<span>Total</span>
+<strong id="summary-total">$MX 0.00</strong>
+</div>
+
+<button id="checkout-btn" class="checkout-btn" type="button">
+Proceder al envío y pago
+</button>
+
+<button id="clear-cart" class="clear-btn">
+Vaciar carrito
+</button>
+</div>
+</div>
+
+</section>
+
+<section id="cart-empty" hidden>
+Tu carrito está vacío
+</section>
+
+</main>
+
+<script is:inline define:vars={{ currentLang }}>
+
+const alertEl     = document.getElementById("cart-alert");
+const contentEl   = document.getElementById("cart-content");
+const emptyEl     = document.getElementById("cart-empty");
+const itemsEl     = document.getElementById("cart-items");
+const summaryItemsEl = document.getElementById("summary-items");
+const summaryTotalEl = document.getElementById("summary-total");
+const clearBtn    = document.getElementById("clear-cart");
+const checkoutBtn = document.getElementById("checkout-btn");
+
+let cartItemsCache = [];
+let cartSubtotal = 0;
+
+function formatMx(amount) {
+  return `$MX ${Number(amount || 0).toFixed(2)}`;
+}
+
+function showAlert(message, type = "ok") {
+  if (!alertEl) return;
+  alertEl.hidden = false;
+  alertEl.textContent = message;
+  alertEl.className = `cart-alert ${type}`;
+  setTimeout(() => { alertEl.hidden = true; }, 2800);
+}
+
+function updateSummary() {
+  if (summaryTotalEl) summaryTotalEl.textContent = formatMx(cartSubtotal);
+  if (checkoutBtn instanceof HTMLButtonElement) {
+    checkoutBtn.disabled = cartItemsCache.length === 0;
+  }
+}
+
+function resolveImageSrc(src) {
+  if (!src) return null;
+  if (src.startsWith("http") || src.startsWith("/")) return src;
+  return `/images/${src}`;
+}
+
+async function checkAuth() {
+  try {
+    const res = await fetch("/api/me", { credentials: "include" });
+    if (!res.ok) return false;
+    const data = await res.json().catch(() => ({}));
+    return Boolean(data.success && data.user);
+  } catch {
+    return false;
+  }
+}
+
+function renderItems(items) {
+  itemsEl.innerHTML = "";
+  items.forEach(item => {
+    const imageSrc = resolveImageSrc(item.imagen);
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td class="product-cell">
+        <div class="product-info">
+          ${imageSrc
+            ? `<img src="${imageSrc}" alt="${item.nombre || "Producto"}" />`
+            : `<div class="no-image"></div>`}
+          <div>
+            <div class="product-name">${item.nombre}</div>
+            <div class="product-desc">${item.descripcion || ""}</div>
+          </div>
+        </div>
+      </td>
+      <td>$MX ${Number(item.precioUnitario || 0).toFixed(2)}</td>
+      <td>
+        <div class="qty-box">
+          <button data-action="minus" data-item-id="${item.itemId}">−</button>
+          <input type="number" min="1" value="${item.cantidad}" data-action="qty" data-item-id="${item.itemId}">
+          <button data-action="plus" data-item-id="${item.itemId}">+</button>
+        </div>
+      </td>
+      <td class="subtotal">$MX ${Number(item.subtotal || 0).toFixed(2)}</td>
+      <td><button data-action="remove" data-item-id="${item.itemId}" class="remove">✕</button></td>
+    `;
+    itemsEl.appendChild(row);
+  });
+}
+
+async function loadCart() {
+  const res = await fetch("/api/carrito", { credentials: "include" });
+  const data = await res.json().catch(() => ({}));
+
+  if (!res.ok || !data.success) {
+    showAlert(data.error || "No se pudo cargar el carrito", "error");
+    return;
+  }
+
+  const items = data.items || [];
+  cartItemsCache = items;
+  cartSubtotal = Number(data.summary?.total || 0);
+
+  if (!items.length) {
+    emptyEl.hidden = false;
+    contentEl.hidden = true;
+  } else {
+    emptyEl.hidden = true;
+    contentEl.hidden = false;
+    renderItems(items);
+  }
+
+  if (summaryItemsEl) summaryItemsEl.textContent = data.summary?.totalItems || 0;
+  updateSummary();
+}
+
+async function updateItemQty(itemId, cantidad) {
+  const res = await fetch("/api/carrito", {
+    method: "PUT",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ itemId, cantidad }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.success) showAlert(data.error || "No se pudo actualizar cantidad", "error");
+  await loadCart();
+}
+
+async function removeItem(itemId) {
+  const res = await fetch("/api/carrito", {
+    method: "DELETE",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ itemId }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.success) showAlert(data.error || "No se pudo quitar el producto", "error");
+  await loadCart();
+}
+
+async function clearCart() {
+  if (!cartItemsCache.length) {
+    showAlert("Tu carrito ya está vacío", "error");
+    return;
+  }
+  if (!window.confirm("Se vaciará todo el carrito. ¿Deseas continuar?")) return;
+  const res = await fetch("/api/carrito", {
+    method: "DELETE",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ clearAll: true }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.success) showAlert(data.error || "No se pudo vaciar el carrito", "error");
+  await loadCart();
+  showAlert("Carrito vaciado correctamente", "ok");
+}
+
+document.addEventListener("change", async (e) => {
+  const target = e.target;
+  if (!(target instanceof HTMLInputElement) || target.dataset.action !== "qty") return;
+  const itemId = Number(target.dataset.itemId);
+  const qty = Number(target.value);
+  if (!itemId || !qty || qty < 1) { await loadCart(); return; }
+  await updateItemQty(itemId, qty);
+});
+
+document.addEventListener("click", async (e) => {
+  const target = e.target;
+  if (!(target instanceof Element)) return;
+  const btn = target.closest("button");
+  if (!btn) return;
+  const id = Number(btn.dataset.itemId);
+
+  if (btn.dataset.action === "remove") await removeItem(id);
+
+  if (btn.dataset.action === "plus") {
+    const input = document.querySelector(`input[data-action="qty"][data-item-id="${id}"]`);
+    if (input instanceof HTMLInputElement) await updateItemQty(id, Number(input.value || 1) + 1);
+  }
+
+  if (btn.dataset.action === "minus") {
+    const input = document.querySelector(`input[data-action="qty"][data-item-id="${id}"]`);
+    if (input instanceof HTMLInputElement) await updateItemQty(id, Math.max(1, Number(input.value || 1) - 1));
+  }
+});
+
+clearBtn?.addEventListener("click", clearCart);
+
+checkoutBtn?.addEventListener("click", async () => {
+  if (!cartItemsCache.length) {
+    showAlert("No hay productos para continuar", "error");
+    return;
+  }
+  // Solo aquí pedimos login
+  const logged = await checkAuth();
+  if (!logged) {
+    window.location.href = `/${currentLang}/login?redirect=/${currentLang}/carrito`;
+    return;
+  }
+  window.location.href = `/${currentLang}/checkout`;
+});
+
+// Cargar carrito directamente, sin verificar auth
+loadCart();
+
+</script>
+
+<style is:global>
+
+.cart-page{
+--cart-text:#1f2937;
+--cart-title:var(--productos-text, #111827);
+--cart-table-wrap:#f6f6f6;
+--cart-table-bg:#ffffff;
+--cart-head-bg:#ebebeb;
+--cart-head-text:#4a4a4a;
+--cart-border:#d7d7d7;
+--cart-border-soft:#e5e5e5;
+--cart-row-alt:#f4f4f4;
+--cart-image-bg:#ffffff;
+--cart-name:#1f2937;
+--cart-desc:#6b7280;
+--cart-qty-bg:#f3f3f3;
+--cart-qty-input:#ffffff;
+--cart-subtotal:#111827;
+--cart-remove:#dc2626;
+--cart-summary-bg:#f9f9f9;
+--cart-summary-text:#2f2f2f;
+--cart-clear-bg:#dddddd;
+--cart-clear-text:#1f2937;
+--cart-empty-bg:#ffffff;
+--cart-empty-border:#cccccc;
+--cart-empty-text:#444444;
+width:min(1120px,94vw);
+margin:auto;
+padding:96px 0 72px;
+font-family:var(--fuente-cuerpo, 'NeueMontreal', Arial, sans-serif);
+color:var(--cart-text);
+}
+
+html.dark .cart-page{
+--cart-text:#e5e7eb;
+--cart-title:var(--productos-text, #f3f4f6);
+--cart-table-wrap:#101419;
+--cart-table-bg:#0d1218;
+--cart-head-bg:#151b23;
+--cart-head-text:#c4cedc;
+--cart-border:#273142;
+--cart-border-soft:#1d2530;
+--cart-row-alt:#111821;
+--cart-image-bg:#0f131a;
+--cart-name:#f3f4f6;
+--cart-desc:#a8b3c2;
+--cart-qty-bg:#1b2430;
+--cart-qty-input:#0f151d;
+--cart-subtotal:#f8fafc;
+--cart-remove:#fb7185;
+--cart-summary-bg:#10161f;
+--cart-summary-text:#e5e7eb;
+--cart-clear-bg:#253142;
+--cart-clear-text:#e5e7eb;
+--cart-empty-bg:#0f151d;
+--cart-empty-border:#334155;
+--cart-empty-text:#cbd5e1;
+}
+
+.cart-title{
+text-align:center;
+margin:0 0 22px;
+font-size:clamp(2rem,5vw,3.2rem);
+color:var(--productos-text, #f5f5f5);
+color:var(--cart-title);
+letter-spacing:.02em;
+font-family:var(--fuente-titulos, 'MorganitePro', sans-serif);
+line-height:.88;
+}
+
+.cart-alert{
+margin:0 0 14px;
+padding:10px 12px;
+border-radius:8px;
+font-size:14px;
+font-weight:700;
+}
+
+.cart-alert.ok{
+border:1px solid rgba(34,197,94,.45);
+background:rgba(34,197,94,.15);
+color:#a7f3d0;
+}
+
+.cart-alert.error{
+border:1px solid rgba(248,113,113,.5);
+background:rgba(248,113,113,.15);
+color:#fecaca;
+}
+
+.cart-table-wrap{
+border:1px solid var(--cart-border);
+border-radius:4px;
+overflow:hidden;
+background:var(--cart-table-wrap);
+}
+
+.cart-table{
+width:100%;
+border-collapse:collapse;
+background:var(--cart-table-bg);
+color:var(--cart-text);
+}
+
+.cart-table th{
+background:var(--cart-head-bg);
+text-align:left;
+padding:12px 14px;
+font-weight:600;
+font-size:13px;
+color:var(--cart-head-text);
+border-right:1px solid var(--cart-border);
+}
+
+.cart-table th:last-child{border-right:none;}
+
+.cart-table td{
+padding:10px 14px;
+border-top:1px solid var(--cart-border-soft);
+border-right:1px solid var(--cart-border-soft);
+vertical-align:middle;
+}
+
+.cart-table td:last-child{border-right:none;}
+
+.cart-table tbody tr:nth-child(even){
+background:var(--cart-row-alt);
+}
+
+.product-info{
+display:flex;
+gap:12px;
+align-items:center;
+}
+
+.product-info img{
+width:68px;
+height:68px;
+object-fit:cover;
+border-radius:4px;
+border:1px solid var(--cart-border);
+background:var(--cart-image-bg);
+}
+
+.no-image{
+width:68px;
+height:68px;
+border:1px solid var(--cart-border);
+background:var(--cart-row-alt);
+border-radius:4px;
+}
+
+.product-name{
+font-weight:600;
+font-size:15px;
+color:var(--cart-name);
+}
+
+.product-desc{
+font-size:12px;
+color:var(--cart-desc);
+margin-top:2px;
+}
+
+.qty-box{
+display:flex;
+align-items:center;
+border:1px solid var(--cart-border);
+width:108px;
+height:36px;
+border-radius:4px;
+overflow:hidden;
+background:var(--cart-qty-input);
+}
+
+.qty-box button{
+width:32px;
+height:100%;
+border:none;
+background:var(--cart-qty-bg);
+cursor:pointer;
+font-size:16px;
+color:var(--cart-text);
+}
+
+.qty-box input{
+width:44px;
+border:none;
+text-align:center;
+font-weight:600;
+font-size:14px;
+background:var(--cart-qty-input);
+color:var(--cart-text);
+}
+
+.subtotal{
+font-weight:600;
+font-size:16px;
+color:var(--cart-subtotal);
+}
+
+.remove{
+background:none;
+border:none;
+color:var(--cart-remove);
+cursor:pointer;
+font-size:20px;
+line-height:1;
+}
+
+.cart-bottom{
+display:flex;
+justify-content:flex-end;
+gap:18px;
+margin-top:18px;
+align-items:flex-start;
+}
+
+.cart-summary{
+width:min(340px,100%);
+border:1px solid var(--cart-border);
+padding:14px;
+background:var(--cart-summary-bg);
+border-radius:4px;
+}
+
+.cart-summary h2{
+margin:0 0 10px;
+font-size:14px;
+text-transform:uppercase;
+letter-spacing:.04em;
+color:var(--cart-head-text);
+}
+
+.summary-row{
+display:flex;
+justify-content:space-between;
+margin:0;
+padding:9px 0;
+border-top:1px solid var(--cart-border-soft);
+font-size:15px;
+color:var(--cart-summary-text);
+}
+
+.summary-row.total{
+font-size:20px;
+font-weight:700;
+color:var(--cart-summary-text);
+}
+
+.checkout-btn{
+width:100%;
+margin-top:12px;
+padding:11px 12px;
+background:var(--productos-hover, #fb670b);
+color:white;
+border:none;
+cursor:pointer;
+font-weight:700;
+text-transform:uppercase;
+font-size:12px;
+border-radius:24px;
+}
+
+.checkout-btn:disabled{
+opacity:.55;
+cursor:not-allowed;
+}
+
+.clear-btn{
+width:100%;
+margin-top:8px;
+padding:10px;
+border:none;
+background:var(--cart-clear-bg);
+color:var(--cart-clear-text);
+cursor:pointer;
+border-radius:6px;
+font-weight:600;
+}
+
+#cart-empty{
+margin-top:10px;
+border:1px dashed var(--cart-empty-border);
+border-radius:8px;
+padding:16px;
+background:var(--cart-empty-bg);
+color:var(--cart-empty-text);
+}
+
+@media (max-width: 860px){
+  .cart-bottom{ flex-direction:column; }
+  .cart-summary{ width:100%; }
+  .cart-table-wrap{ overflow:auto; }
+  .cart-table{ min-width:760px; }
+}
+
+</style>
+
+</BaseLayout>

@@ -1,4 +1,5 @@
 ---
+<<<<<<< HEAD
 /* ============================================================================
    HOME PAGE - INDEX (CON TRADUCCIONES i18n)
    ============================================================================ */
@@ -8,6 +9,13 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Footer from "../../components/Footer.astro";
 import { languages, translations } from '../../i18n';
 import { CldVideoPlayer } from 'astro-cloudinary';
+=======
+import "../../styles/home.css";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Footer from "../../components/Footer.astro";
+import { languages, translations } from '../../i18n';
+import { GET as getCategorias } from '../api/categorias/index.js';
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 
 export function getStaticPaths() {
   return Object.keys(languages).map((lang) => ({
@@ -23,6 +31,7 @@ const th = t.home as typeof translations['es']['home'];
 const certifications = th.certs.items;
 const certsLoop = [...certifications, ...certifications];
 
+<<<<<<< HEAD
 /* ── Cloud name para posters ── */
 const CLOUD = import.meta.env.PUBLIC_CLOUDINARY_CLOUD_NAME;
 const poster = (src: string) =>
@@ -34,11 +43,31 @@ const poster = (src: string) =>
   description={th.meta_description}
   currentLang={currentLang}
 >
+=======
+const MAX_CATEGORIAS = 8;
+let allCategorias: any[] = [];
+
+try {
+  const res  = await getCategorias();
+  const data = await res.json();
+  allCategorias = data.categorias ?? [];
+} catch (e) {
+  console.error('Error cargando categorías en home:', e);
+}
+
+const categoriasVisible = allCategorias.slice(0, MAX_CATEGORIAS);
+const totalRestantes    = allCategorias.length - MAX_CATEGORIAS;
+const hayMas            = totalRestantes > 0;
+---
+
+<BaseLayout title={th.meta_title} currentLang={currentLang}>
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 
 <!-- ═══════════════════════════════════════
      HERO
 ═══════════════════════════════════════ -->
 <section class="hero hero--static">
+<<<<<<< HEAD
   <CldVideoPlayer
     src={th.hero.video}
     width="1920"
@@ -52,6 +81,9 @@ const poster = (src: string) =>
     poster={poster(th.hero.video)}
   />
 
+=======
+  <video src={`/videos/${th.hero.video}`} muted loop playsinline preload="none" class="hero__video hero__video--fill" id="heroVideo"></video>
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   <div class="hero__gradient-overlay"></div>
 
   <div class="hero__content is-visible" id="heroContent">
@@ -66,7 +98,11 @@ const poster = (src: string) =>
         <span class="hero__heading-bottom"><em>{th.hero.title_bot}</em></span>
       </h1>
       <div class="hero__actions hero__actions--center">
+<<<<<<< HEAD
         <a href={`/${currentLang}/productos`} class="btn btn--solid">
+=======
+        <a href={`/${currentLang}/productos/todos`} class="btn btn--solid">
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
           {th.hero.btn_products}
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
@@ -94,7 +130,11 @@ const poster = (src: string) =>
 
 
 <!-- ═══════════════════════════════════════
+<<<<<<< HEAD
      DIVISIONES
+=======
+     DIVISIONES  — categorías dinámicas
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 ═══════════════════════════════════════ -->
 <section class="divisiones">
 
@@ -125,6 +165,7 @@ const poster = (src: string) =>
     </div>
 
     <div class="div-grid" id="divGrid">
+<<<<<<< HEAD
       {th.divisiones.items.map((div, i) => (
         (div as any).soon ? (
           <div
@@ -167,6 +208,68 @@ const poster = (src: string) =>
       ))}
     </div>
 
+=======
+
+      {categoriasVisible.map((cat, i) => (
+        <a
+          href={`/${currentLang}/productos/categoria/${cat.Id_Categoria}`}
+          class="div-card"
+          style={`--img: url('${cat.Imagen_URL ?? '/images/placeholder-categoria.jpg'}')`}
+        >
+          <div class="div-card__bg"></div>
+          <div class="div-card__overlay"></div>
+
+          <span class="div-card__num">{String(i + 1).padStart(2, '0')}</span>
+
+          <div class="div-card__content">
+            {cat.Id_CategoriaPadre && (
+              <span class="div-card__tag">Subcategoría</span>
+            )}
+            <h3 class="div-card__title">{cat.Nombre}</h3>
+            {cat.Descripcion && (
+              <p class="div-card__desc">{cat.Descripcion}</p>
+            )}
+            <span class="div-card__cta">
+              {th.divisiones.link_text}
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </span>
+          </div>
+
+          <div class="div-card__line"></div>
+        </a>
+      ))}
+
+      {/* Tarjeta "Ver todas" — solo aparece si hay más de 8 categorías */}
+      {hayMas && (
+        <a
+          href={`/${currentLang}/productos/todos`}
+          class="div-card div-card--ver-todas"
+        >
+          <div class="div-card__bg"></div>
+          <div class="div-card__overlay"></div>
+
+          <span class="div-card__num">+{totalRestantes}</span>
+
+          <div class="div-card__content">
+            <h3 class="div-card__title">
+              {(th.divisiones as any).ver_todas ?? 'Ver todas las categorías'}
+            </h3>
+            <span class="div-card__cta">
+              Explorar
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </span>
+          </div>
+
+          <div class="div-card__line"></div>
+        </a>
+      )}
+
+    </div>
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   </div>
 
   <div class="div-progress-wrap">
@@ -273,6 +376,7 @@ const poster = (src: string) =>
      GLOBAL — VIDEO DE FONDO
 ═══════════════════════════════════════ -->
 <section class="global">
+<<<<<<< HEAD
   <CldVideoPlayer
     src={th.global.video}
     width="0"
@@ -286,6 +390,9 @@ const poster = (src: string) =>
     id="globalVideo"
     poster={poster(th.global.video)}
   />
+=======
+  <video src={th.global.video} muted loop playsinline preload="none" class="global__video" id="globalVideo"></video>
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   <div class="global__video-overlay"></div>
   <div class="global__inner">
     <p class="section-tag section-tag--light">{th.global.tag}</p>
@@ -358,12 +465,15 @@ function initCounters() {
   counters.forEach(c => observer.observe(c));
 }
 
+<<<<<<< HEAD
 function initVideoFade() {
   // Dark mode dimming — sin delay, sin esperar canplay
   document.querySelectorAll('.hero__video--fill, .global__video')
     .forEach(el => el.classList.add('is-loaded'));
 }
 
+=======
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 /* ---- DIVISIONES GRID ---- */
 function initDivGrid() {
   const grid    = document.getElementById('divGrid');
@@ -487,13 +597,39 @@ function initDivGrid() {
   window.addEventListener('resize', updateProgress);
 }
 
+<<<<<<< HEAD
 
+=======
+/* ---- VIDEOS LAZY ---- */
+function initVideos() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const video = entry.target;
+      if (entry.isIntersecting) {
+        if (video.readyState === 0) video.load();
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+  }, { threshold: 0.15 });
+
+  ['heroVideo', 'globalVideo'].forEach((id) => {
+    const v = document.getElementById(id);
+    if (v) observer.observe(v);
+  });
+}
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 
 /* ---- INIT ---- */
 function init() {
   initCounters();
   initDivGrid();
+<<<<<<< HEAD
   initVideoFade();
+=======
+  initVideos();
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 }
 
 document.addEventListener('DOMContentLoaded', init);

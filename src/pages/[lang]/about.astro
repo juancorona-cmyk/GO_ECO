@@ -2,9 +2,14 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // QUIENES SOMOS — [lang]/index.astro
 // ─────────────────────────────────────────────────────────────────────────────
+<<<<<<< HEAD
 export const prerender = true;  // ← AGREGAR ESTA LÍNEA
 import "../../styles/global.css";
 import "../../styles/quienessomos.css";
+=======
+import "../../styles/quienessomos.css";
+import "../../styles/global.css";
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Footer from "../../components/Footer.astro";
 import { languages, translations } from "../../i18n";
@@ -37,6 +42,7 @@ const isRTL = currentLang === "ar";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // ICONOS POR VALOR
+<<<<<<< HEAD
 // ─────────────────────────────────────────────────────────────────────────────
 const valorIcons: Record<string, string> = {
   "responsabilidad": `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>`,
@@ -51,23 +57,73 @@ const iconFallback = `<svg xmlns="http://www.w3.org/2000/svg" width="48" height=
 
 function getValorIcon(title: string): string {
   const key = title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+=======
+// Clave = título normalizado (sin tildes, minúsculas, sin espacios).
+// Fallback: tres círculos concéntricos genérico.
+// ─────────────────────────────────────────────────────────────────────────────
+const valorIcons: Record<string, string> = {
+  // Responsabilidad — escudo con check interior
+  "responsabilidad": `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>`,
+
+  // Confianza — corazón
+  "confianza": `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 7.65l8.42 8.42 8.42-8.42a5.4 5.4 0 0 0 0-7.65z"/></svg>`,
+
+  // Pasion — llama de fuego
+  "pasion": `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`,
+
+  // Perseverancia — diana con flechas cardinales
+  "perseverancia": `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>`,
+
+  // Disciplina — portapapeles con check
+  "disciplina": `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1" ry="1"/><polyline points="9 12 11 14 15 10"/></svg>`,
+
+  // Proactividad — bombilla encendida
+  "proactividad": `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="9" y1="18" x2="15" y2="18"/><line x1="10" y1="22" x2="14" y2="22"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>`,
+
+  // Respeto — grupo de personas
+  "respeto": `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+};
+
+// Fallback genérico
+const iconFallback = `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>`;
+
+/**
+ * Normaliza el título a clave del mapa:
+ * quita tildes, pasa a minúsculas y elimina espacios.
+ */
+function getValorIcon(title: string): string {
+  const key = title
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim();
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   return valorIcons[key] ?? iconFallback;
 }
 ---
 
 <BaseLayout title={qs.meta_title} currentLang={currentLang}>
+<<<<<<< HEAD
     <!-- Carga diferida del CSS pesado -->
   
   
+=======
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   <section class="quienes-somos" dir={isRTL ? "rtl" : "ltr"}>
     <div class="container">
 
       <!-- TIMELINE -->
       <div class="tl-block">
         <div class="tl-video-background-container">
+<<<<<<< HEAD
           <video class="tl-video-background" autoplay loop muted playsinline poster={qs.timeline.video_poster}>
             <source src={qs.timeline.video_bg}      type="video/mp4"  />
             <source src={qs.timeline.video_bg_webm} type="video/webm" />
+=======
+          <video class="tl-video-background" autoplay loop muted playsinline poster="/images/timeline-poster.jpg">
+            <source src="/videos/background.mp4" type="video/mp4" />
+            <source src="/videos/timeline-background.webm" type="video/webm" />
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
           </video>
         </div>
         <div class="tl-wrapper">
@@ -97,6 +153,7 @@ function getValorIcon(title: string): string {
           </div>
           <div class="tl-right">
             <div class="tl-cards-container" id="tl-cards" role="list">
+<<<<<<< HEAD
             {tlEvents.map((ev, i) => (
   <div
     class={`tl-card${i === 0 ? " active" : ""}`}
@@ -133,17 +190,49 @@ function getValorIcon(title: string): string {
     </div>
   </div>
 ))}
+=======
+              {tlEvents.map((ev, i) => (
+                <div
+                  class={`tl-card${i === 0 ? " active" : ""}`}
+                  data-index={i}
+                  data-title={ev.title}
+                  data-description={ev.description}
+                  role="listitem"
+                  tabindex="0"
+                  aria-label={`${ev.year}: ${ev.title}`}
+                >
+                  <div class="tl-card-bg" style={`background-image: url('/images/${ev.img}');`} role="img" aria-hidden="true"></div>
+                  <div class="tl-card-overlay" aria-hidden="true"></div>
+                  <div class="tl-card-content">
+                    <div class="tl-card-year">{ev.year}</div>
+                    <div class="tl-card-info">
+                      <h3 class="tl-card-title">{ev.title}</h3>
+                      <p class="tl-card-text">{ev.short}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
             </div>
           </div>
         </div>
       </div>
 
+<<<<<<< HEAD
+=======
+    
+
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       <!-- FILOSOFIA Y VISION -->
       <div class="mision-vision-block">
         <div class="mv-grid">
 
           <!-- FILOSOFÍA -->
+<<<<<<< HEAD
           <div class="mv-card dark" style={`background-image: url('${qs.filosofia.img}');`}>
+=======
+          <div class="mv-card dark" style="background-image: url('/images/about/GO.webp');">
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
             <div class="mv-content">
               <span class="mv-label">{qs.filosofia.label}</span>
               <h3>{qs.filosofia.title}</h3>
@@ -165,7 +254,11 @@ function getValorIcon(title: string): string {
           </div>
 
           <!-- VISIÓN -->
+<<<<<<< HEAD
           <div class="mv-card orange" style={`background-image: url('${qs.vision.img}');`}>
+=======
+          <div class="mv-card orange" style="background-image: url('/images/about/GO2.webp');">
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
             <div class="mv-content">
               <span class="mv-label">{qs.vision.label}</span>
               <h3>{qs.vision.title}</h3>
@@ -219,10 +312,17 @@ function getValorIcon(title: string): string {
         <h3 class="block-title">{qs.plantas.title}</h3>
         <p class="block-subtitle">{qs.plantas.subtitle}</p>
         <div class="map-container">
+<<<<<<< HEAD
           <img src={qs.plantas.map_img}         alt="Mapa de México"       class="mexico-map" />
           <img src={qs.plantas.layer_michoacan} alt="Michoacán"            class="map-layer" data-layer="michoacan" />
           <img src={qs.plantas.layer_monterrey} alt="Monterrey"            class="map-layer" data-layer="monterrey" />
           <img src={qs.plantas.layer_both}      alt="Ambas ubicaciones"   class="map-layer" data-layer="both" />
+=======
+          <img src="/images/about/mexico_map.png" alt="Mapa de México" class="mexico-map" />
+          <img src="/images/about/michoacan_layer.png"   alt="Michoacán"         class="map-layer" data-layer="michoacan" />
+          <img src="/images/about/monterrey_layer.png"   alt="Monterrey"         class="map-layer" data-layer="monterrey" />
+          <img src="/images/about/both_states_leray.png" alt="Ambas ubicaciones" class="map-layer" data-layer="both" />
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
           {plantaLocs.map((loc) => (
             <div class={`map-location location-${loc.key}`} data-location={loc.key} aria-label={loc.badge}>
               <div class="location-number">{loc.number}</div>
@@ -335,7 +435,11 @@ function getValorIcon(title: string): string {
         </div>
       </div>
 
+<<<<<<< HEAD
       <!-- VALORES -->
+=======
+      <!-- VALORES — carrusel con ícono único por valor -->
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       <div class="valores-section">
         <h3 class="block-title">{qs.valores.title}</h3>
         <p class="block-subtitle">{qs.valores.subtitle}</p>
@@ -346,6 +450,10 @@ function getValorIcon(title: string): string {
                 class={`valor-item${i >= valores.length ? " valor-duplicate" : ""}`}
                 aria-hidden={i >= valores.length ? "true" : undefined}
               >
+<<<<<<< HEAD
+=======
+                {/* Ícono específico por valor, inyectado como HTML crudo */}
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
                 <div class="valor-icon-box" aria-hidden="true" set:html={getValorIcon(v.title)} />
                 <h4 class="valor-title">{v.title}</h4>
                 <p class="valor-description">{v.description}</p>
@@ -372,7 +480,11 @@ function getValorIcon(title: string): string {
     const eventTitle  = document.getElementById("tl-event-title") as HTMLElement | null;
 
     if (!container || !cards.length) return;
+<<<<<<< HEAD
     const safeContainer = container;
+=======
+    const safeContainer = container; // HTMLElement garantizado — evita "possibly null" en closures
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 
     let currentIndex = 0, isDragging = false, startX = 0, scrollLeft = 0, hasMoved = false;
     const totalCards = cards.length;
@@ -475,6 +587,7 @@ function getValorIcon(title: string): string {
     if (description) description.style.transition = "opacity 0.3s ease";
     if (eventTitle)  eventTitle.style.transition  = "opacity 0.3s ease";
     setTimeout(() => updateTL(0, false), 100);
+<<<<<<< HEAD
 
     // ── Tap para revelar info en móvil ──
 if (window.innerWidth <= 767) {
@@ -491,6 +604,9 @@ if (window.innerWidth <= 767) {
 }
   }
   
+=======
+  }
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 
   document.addEventListener("DOMContentLoaded", initTL);
   document.addEventListener("astro:page-load",  initTL);
@@ -535,10 +651,17 @@ if (window.innerWidth <= 767) {
     ).observe(mapBlock);
   }
 
+<<<<<<< HEAD
  function initBreakdownAnimations() {
     const block = document.querySelector(".plantas-breakdown-block");
     if (!block) return;
     const observer = new IntersectionObserver((entries) => {
+=======
+  function initBreakdownAnimations() {
+    const block = document.querySelector(".plantas-breakdown-block");
+    if (!block) return;
+    new IntersectionObserver((entries) => {
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         entry.target.querySelectorAll(".tech-card").forEach((item) => {
@@ -551,8 +674,12 @@ if (window.innerWidth <= 767) {
         });
         observer.unobserve(entry.target);
       });
+<<<<<<< HEAD
     }, { threshold: 0.1 });
     observer.observe(block);
+=======
+    }, { threshold: 0.1 }).observe(block);
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   }
 
   function initInfraCardAnimations() {

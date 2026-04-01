@@ -36,7 +36,11 @@ html.dark {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+<<<<<<< HEAD
   font-family: 'NeueMontreal', sans-serif;
+=======
+  font-family: 'Poppins', sans-serif;
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 }
 
 body {

@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 
+=======
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 
 /* --- VARIABLES --- */
 /* Nota: Si usas Astro, define esto en global.css o usa scoped styles */
@@ -23,7 +27,11 @@ footer {
   color: var(--text-white);
   padding: 50px 0 30px 0;
   font-size: 13px;
+<<<<<<< HEAD
  font-family: 'NeueMontreal', sans-serif;
+=======
+  font-family: "Poppins", sans-serif;
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 }
 
 /* --- CAMBIO CRÍTICO: RENOMBRADO A .footer-container --- */
@@ -218,4 +226,8 @@ footer {
     width: 100%;
     max-width: 250px;
   }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc

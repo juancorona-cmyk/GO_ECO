@@ -7,7 +7,11 @@
 #page-transition {
   position: fixed;
   inset: 0;
+<<<<<<< HEAD
   z-index: 9999999 !important;
+=======
+  z-index: 99999;
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   pointer-events: none;
   overflow: hidden;
 }

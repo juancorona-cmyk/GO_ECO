@@ -1,0 +1,418 @@
+---
+// src/pages/[lang]/register.astro
+import AuthLayout from "../../layouts/AuthLayout.astro";
+import { languages, translations } from '../../i18n';
+
+export function getStaticPaths() {
+  return Object.keys(languages).map((lang) => ({
+    params: { lang },
+  }));
+}
+
+const { lang } = Astro.params;
+const currentLang = (lang && lang in translations) ? lang : 'es';
+const t = translations[currentLang as keyof typeof translations];
+---
+
+<AuthLayout title={`Registrarse - Grupo Ortiz`} currentLang={currentLang}> 
+
+<section class="register-section">
+  <div class="register-container">
+    <div class="register-header">
+      <img src="https://res.cloudinary.com/dfuzfdrat/image/upload/v1772744549/logo_vhcji3.png" alt="Logo Grupo Ortiz" class="register-logo">
+      <h1 class="register-title">Crear Cuenta</h1>
+      <p class="register-subtitle">Únete a Grupo Ortiz hoy</p>
+    </div>
+
+    <form class="register-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="nombre" class="form-label">Nombre *</label>
+          <input type="text" id="nombre" name="nombre" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label for="apellido_paterno" class="form-label">Apellido Paterno *</label>
+          <input type="text" id="apellido_paterno" name="apellido_paterno" class="form-input" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="apellido_materno" class="form-label">Apellido Materno</label>
+        <input type="text" id="apellido_materno" name="apellido_materno" class="form-input">
+      </div>
+
+      <div class="form-group">
+        <label for="correo" class="form-label">Correo electrónico *</label>
+        <input type="email" id="correo" name="correo" class="form-input" required>
+      </div>
+
+      <div class="form-group">
+        <label for="contrasena" class="form-label">Contraseña *</label>
+        <input type="password" id="contrasena" name="contrasena" class="form-input" placeholder="Mínimo 8 caracteres" required minlength="8">
+        <p class="form-hint">Mínimo 8 caracteres, incluir mayúsculas, minúsculas y números</p>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmacion_contrasena" class="form-label">Confirmar Contraseña *</label>
+        <input type="password" id="confirmacion_contrasena" name="confirmacion_contrasena" class="form-input" required minlength="8">
+      </div>
+
+      <div class="form-group">
+        <label for="telefono" class="form-label">Teléfono</label>
+        <input type="tel" id="telefono" name="telefono" class="form-input" placeholder="+52 (123) 456-7890">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="numero_casa" class="form-label">Número de casa *</label>
+          <input type="number" id="numero_casa" name="numero_casa" class="form-input" min="1" required>
+        </div>
+        <div class="form-group">
+          <label for="codigo_postal" class="form-label">Código postal *</label>
+          <input type="number" id="codigo_postal" name="codigo_postal" class="form-input" min="1" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="calle" class="form-label">Calle *</label>
+        <input type="text" id="calle" name="calle" class="form-input" required>
+      </div>
+
+      <div class="form-group">
+        <label for="pais" class="form-label">País *</label>
+        <select id="pais" name="pais" class="form-input" required>
+          <option value="">Cargando países…</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="provincia" class="form-label">Estado / Provincia *</label>
+          <select id="provincia" name="provincia" class="form-input" required disabled>
+            <option value="">Primero selecciona un país</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="ciudad" class="form-label">Municipio / Ciudad *</label>
+          <select id="ciudad" name="ciudad" class="form-input" required disabled>
+            <option value="">Primero selecciona un estado</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="checkbox-label full-width">
+          <input type="checkbox" name="terminos" class="checkbox-input" required>
+          <span class="checkbox-text">Acepto los <a href={`/${currentLang}/terminos`} target="_blank" class="terms-link">términos y condiciones</a> *</span>
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn--solid btn--full" id="submit-btn">
+        <span id="submit-btn-text">Crear Cuenta</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </form>
+
+    <div class="register-footer">
+      <p>¿Ya tienes cuenta? <a href={`/${currentLang}/login`} class="login-link">Inicia sesión aquí</a></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.register-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 2rem;
+}
+
+.register-container {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  padding: 3rem;
+  max-width: 680px;
+  width: 100%;
+  text-align: center;
+}
+
+.register-header {
+  margin-bottom: 2rem;
+}
+
+.register-logo {
+  width: 80px;
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+.register-title {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.register-subtitle {
+  color: #666;
+  font-size: 1rem;
+}
+
+.register-form {
+  margin-bottom: 2rem;
+  text-align: left;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid #e1e5e9;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+  box-sizing: border-box;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #ff6b35;
+}
+
+.form-hint {
+  font-size: 0.85rem;
+  color: #999;
+  margin-top: 0.3rem;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.checkbox-label.full-width {
+  width: 100%;
+}
+
+.checkbox-input {
+  margin-right: 0.5rem;
+  margin-top: 0.25rem;
+  cursor: pointer;
+}
+
+.checkbox-text {
+  font-size: 0.9rem;
+  color: #666;
+  line-height: 1.4;
+}
+
+.terms-link {
+  color: #ff6b35;
+  text-decoration: none;
+}
+
+.terms-link:hover {
+  text-decoration: underline;
+}
+
+.btn--full {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.register-footer {
+  border-top: 1px solid #e1e5e9;
+  padding-top: 1.5rem;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.login-link {
+  color: #ff6b35;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.login-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .register-container {
+    padding: 2rem;
+  }
+
+  .register-title {
+    font-size: 1.5rem;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<script is:inline>
+(function(){
+  const currentLang = "${currentLang}";
+
+  const paisSelect     = document.getElementById('pais');
+  const provinciaSelect = document.getElementById('provincia');
+  const ciudadSelect    = document.getElementById('ciudad');
+
+  // ── helpers ──────────────────────────────────────────────────────────────
+  function setOptions(select, items, placeholder) {
+    select.innerHTML = '';
+    const ph = document.createElement('option');
+    ph.value = ''; ph.textContent = placeholder;
+    select.appendChild(ph);
+    items.forEach((item) => {
+      const opt = document.createElement('option');
+      opt.value = item; opt.textContent = item;
+      select.appendChild(opt);
+    });
+  }
+
+  function disableSelect(select, placeholder) {
+    select.innerHTML = `<option value="">${placeholder}</option>`;
+    select.disabled = true;
+  }
+
+  // ── load countries ───────────────────────────────────────────────────────
+  async function loadCountries() {
+    try {
+      const res = await fetch('/api/locations?action=countries');
+      const data = await res.json();
+      if (!data.success) throw new Error(data.error);
+      const names = data.data.map((c) => c.name);
+      setOptions(paisSelect, names, 'Selecciona un país');
+      paisSelect.disabled = false;
+    } catch (err) {
+      console.error('locations countries error', err);
+      disableSelect(paisSelect, 'Error cargando países');
+    }
+  }
+
+  // ── on country change → load states ──────────────────────────────────────
+  async function onCountryChange() {
+    const country = paisSelect.value;
+    disableSelect(provinciaSelect, 'Cargando estados…');
+    provinciaSelect.disabled = true;
+    disableSelect(ciudadSelect, 'Primero selecciona un estado');
+    if (!country) {
+      disableSelect(provinciaSelect, 'Primero selecciona un país');
+      return;
+    }
+    try {
+      const res = await fetch(`/api/locations?action=states&country=${encodeURIComponent(country)}`);
+      const data = await res.json();
+      if (!data.success) throw new Error(data.error);
+      setOptions(provinciaSelect, data.data, 'Selecciona un estado');
+      provinciaSelect.disabled = false;
+    } catch (err) {
+      console.error('locations states error', err);
+      disableSelect(provinciaSelect, 'Error cargando estados');
+    }
+  }
+
+  // ── on state change → load cities ────────────────────────────────────────
+  async function onStateChange() {
+    const country = paisSelect.value;
+    const state   = provinciaSelect.value;
+    disableSelect(ciudadSelect, 'Cargando municipios…');
+    if (!state) {
+      disableSelect(ciudadSelect, 'Primero selecciona un estado');
+      return;
+    }
+    try {
+      const res = await fetch(`/api/locations?action=cities&country=${encodeURIComponent(country)}&state=${encodeURIComponent(state)}`);
+      const data = await res.json();
+      if (!data.success) throw new Error(data.error);
+      setOptions(ciudadSelect, data.data, 'Selecciona un municipio');
+      ciudadSelect.disabled = false;
+    } catch (err) {
+      console.error('locations cities error', err);
+      disableSelect(ciudadSelect, 'Error cargando municipios');
+    }
+  }
+
+  async function initLocationSelectors() {
+    await loadCountries();
+    paisSelect.addEventListener('change', onCountryChange);
+    provinciaSelect.addEventListener('change', onStateChange);
+  }
+
+  const submitBtnText    = document.getElementById('submit-btn-text');
+
+  // ── Submit ────────────────────────────────────────────
+  const form = document.querySelector('.register-form');
+  initLocationSelectors();
+  if (!form) return;
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const password  = document.getElementById('contrasena').value;
+    const confirm   = document.getElementById('confirmacion_contrasena').value;
+
+    if (password !== confirm) {
+      alert('Las contraseñas no coinciden');
+      return;
+    }
+
+    const submitBtn = document.getElementById('submit-btn');
+    submitBtn.disabled = true;
+    submitBtnText.textContent = 'Registrando...';
+
+    const endpoint = '/api/register';
+
+    try {
+      const formData = new FormData(form);
+      const response = await fetch(endpoint, { method: 'POST', body: formData });
+      const data = await response.json();
+
+      if (response.ok) {
+        alert('✅ ¡Registro exitoso! Redirigiendo a inicio de sesión...');
+        window.location.href = `/${currentLang}/login`;
+      } else {
+        const errorMessage = Array.isArray(data.details)
+          ? data.details.join('\n')
+          : data.error || 'Error al registrar';
+        alert(errorMessage);
+        submitBtn.disabled = false;
+        submitBtnText.textContent = 'Crear Cuenta';
+      }
+    } catch (error) {
+      console.error('register error:', error);
+      alert('Error de conexión. Por favor, intenta nuevamente.');
+      submitBtn.disabled = false;
+      submitBtnText.textContent = 'Crear Cuenta';
+    }
+  });
+})();
+</script>
+
+</AuthLayout>

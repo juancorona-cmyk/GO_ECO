@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { defineConfig } from 'astro/config';
 import fs from 'fs';
 
@@ -40,3 +41,10 @@ export default defineConfig({
     },
   },
 });
+=======
+// @ts-check
+import { defineConfig } from 'astro/config';
+
+// https://astro.build/config
+export default defineConfig({});
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc

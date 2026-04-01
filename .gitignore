@@ -1,6 +1,9 @@
 # build output
 dist/
+<<<<<<< HEAD
 
+=======
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 # generated types
 .astro/
 
@@ -13,11 +16,18 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+<<<<<<< HEAD
 # environment variables
 .env
 .env.local
 .env.production
 .env*.local
+=======
+
+# environment variables
+.env
+.env.production
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 
 # macOS-specific files
 .DS_Store
@@ -25,5 +35,12 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
+<<<<<<< HEAD
 # vercel
 .vercel
+=======
+# .gitignore
+node_modules/
+dist/
+.env  <-- Agrega esto si no está
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc

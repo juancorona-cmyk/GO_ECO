@@ -60,7 +60,10 @@ Check out [our documentation](https://docs.astro.build) or jump into our [Discor
 ## Credit
 
 This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+<<<<<<< HEAD
 # ecommerce-GO
 # ecommerce-GO
 # ecommerce-GO
 # GO_ECO
+=======
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc

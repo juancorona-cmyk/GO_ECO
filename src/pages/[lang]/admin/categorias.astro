@@ -1,0 +1,819 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { languages } from "../../../i18n";
+
+export function getStaticPaths() {
+  return Object.keys(languages).map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const currentLang = lang && lang in languages ? lang : "es";
+
+let role = "";
+try {
+  const authSession = Astro.cookies.get("authSession")?.value;
+  if (authSession) {
+    const session = JSON.parse(authSession);
+    role = String(session?.rol || "").toLowerCase();
+  }
+} catch { role = ""; }
+
+if (!role) return Astro.redirect(`/${currentLang}/login`);
+if (role !== "admin" && role !== "superusuario") return Astro.redirect(`/${currentLang}`);
+---
+
+<BaseLayout title="Gestion de categorias" currentLang={currentLang}>
+
+  <script is:inline>
+  (function(g){
+    if(document.getElementById('go-modal-styles'))return;
+    const s=document.createElement('style');
+    s.id='go-modal-styles';
+    s.textContent=`
+      .go-modal-backdrop{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;transition:opacity 220ms ease}
+      .go-modal-backdrop.go-visible{opacity:1}
+      .go-modal{background:#1f2937;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.4);padding:2rem 2rem 1.6rem;width:100%;max-width:420px;text-align:center;transform:scale(.88) translateY(20px);transition:transform 260ms cubic-bezier(.34,1.56,.64,1);position:relative}
+      .go-modal-backdrop.go-visible .go-modal{transform:scale(1) translateY(0)}
+      .go-modal-icon{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.1rem}
+      .go-modal-icon.success{background:#ecfdf5;color:#0b7a31}.go-modal-icon.error{background:#fff1f1;color:#c62828}
+      .go-modal-icon.warning{background:#fffbeb;color:#b45309}.go-modal-icon.info{background:#eff6ff;color:#1d4ed8}
+      .go-modal-icon.confirm{background:#fff7ed;color:#e85d04}
+      .go-modal-title{font-size:1.35rem;font-weight:700;color:#f9fafb;margin:0 0 .5rem;font-family:Arial,sans-serif!important;letter-spacing:normal!important;text-transform:none!important}
+      .go-modal-text{font-size:.97rem;color:#9ca3af;margin:0 0 1.4rem;line-height:1.5;font-family:Arial,sans-serif!important;letter-spacing:normal!important}
+      .go-modal-actions{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
+      .go-modal-btn{padding:.65rem 1.6rem;border-radius:10px;font-size:.95rem;font-weight:600;cursor:pointer;border:none;transition:filter 160ms,transform 100ms;min-width:110px;font-family:Arial,sans-serif!important;letter-spacing:normal!important;text-transform:none!important}
+      .go-modal-btn:hover{filter:brightness(1.08)}.go-modal-btn:active{transform:scale(.97)}
+      .go-modal-btn.primary{background:#e85d04;color:#fff}.go-modal-btn.secondary{background:#374151;color:#e5e7eb}
+      .go-modal-btn.danger{background:#c62828;color:#fff}
+      .go-modal-progress{position:absolute;bottom:0;left:0;height:4px;border-radius:0 0 18px 18px;background:#e85d04;width:100%;transform-origin:left;animation:go-progress linear forwards}
+      @keyframes go-progress{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+      /* Loading */
+      .go-loading-backdrop{position:fixed;inset:0;z-index:10500;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 200ms ease}
+      .go-loading-backdrop.go-visible{opacity:1;pointer-events:auto}
+      .go-loading-box{background:#1f2937;border-radius:20px;padding:2rem 2.5rem;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,0.08);min-width:220px}
+      .go-loading-spinner{width:52px;height:52px;border-radius:50%;border:4px solid rgba(232,93,4,0.2);border-top-color:#e85d04;animation:go-spin 0.8s linear infinite;margin:0 auto 1rem}
+      @keyframes go-spin{to{transform:rotate(360deg)}}
+      .go-loading-title{font-size:1rem;font-weight:700;color:#f9fafb;margin:0 0 .25rem;font-family:Arial,sans-serif!important}
+      .go-loading-sub{font-size:0.8rem;color:#6b7280;margin:0;font-family:Arial,sans-serif!important}
+    `;
+    document.head.appendChild(s);
+    const IC={
+      success:`<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+      error:`<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
+      warning:`<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+      info:`<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`,
+      confirm:`<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
+    };
+    function show(o){
+      return new Promise(function(res){
+        var type=o.type||'info',title=o.title||'',text=o.text||'',
+            ct=o.confirmText||'Aceptar',cct=o.cancelText||'Cancelar',
+            sc=o.showCancel||false,ac=o.autoClose||0;
+        var bd=document.createElement('div');
+        bd.className='go-modal-backdrop';
+        bd.innerHTML='<div class="go-modal" role="dialog" aria-modal="true">'+
+          '<div class="go-modal-icon '+type+'">'+(IC[type]||IC.info)+'</div>'+
+          '<h2 class="go-modal-title">'+title+'</h2>'+
+          (text?'<p class="go-modal-text">'+text+'</p>':'')+
+          '<div class="go-modal-actions">'+
+          (sc?'<button class="go-modal-btn secondary" id="gmc">'+cct+'</button>':'')+
+          '<button class="go-modal-btn '+(type==='error'?'danger':'primary')+'" id="gmok">'+ct+'</button>'+
+          '</div>'+
+          (ac?'<div class="go-modal-progress" style="animation-duration:'+ac+'ms"></div>':'')+
+          '</div>';
+        document.body.appendChild(bd);
+        requestAnimationFrame(function(){bd.classList.add('go-visible');});
+        function close(r){bd.classList.remove('go-visible');setTimeout(function(){bd.remove();},260);res(r);}
+        bd.querySelector('#gmok').addEventListener('click',function(){close(true);});
+        var cc=bd.querySelector('#gmc');
+        if(cc)cc.addEventListener('click',function(){close(false);});
+        function onKey(e){if(e.key==='Escape'){close(false);document.removeEventListener('keydown',onKey);}}
+        document.addEventListener('keydown',onKey);
+        if(ac)setTimeout(function(){close(true);},ac);
+      });
+    }
+    var _loadEl=null;
+    function showLoading(title,sub){
+      if(_loadEl)return;
+      _loadEl=document.createElement('div');
+      _loadEl.className='go-loading-backdrop';
+      _loadEl.innerHTML='<div class="go-loading-box"><div class="go-loading-spinner"></div><p class="go-loading-title">'+(title||'Procesando...')+'</p><p class="go-loading-sub">'+(sub||'Por favor espera')+'</p></div>';
+      document.body.appendChild(_loadEl);
+      requestAnimationFrame(function(){_loadEl.classList.add('go-visible');});
+    }
+    function hideLoading(){
+      if(!_loadEl)return;
+      _loadEl.classList.remove('go-visible');
+      setTimeout(function(){if(_loadEl){_loadEl.remove();_loadEl=null;}},220);
+    }
+    g.Modal={
+      success:function(t,x,o){return show(Object.assign({type:'success',title:t,text:x},o||{}));},
+      error:  function(t,x,o){return show(Object.assign({type:'error',  title:t,text:x},o||{}));},
+      warning:function(t,x,o){return show(Object.assign({type:'warning',title:t,text:x},o||{}));},
+      info:   function(t,x,o){return show(Object.assign({type:'info',   title:t,text:x},o||{}));},
+      confirm:function(t,x,o){return show(Object.assign({type:'confirm',title:t,text:x,showCancel:true},o||{}));},
+      loading:showLoading,
+      hideLoading:hideLoading,
+    };
+  })(window);
+  </script>
+
+  <main class="cat-admin-page">
+    <section class="cat-admin-shell">
+
+      <header class="cat-admin-header">
+        <div>
+          <p class="cat-admin-kicker">Panel Admin</p>
+          <h1>Gestión de categorías</h1>
+          <p class="cat-admin-subtitle">Crea, edita y elimina las categorías del catálogo.</p>
+        </div>
+        <div class="cat-admin-top-actions">
+          <button id="btnAddCategory" class="cat-add-btn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+            Añadir categoría
+          </button>
+          <a class="cat-admin-back" href={`/${currentLang}`}>← Volver al sitio</a>
+        </div>
+      </header>
+
+      <!-- Image Viewer Modal -->
+      <section id="catImageViewerModal" class="img-viewer-modal" hidden>
+        <div id="catImageViewerPanel" class="img-viewer-panel" role="dialog" aria-modal="true">
+          <div class="img-viewer-header">
+            <div class="img-viewer-header-text">
+              <span class="img-viewer-badge">Galería</span>
+              <h2 class="img-viewer-title" id="catImageViewerName">Categoría</h2>
+            </div>
+            <button id="catImageViewerClose" class="img-viewer-close" type="button" aria-label="Cerrar">
+              <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+            </button>
+          </div>
+          <div class="img-viewer-preview-card">
+            <div id="catImageViewerPreview" class="img-viewer-preview">
+              <img id="catImageViewerImg" class="img-viewer-img" src="" alt="Preview" />
+              <div class="img-viewer-empty" id="catImageViewerEmpty">
+                <svg viewBox="0 0 24 24"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                <span>Sin imágenes</span>
+              </div>
+            </div>
+            <p class="img-viewer-counter" id="catImageViewerCounter"></p>
+          </div>
+          <div class="img-viewer-section">
+            <p class="img-viewer-section-label">Imágenes actuales</p>
+            <div id="catImageViewerList" class="img-viewer-list"></div>
+          </div>
+          <div class="img-viewer-section">
+            <p class="img-viewer-section-label">Agregar nueva imagen</p>
+            <div class="img-viewer-add-row">
+              <div class="img-viewer-input-wrap">
+                <svg class="img-viewer-input-icon" viewBox="0 0 24 24"><path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101"></path><path d="M10.172 13.828a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                <input id="catImageViewerNewUrl" class="img-viewer-input" type="text" placeholder="https://ejemplo.com/imagen.jpg" />
+              </div>
+              <button id="catImageViewerAddBtn" class="img-viewer-add-btn" type="button">
+                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
+                Agregar
+              </button>
+            </div>
+          </div>
+          <div class="img-viewer-footer">
+            <button class="img-viewer-cancel" type="button" id="catImageViewerCancelBtn">Cancelar</button>
+            <button id="catImageViewerSave" class="img-viewer-save" type="button">
+              <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>
+              Guardar cambios
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Form Panel -->
+      <section id="catFormPanel" class="cat-form-panel" hidden>
+        <article class="cat-card cat-card-form">
+          <div class="cat-form-header">
+            <h2 id="catFormTitle">Nueva categoría</h2>
+            <button id="btnCancelEdit" class="btn-cancel" type="button">✕ Cerrar</button>
+          </div>
+          <p class="cat-note">Completa los campos y presiona Guardar. El nombre es obligatorio.</p>
+          <input id="currentCategoryId" type="hidden" />
+          <div class="cat-form-grid">
+            <div class="cat-field">
+              <label for="catNombre">Nombre *</label>
+              <input id="catNombre" type="text" placeholder="Nombre de la categoría" />
+            </div>
+            <div class="cat-field">
+              <label for="catDescripcion">Descripción</label>
+              <input id="catDescripcion" type="text" placeholder="Descripción (opcional)" />
+            </div>
+            <div class="cat-field">
+              <label>&nbsp;</label>
+              <input id="catImagenUrl" type="hidden" />
+              <button id="btnCatOpenGallery" class="btn-open-gallery" type="button">
+                <svg viewBox="0 0 24 24"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                Gestionar imágenes
+              </button>
+            </div>
+          </div>
+          <div class="cat-actions">
+            <button id="btnSave" class="btn-save-main" type="button">
+              <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>
+              Guardar cambios
+            </button>
+            <button id="btnFormReset" class="btn" type="button">Limpiar</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Lista -->
+      <section class="cat-list-section">
+        <article class="cat-card">
+          <div class="cat-toolbar">
+            <div class="cat-toolbar-left">
+              <label for="rowsPerPage">Mostrar</label>
+              <select id="rowsPerPage" class="toolbar-select">
+                <option value="10">10</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+              </select>
+              <span>por página</span>
+            </div>
+            <div class="cat-toolbar-center">
+              <button id="btnCopy" class="mini-btn" type="button">Copiar</button>
+              <button id="btnCsv" class="mini-btn info" type="button">CSV</button>
+            </div>
+            <div class="cat-toolbar-right">
+              <label for="searchCategories">Buscar:</label>
+              <input id="searchCategories" class="toolbar-search" type="text" placeholder="Nombre o descripción..." />
+            </div>
+          </div>
+
+          <div class="cat-list-header">
+            <h2>Lista de categorías</h2>
+            <div id="catStatsBar" class="stats-bar"></div>
+          </div>
+
+          <div class="cat-table-wrap">
+            <table class="cat-table">
+              <thead>
+                <tr>
+                  <th>ID</th><th>Nombre</th><th>Descripción</th>
+                  <th>Imagen</th><th>Productos</th>
+                  <th class="cat-th-actions">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="catRows"></tbody>
+            </table>
+          </div>
+
+          <!-- Paginación -->
+          <div class="pagination-bar" id="paginationBar">
+            <span id="catResultsInfo" class="pagination-info"></span>
+            <div class="pagination-controls" id="paginationControls"></div>
+          </div>
+        </article>
+      </section>
+
+    </section>
+  </main>
+
+  <script is:inline>
+    /* ─── refs ─── */
+    const formPanelEl       = document.getElementById("catFormPanel");
+    const formTitleEl       = document.getElementById("catFormTitle");
+    const currentCategoryIdEl = document.getElementById("currentCategoryId");
+    const rowsEl            = document.getElementById("catRows");
+    const btnAddCategory    = document.getElementById("btnAddCategory");
+    const searchEl          = document.getElementById("searchCategories");
+    const rowsPerPageEl     = document.getElementById("rowsPerPage");
+    const resultsInfoEl     = document.getElementById("catResultsInfo");
+    const statsBarEl        = document.getElementById("catStatsBar");
+    const paginationControlsEl = document.getElementById("paginationControls");
+    const btnCopy           = document.getElementById("btnCopy");
+    const btnCsv            = document.getElementById("btnCsv");
+    const nombreEl          = document.getElementById("catNombre");
+    const descripcionEl     = document.getElementById("catDescripcion");
+    const imagenUrlEl       = document.getElementById("catImagenUrl");
+    const btnSave           = document.getElementById("btnSave");
+    const btnCancelEdit     = document.getElementById("btnCancelEdit");
+    const btnFormReset      = document.getElementById("btnFormReset");
+
+    /* ─── state ─── */
+    let categories=[], filteredCategories=[], formMode="create", currentPage=1;
+
+    /* ─── helpers ─── */
+    function setMode(mode,label){
+      formMode=mode;
+      if(!formTitleEl||!currentCategoryIdEl)return;
+      if(mode==="edit")formTitleEl.innerHTML=`Editando: <span style="color:#f97316;font-weight:700">${label||""}</span>`;
+      else{formTitleEl.textContent="Nueva categoría";currentCategoryIdEl.value="";}
+    }
+    function resetForm(){
+      if(!nombreEl||!descripcionEl||!imagenUrlEl)return;
+      nombreEl.value="";descripcionEl.value="";imagenUrlEl.value="";setMode("create");
+    }
+    function openForm(mode="create",label){
+      if(!formPanelEl)return;
+      formPanelEl.hidden=false;setMode(mode,label);
+      formPanelEl.scrollIntoView({behavior:"smooth",block:"start"});
+    }
+    function closeForm(){if(!formPanelEl)return;formPanelEl.hidden=true;resetForm();}
+    function fillForm(cat){
+      if(!nombreEl||!descripcionEl||!imagenUrlEl||!currentCategoryIdEl)return;
+      currentCategoryIdEl.value=String(cat.id);
+      nombreEl.value=cat.nombre||"";descripcionEl.value=cat.descripcion||"";imagenUrlEl.value=cat.imagenUrl||"";
+      openForm("edit",cat.nombre||"");
+    }
+    function truncate(text,max){const s=String(text||"");return s.length>max?s.slice(0,max)+"…":s;}
+
+    /* ─── filter + paginate ─── */
+    function applyFilters(){
+      const q=String(searchEl?.value||"").trim().toLowerCase();
+      filteredCategories=categories.filter(c=>{
+        if(!q)return true;
+        return String(c.nombre||"").toLowerCase().includes(q)||String(c.descripcion||"").toLowerCase().includes(q);
+      });
+    }
+    function getPageData(){
+      applyFilters();
+      const perPage=Number(rowsPerPageEl?.value||10);
+      const totalPages=Math.max(1,Math.ceil(filteredCategories.length/perPage));
+      if(currentPage>totalPages)currentPage=totalPages;
+      const start=(currentPage-1)*perPage;
+      return{items:filteredCategories.slice(start,start+perPage),total:filteredCategories.length,totalPages,perPage,start};
+    }
+
+    /* ─── pagination UI ─── */
+    function renderPagination({total,totalPages,start,items}){
+      if(resultsInfoEl) resultsInfoEl.textContent=total===0?"Sin resultados":`Mostrando ${start+1}–${start+items.length} de ${total} resultados`;
+      if(!paginationControlsEl)return;
+      paginationControlsEl.innerHTML="";
+      if(totalPages<=1)return;
+      const mkBtn=(label,page,active,disabled)=>{
+        const b=document.createElement("button");
+        b.className="page-btn"+(active?" active":"")+(disabled?" disabled":"");
+        b.innerHTML=label;b.disabled=disabled;
+        if(!disabled&&!active)b.addEventListener("click",()=>{currentPage=page;renderCategories();});
+        return b;
+      };
+      paginationControlsEl.appendChild(mkBtn("‹",currentPage-1,false,currentPage===1));
+      let prev=0;
+      const pages=new Set([1,totalPages]);
+      for(let i=Math.max(2,currentPage-2);i<=Math.min(totalPages-1,currentPage+2);i++)pages.add(i);
+      [...pages].sort((a,b)=>a-b).forEach(p=>{
+        if(prev&&p-prev>1)paginationControlsEl.appendChild(Object.assign(document.createElement("span"),{className:"page-ellipsis",textContent:"…"}));
+        paginationControlsEl.appendChild(mkBtn(p,p,p===currentPage,false));
+        prev=p;
+      });
+      paginationControlsEl.appendChild(mkBtn("›",currentPage+1,false,currentPage===totalPages));
+    }
+
+    /* ─── stats ─── */
+    function renderStats(){
+      if(!statsBarEl)return;
+      const total=categories.length;
+      const conImg=categories.filter(c=>c.imagenUrl).length;
+      const conProds=categories.filter(c=>c.productCount>0).length;
+      statsBarEl.innerHTML=`<span class="stat-chip">${total} total</span><span class="stat-chip stat-chip--green">${conImg} con imagen</span><span class="stat-chip stat-chip--orange">${conProds} con productos</span>`;
+    }
+
+    /* ─── render rows ─── */
+    function renderCategories(){
+      if(!rowsEl)return;
+      rowsEl.innerHTML="";
+      const pageData=getPageData();
+      pageData.items.forEach(cat=>{
+        const tr=document.createElement("tr");
+        const imgCell=cat.imagenUrl
+          ?`<div class="cat-thumb-wrap" data-cat-id="${cat.id}"><img src="${cat.imagenUrl}" alt="${cat.nombre}" class="cat-thumb" /></div>`
+          :`<span class="cat-no-img cat-thumb-wrap" data-cat-id="${cat.id}">Sin imagen</span>`;
+        const prodBadge=cat.productCount>0
+          ?`<span class="prod-count-badge">${cat.productCount}</span>`
+          :`<span class="no-data">0</span>`;
+        tr.innerHTML=`
+          <td class="td-id">${cat.id}</td>
+          <td><strong class="cat-nombre">${cat.nombre||""}</strong></td>
+          <td class="td-desc">${truncate(cat.descripcion,60)}</td>
+          <td>${imgCell}</td>
+          <td>${prodBadge}</td>
+          <td>
+            <div class="cat-row-actions">
+              <button class="row-icon-btn edit" data-action="edit" data-id="${cat.id}" type="button" title="Editar">
+                <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L18.8 8.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.1 1.1 3.75 3.75 1.1-1.1z"></path></svg>
+              </button>
+              <button class="row-icon-btn delete" data-action="delete" data-id="${cat.id}" type="button" title="Eliminar">
+                <svg viewBox="0 0 24 24"><path d="M6 7h12m-9 0V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m-8 0l1 13h8l1-13M10 11v6M14 11v6"></path></svg>
+              </button>
+            </div>
+          </td>`;
+        rowsEl.appendChild(tr);
+      });
+      renderPagination(pageData);
+      renderStats();
+    }
+
+    /* ─── fetch ─── */
+    async function fetchCategories(){
+      const r=await fetch("/api/categorias",{credentials:"include"});
+      const d=await r.json().catch(()=>({}));
+      if(!r.ok||!d?.success)throw new Error(d?.error||"No se pudieron cargar categorías");
+      categories=(Array.isArray(d.categorias)?d.categorias:[]).map(c=>({
+        id:c.Id_Categoria??c.id,nombre:c.Nombre??c.nombre??"",
+        descripcion:c.Descripcion??c.descripcion??"",
+        imagenUrl:c.Imagen_URL??c.imagenUrl??c.imagen??"",
+        productCount:c.productCount??0,
+      }));
+      try{
+        const pr=await fetch("/api/productos",{credentials:"include"});
+        const pd=await pr.json().catch(()=>({}));
+        if(pr.ok&&pd?.success){
+          const countMap={};
+          (Array.isArray(pd.productos)?pd.productos:[]).forEach(p=>{const id=Number(p.categoriaId||0);if(id)countMap[id]=(countMap[id]||0)+1;});
+          categories.forEach(c=>{c.productCount=countMap[c.id]||0;});
+        }
+      }catch{}
+      renderCategories();
+    }
+
+    function buildPayload(){return{nombre:nombreEl?.value?.trim()||"",descripcion:descripcionEl?.value?.trim()||"",imagenUrl:imagenUrlEl?.value?.trim()||""};}
+
+    /* ─── events ─── */
+    btnAddCategory?.addEventListener("click",()=>{resetForm();openForm("create");});
+    searchEl?.addEventListener("input",()=>{currentPage=1;renderCategories();});
+    rowsPerPageEl?.addEventListener("change",()=>{currentPage=1;renderCategories();});
+
+    btnSave?.addEventListener("click",async()=>{
+      const payload=buildPayload();
+      if(!payload.nombre){Modal.error("Error","El nombre de la categoría es obligatorio");return;}
+      try{
+        if(formMode==="edit"){
+          const catId=Number(currentCategoryIdEl?.value||0);
+          if(!catId){Modal.error("Error","Selecciona una categoría para editar");return;}
+          Modal.loading("Actualizando categoría","Guardando cambios...");
+          const r=await fetch(`/api/admin/categorias/${catId}`,{method:"PUT",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+          const d=await r.json().catch(()=>({}));
+          Modal.hideLoading();
+          if(!r.ok||!d?.success)throw new Error(d?.error||"No se pudo actualizar");
+          Modal.success("¡Listo!","Categoría actualizada correctamente",{autoClose:2500});
+        }else{
+          Modal.loading("Creando categoría","Por favor espera...");
+          const r=await fetch("/api/categorias/crear",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+          const d=await r.json().catch(()=>({}));
+          Modal.hideLoading();
+          if(!r.ok||!d?.success)throw new Error(d?.error||"No se pudo crear");
+          Modal.success("¡Categoría creada!","Fue agregada exitosamente",{autoClose:2500});
+        }
+        closeForm();await fetchCategories();
+      }catch(err){Modal.hideLoading();Modal.error("Error",err.message||"Error guardando categoría");}
+    });
+
+    btnCancelEdit?.addEventListener("click",closeForm);
+    btnFormReset?.addEventListener("click",resetForm);
+
+    rowsEl?.addEventListener("click",async(event)=>{
+      const target=event.target;
+      if(!(target instanceof Element))return;
+      const thumbWrap=target.closest(".cat-thumb-wrap");
+      if(thumbWrap){const catId=thumbWrap.dataset.catId;if(catId)openCatImageViewer(catId);return;}
+      const button=target.closest("button[data-action]");
+      if(!(button instanceof HTMLButtonElement))return;
+      const action=button.dataset.action,catId=Number(button.dataset.id||0);
+      if(!catId)return;
+      if(action==="edit"){const cat=categories.find(c=>Number(c.id)===catId);if(cat)fillForm(cat);return;}
+      if(action==="delete"){
+        const ok=await Modal.confirm("¿Eliminar categoría?","Esta acción es permanente y no se puede deshacer.",{confirmText:"Sí, eliminar",cancelText:"Cancelar"});
+        if(!ok)return;
+        try{
+          Modal.loading("Eliminando categoría","Por favor espera...");
+          const r=await fetch(`/api/admin/categorias/${catId}`,{method:"DELETE",credentials:"include"});
+          const d=await r.json().catch(()=>({}));
+          Modal.hideLoading();
+          if(!r.ok||!d?.success)throw new Error(d?.error||"No se pudo eliminar");
+          Modal.success("Eliminada","La categoría fue eliminada correctamente",{autoClose:2000});
+          closeForm();await fetchCategories();
+        }catch(err){Modal.hideLoading();Modal.error("Error",err.message||"Error eliminando categoría");}
+      }
+    });
+
+    btnCopy?.addEventListener("click",async()=>{
+      try{
+        const rows=filteredCategories.map(c=>`${c.id}\t${c.nombre}\t${c.descripcion}\t${c.productCount}`).join("\n");
+        await navigator.clipboard.writeText(`ID\tNOMBRE\tDESCRIPCION\tPRODUCTOS\n${rows}`);
+        Modal.success("Copiado","Datos copiados al portapapeles",{autoClose:1800});
+      }catch{Modal.error("Error","No se pudo copiar al portapapeles");}
+    });
+
+    btnCsv?.addEventListener("click",()=>{
+      const rows=filteredCategories.map(c=>`${c.id},"${String(c.nombre||"").replaceAll('"','""')}","${String(c.descripcion||"").replaceAll('"','""')}",${c.productCount}`).join("\n");
+      const blob=new Blob([`id,nombre,descripcion,productos\n${rows}`],{type:"text/csv;charset=utf-8;"});
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement("a");a.href=url;a.download="categorias.csv";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+      Modal.success("CSV","Archivo descargado",{autoClose:1800});
+    });
+
+    /* ─── Image Viewer ─── */
+    const catImgModal     = document.getElementById("catImageViewerModal");
+    const catImgPanel     = document.getElementById("catImageViewerPanel");
+    const catImgCloseBtn  = document.getElementById("catImageViewerClose");
+    const catImgPreviewEl = document.getElementById("catImageViewerImg");
+    const catImgEmptyEl   = document.getElementById("catImageViewerEmpty");
+    const catImgListEl    = document.getElementById("catImageViewerList");
+    const catImgNewUrlEl  = document.getElementById("catImageViewerNewUrl");
+    const catImgAddBtn    = document.getElementById("catImageViewerAddBtn");
+    const catImgSaveBtn   = document.getElementById("catImageViewerSave");
+    const catImgNameEl    = document.getElementById("catImageViewerName");
+    const catImgCancelBtn = document.getElementById("catImageViewerCancelBtn");
+    let catImgViewerCatId=null,catImgViewerUrls=[],catImgViewerSelectedIdx=0,catImgViewerMode="category",catDragSrcIdx=null;
+
+    function showCatImgModal(){if(!catImgModal||!catImgPanel)return;catImgModal.hidden=false;requestAnimationFrame(()=>{catImgModal.classList.add("is-open");catImgPanel.classList.add("is-open");});}
+    function closeCatImageViewer(){if(!catImgModal||!catImgPanel)return;catImgModal.classList.remove("is-open");catImgPanel.classList.remove("is-open");setTimeout(()=>{catImgModal.hidden=true;},200);}
+
+    function openCatImageViewer(catId){
+      const cat=categories.find(c=>Number(c.id)===Number(catId));if(!cat)return;
+      catImgViewerMode="category";catImgViewerCatId=cat.id;
+      catImgViewerUrls=cat.imagenUrl?[cat.imagenUrl]:[];catImgViewerSelectedIdx=0;
+      if(catImgNameEl)catImgNameEl.textContent=cat.nombre||"Categoría";
+      renderCatImageViewer();showCatImgModal();
+    }
+    function openCatImageViewerForForm(){
+      catImgViewerMode="form";catImgViewerCatId=null;
+      const url=imagenUrlEl?.value?.trim();catImgViewerUrls=url?[url]:[];catImgViewerSelectedIdx=0;
+      if(catImgNameEl)catImgNameEl.textContent=nombreEl?.value?.trim()||"Nueva categoría";
+      renderCatImageViewer();showCatImgModal();
+    }
+
+    function renderCatImageViewer(){
+      const has=catImgViewerUrls.length>0;
+      if(catImgPreviewEl){catImgPreviewEl.style.display=has?"block":"none";catImgPreviewEl.src=has?(catImgViewerUrls[catImgViewerSelectedIdx]||""):"";}
+      if(catImgEmptyEl)catImgEmptyEl.style.display=has?"none":"flex";
+      const counterEl=document.getElementById("catImageViewerCounter");
+      if(counterEl)counterEl.textContent=has?`Imagen ${catImgViewerSelectedIdx+1} de ${catImgViewerUrls.length}`:"";
+      if(!catImgListEl)return;
+      catImgListEl.innerHTML="";
+      catImgViewerUrls.forEach((url,idx)=>{
+        const row=document.createElement("div");
+        row.className="img-viewer-row"+(idx===catImgViewerSelectedIdx?" is-selected":"");
+        row.draggable=true;row.dataset.idx=String(idx);
+        row.innerHTML=`<div class="img-viewer-row-drag" title="Arrastrar"><svg viewBox="0 0 24 24"><path d="M8 6h.01M8 12h.01M8 18h.01M16 6h.01M16 12h.01M16 18h.01"></path></svg></div><img class="img-viewer-row-thumb" src="${url}" alt="img ${idx+1}" /><input class="img-viewer-row-url" type="text" value="${url}" data-idx="${idx}" /><button class="img-viewer-row-del" type="button"><svg viewBox="0 0 24 24"><path d="M6 7h12m-9 0V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m-8 0l1 13h8l1-13M10 11v6M14 11v6"></path></svg></button>`;
+        row.addEventListener("dragstart",e=>{catDragSrcIdx=idx;row.classList.add("is-dragging");e.dataTransfer.effectAllowed="move";});
+        row.addEventListener("dragend",()=>{row.classList.remove("is-dragging");catDragSrcIdx=null;catImgListEl.querySelectorAll(".img-viewer-row").forEach(r=>r.classList.remove("drag-over"));});
+        row.addEventListener("dragover",e=>{e.preventDefault();row.classList.add("drag-over");});
+        row.addEventListener("dragleave",()=>row.classList.remove("drag-over"));
+        row.addEventListener("drop",e=>{e.preventDefault();row.classList.remove("drag-over");if(catDragSrcIdx!==null&&catDragSrcIdx!==idx){const moved=catImgViewerUrls.splice(catDragSrcIdx,1)[0];catImgViewerUrls.splice(idx,0,moved);catImgViewerSelectedIdx=idx;renderCatImageViewer();}catDragSrcIdx=null;});
+        row.querySelector(".img-viewer-row-thumb")?.addEventListener("click",()=>{catImgViewerSelectedIdx=idx;renderCatImageViewer();});
+        row.querySelector(".img-viewer-row-url")?.addEventListener("input",e=>{catImgViewerUrls[idx]=e.target.value.trim();if(catImgPreviewEl&&idx===catImgViewerSelectedIdx)catImgPreviewEl.src=catImgViewerUrls[idx];});
+        row.querySelector(".img-viewer-row-del")?.addEventListener("click",()=>{catImgViewerUrls.splice(idx,1);catImgViewerSelectedIdx=Math.max(0,catImgViewerUrls.length-1);renderCatImageViewer();});
+        catImgListEl.appendChild(row);
+      });
+    }
+
+    catImgAddBtn?.addEventListener("click",()=>{const u=catImgNewUrlEl?.value?.trim();if(!u)return;catImgViewerUrls.push(u);catImgViewerSelectedIdx=catImgViewerUrls.length-1;if(catImgNewUrlEl)catImgNewUrlEl.value="";renderCatImageViewer();});
+    catImgCloseBtn?.addEventListener("click",closeCatImageViewer);
+    catImgCancelBtn?.addEventListener("click",closeCatImageViewer);
+    catImgModal?.addEventListener("click",e=>{if(e.target===catImgModal)closeCatImageViewer();});
+
+    catImgSaveBtn?.addEventListener("click",async()=>{
+      const cleanUrls=catImgViewerUrls.filter(u=>u.trim());
+      const firstUrl=cleanUrls[0]||"";
+      if(catImgViewerMode==="form"){if(imagenUrlEl)imagenUrlEl.value=firstUrl;closeCatImageViewer();return;}
+      if(!catImgViewerCatId)return;
+      const cat=categories.find(c=>Number(c.id)===Number(catImgViewerCatId));if(!cat)return;
+      try{
+        Modal.loading("Guardando imagen","Actualizando categoría...");
+        const res=await fetch(`/api/admin/categorias/${catImgViewerCatId}`,{method:"PUT",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify({nombre:cat.nombre||"",descripcion:cat.descripcion||"",imagenUrl:firstUrl})});
+        const data=await res.json().catch(()=>({}));
+        Modal.hideLoading();
+        if(!res.ok||!data?.success)throw new Error(data?.error||"No se pudo guardar la imagen");
+        closeCatImageViewer();Modal.success("¡Listo!","Imagen actualizada correctamente",{autoClose:2200});await fetchCategories();
+      }catch(err){Modal.hideLoading();Modal.error("Error",err.message||"Error guardando imagen");}
+    });
+
+    document.getElementById("btnCatOpenGallery")?.addEventListener("click",()=>openCatImageViewerForForm());
+
+    fetchCategories().catch(err=>Modal.error("Error",err.message||"No se pudieron cargar categorías"));
+  </script>
+
+  <script>
+    (function(){
+      try{const t=localStorage.getItem("theme");if(t==="dark")document.documentElement.classList.add("dark");else document.documentElement.classList.remove("dark");}catch{}
+      window.addEventListener("storage",e=>{if(e.key==="theme")document.documentElement.classList.toggle("dark",e.newValue==="dark");});
+    })();
+  </script>
+
+  <style is:global>
+    /* ══ BASE DARK ══ */
+    .cat-admin-page{min-height:100vh;padding:108px 20px 40px;background:#0a0b0e;}
+    .cat-admin-shell{width:100%;max-width:1400px;margin:0 auto;border:1px solid rgba(255,255,255,0.1);border-radius:16px;background:#111318;box-shadow:0 24px 60px rgba(0,0,0,0.5);padding:20px;}
+    .cat-admin-header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:16px;margin-bottom:16px;}
+    .cat-admin-kicker{margin:0;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;color:#e8521a;font-weight:700;}
+    .cat-admin-header h1{margin:4px 0 2px;font-size:2rem;color:#f7f7f7;line-height:1.1;}
+    .cat-admin-subtitle{margin:0;color:rgba(255,255,255,0.5);font-size:0.82rem;}
+    .cat-admin-top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+    .cat-add-btn{border:none;background:linear-gradient(135deg,#e8521a,#ff7e3a);color:#fff;border-radius:10px;padding:10px 16px;font-size:0.82rem;font-weight:700;display:inline-flex;align-items:center;gap:7px;cursor:pointer;box-shadow:0 4px 16px rgba(232,82,26,0.35);transition:transform 0.15s,box-shadow 0.15s;}
+    .cat-add-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(232,82,26,0.45);}
+    .cat-add-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.5;}
+    .cat-admin-back{text-decoration:none;color:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.04);border-radius:10px;padding:9px 14px;font-size:0.8rem;font-weight:600;transition:all 0.15s;}
+    .cat-admin-back:hover{background:rgba(255,255,255,0.08);color:#fff;}
+    .stats-bar{display:flex;gap:8px;flex-wrap:wrap;}
+    .stat-chip{font-size:0.72rem;font-weight:700;padding:3px 10px;border-radius:20px;background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.1);}
+    .stat-chip--green{background:rgba(22,163,74,0.15);color:#86efac;border-color:rgba(22,163,74,0.3);}
+    .stat-chip--orange{background:rgba(232,82,26,0.15);color:#ffd3c3;border-color:rgba(232,82,26,0.3);}
+    .cat-form-panel{margin-bottom:16px;}
+    .cat-card{border:1px solid rgba(255,255,255,0.1);border-radius:12px;background:#0f1114;padding:16px;}
+    .cat-card-form{border-left:3px solid #e8521a;}
+    .cat-form-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;}
+    .cat-form-header h2{margin:0;color:#f0f2f8;}
+    .cat-note{margin:0 0 14px;font-size:0.73rem;color:rgba(255,255,255,0.5);background:rgba(232,82,26,0.08);border:1px solid rgba(232,82,26,0.2);border-radius:8px;padding:8px 12px;}
+    .cat-form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+    .cat-field{display:flex;flex-direction:column;gap:4px;}
+    .cat-field label{font-size:0.68rem;font-weight:700;color:rgba(255,255,255,0.45);text-transform:uppercase;letter-spacing:0.07em;}
+    .cat-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;}
+    .btn-save-main{display:inline-flex;align-items:center;gap:7px;border:none;background:linear-gradient(135deg,#e8521a,#ff7e3a);color:#fff;border-radius:10px;padding:10px 20px;font-size:0.84rem;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(232,82,26,0.35);transition:transform 0.15s;}
+    .btn-save-main:hover{transform:translateY(-1px);}
+    .btn-save-main svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;}
+    .btn,.btn-cancel{border:1px solid rgba(255,255,255,0.2);border-radius:10px;padding:9px 14px;font-size:0.8rem;background:rgba(255,255,255,0.04);color:#e0e0e0;cursor:pointer;font-weight:600;transition:all 0.15s;}
+    .btn:hover,.btn-cancel:hover{background:rgba(255,255,255,0.08);}
+    .btn-open-gallery{display:inline-flex;align-items:center;gap:8px;width:100%;padding:12px 16px;border:1px dashed rgba(255,255,255,0.16);border-radius:12px;background:rgba(255,255,255,0.03);color:rgba(255,255,255,0.55);font-size:0.82rem;font-weight:600;cursor:pointer;transition:all 0.18s;justify-content:center;}
+    .btn-open-gallery:hover{border-color:rgba(232,82,26,0.5);background:rgba(232,82,26,0.06);color:#e8521a;}
+    .btn-open-gallery svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5;}
+    /* inputs */
+    .cat-admin-page input:not([type=hidden]),.cat-admin-page select{width:100%;border:1px solid rgba(255,255,255,0.15);border-radius:8px;padding:9px 10px;background:#16181d;color:#f0f0f0;font-size:0.8rem;margin-bottom:0;transition:border-color 0.15s;box-sizing:border-box;}
+    .cat-admin-page input:focus,.cat-admin-page select:focus{outline:none;border-color:rgba(232,82,26,0.5);background:#1a1c22;}
+    /* toolbar */
+    .cat-list-section{margin-top:12px;}
+    .cat-list-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+    .cat-list-header h2{margin:0;font-size:1.2rem;color:#f3f3f3;}
+    .cat-toolbar{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;border:1px solid rgba(255,255,255,0.1);background:#14161a;border-radius:10px;padding:10px 12px;margin-bottom:12px;}
+    .cat-toolbar-left,.cat-toolbar-right{display:inline-flex;align-items:center;gap:6px;font-size:0.74rem;color:rgba(255,255,255,0.6);}
+    .cat-toolbar-right{justify-self:end;}
+    .cat-toolbar-center{display:inline-flex;gap:5px;justify-self:center;}
+    .toolbar-select,.toolbar-search{margin:0;padding:6px 8px;font-size:0.74rem;border-radius:6px;border:1px solid rgba(255,255,255,0.15);min-width:64px;background:#16181d;color:#f0f0f0;}
+    .toolbar-search{width:220px;}
+    .mini-btn{border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.05);color:#ddd;border-radius:6px;padding:5px 10px;font-size:0.7rem;font-weight:700;cursor:pointer;transition:all 0.15s;}
+    .mini-btn:hover{background:rgba(255,255,255,0.1);}
+    .mini-btn.info{color:#93c5fd;border-color:rgba(59,130,246,0.4);}
+    /* table */
+    .cat-table-wrap{overflow:auto;max-height:62vh;border:1px solid rgba(255,255,255,0.1);border-radius:10px;}
+    .cat-table{width:100%;border-collapse:collapse;min-width:700px;font-size:0.78rem;background:#0f1114;}
+    .cat-table th,.cat-table td{border-bottom:1px solid rgba(255,255,255,0.07);padding:9px 10px;text-align:left;}
+    .cat-table th{position:sticky;top:0;background:#171a21;font-size:0.67rem;text-transform:uppercase;letter-spacing:0.07em;font-weight:700;z-index:1;}
+    .cat-table tr:hover td{background:rgba(255,255,255,0.03);}
+    .cat-th-actions{width:100px;text-align:center;}
+    .cat-row-actions{display:flex;align-items:center;gap:6px;justify-content:center;}
+    .cat-thumb-wrap{cursor:pointer;display:inline-block;}
+    .cat-thumb{width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,0.15);transition:transform 0.15s;}
+    .cat-thumb:hover{transform:scale(1.08);}
+    .cat-no-img{font-size:0.7rem;}
+    .td-id{font-size:0.72rem;}
+    .cat-nombre{display:block;}
+    .td-desc{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    .prod-count-badge{display:inline-block;font-size:0.67rem;font-weight:700;padding:2px 10px;border-radius:20px;background:rgba(59,130,246,0.15);color:#93c5fd;border:1px solid rgba(59,130,246,0.3);}
+    .no-data{font-size:0.72rem;}
+    .row-icon-btn{width:30px;height:30px;border-radius:6px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.04);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.15s;}
+    .row-icon-btn:hover{transform:translateY(-1px);}
+    .row-icon-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+    .row-icon-btn.edit{color:#7dd3fc;border-color:rgba(125,211,252,0.4);}
+    .row-icon-btn.edit:hover{background:rgba(125,211,252,0.1);}
+    .row-icon-btn.delete{color:#fda4af;border-color:rgba(253,164,175,0.4);}
+    .row-icon-btn.delete:hover{background:rgba(239,68,68,0.1);}
+    /* pagination */
+    .pagination-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 4px 4px;}
+    .pagination-info{font-size:0.72rem;color:rgba(255,255,255,0.45);}
+    .pagination-controls{display:flex;align-items:center;gap:4px;}
+    .page-btn{min-width:32px;height:32px;border-radius:8px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.7);font-size:0.78rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:all 0.15s;padding:0 6px;}
+    .page-btn:hover:not(.disabled):not(.active){background:rgba(255,255,255,0.1);color:#fff;}
+    .page-btn.active{background:linear-gradient(135deg,#e8521a,#ff7e3a);border-color:transparent;color:#fff;box-shadow:0 2px 8px rgba(232,82,26,0.4);}
+    .page-btn.disabled{opacity:0.3;cursor:not-allowed;}
+    .page-ellipsis{color:rgba(255,255,255,0.3);font-size:0.78rem;padding:0 4px;user-select:none;}
+
+    /* ── Dark explicit ── */
+    html.dark .cat-table th{color:rgba(255,255,255,0.6);}
+    html.dark .cat-table th,.cat-table td{color:#f0f2f8;}
+    html.dark .td-id,.html.dark .no-data{color:rgba(255,255,255,0.6);}
+    html.dark .cat-nombre{color:#ffffff;}
+    html.dark .td-desc{color:rgba(255,255,255,0.75);}
+    html.dark .cat-no-img{color:rgba(255,255,255,0.35);}
+
+    /* ══ LIGHT MODE ══ */
+    html:not(.dark) .cat-admin-page{background:#f1f5f9;}
+    html:not(.dark) .cat-admin-shell{background:#fff;border-color:rgba(15,23,42,0.1);box-shadow:0 8px 32px rgba(15,23,42,0.08);}
+    html:not(.dark) .cat-admin-header{border-bottom-color:rgba(15,23,42,0.1);}
+    html:not(.dark) .cat-admin-header h1{color:#0f172a;}
+    html:not(.dark) .cat-admin-subtitle{color:rgba(15,23,42,0.5);}
+    html:not(.dark) .cat-admin-back{border-color:rgba(15,23,42,0.2);background:rgba(15,23,42,0.04);color:rgba(15,23,42,0.7);}
+    html:not(.dark) .cat-admin-back:hover{background:rgba(15,23,42,0.08);color:#0f172a;}
+    html:not(.dark) .stat-chip{background:rgba(15,23,42,0.06);color:rgba(15,23,42,0.6);border-color:rgba(15,23,42,0.12);}
+    html:not(.dark) .stat-chip--green{background:rgba(22,163,74,0.1);color:#15803d;border-color:rgba(22,163,74,0.25);}
+    html:not(.dark) .stat-chip--orange{background:rgba(232,82,26,0.08);color:#c2410c;border-color:rgba(232,82,26,0.25);}
+    html:not(.dark) .cat-card{background:#f8fafc;border-color:rgba(15,23,42,0.1);}
+    html:not(.dark) .cat-note{color:rgba(15,23,42,0.6);background:rgba(232,82,26,0.05);border-color:rgba(232,82,26,0.18);}
+    html:not(.dark) .cat-form-header h2,.html:not(.dark) .cat-list-header h2{color:#0f172a;}
+    html:not(.dark) .cat-list-header h2{color:#0f172a;}
+    html:not(.dark) .cat-field label{color:rgba(15,23,42,0.5);}
+    html:not(.dark) .cat-admin-page input:not([type=hidden]),.html:not(.dark) .cat-admin-page select{background:#fff;border-color:rgba(15,23,42,0.18);color:#0f172a;}
+    html:not(.dark) .cat-admin-page input:not([type=hidden]){background:#fff;border-color:rgba(15,23,42,0.18);color:#0f172a;}
+    html:not(.dark) .cat-admin-page select{background:#fff;border-color:rgba(15,23,42,0.18);color:#0f172a;}
+    html:not(.dark) .btn,.html:not(.dark) .btn-cancel{background:rgba(15,23,42,0.04);border-color:rgba(15,23,42,0.18);color:#0f172a;}
+    html:not(.dark) .btn{background:rgba(15,23,42,0.04);border-color:rgba(15,23,42,0.18);color:#0f172a;}
+    html:not(.dark) .btn-cancel{background:rgba(15,23,42,0.04);border-color:rgba(15,23,42,0.18);color:#0f172a;}
+    html:not(.dark) .btn-open-gallery{border-color:rgba(15,23,42,0.18);background:rgba(15,23,42,0.02);color:rgba(15,23,42,0.5);}
+    html:not(.dark) .cat-toolbar{background:#f1f5f9;border-color:rgba(15,23,42,0.1);}
+    html:not(.dark) .cat-toolbar-left,.cat-toolbar-right{color:rgba(15,23,42,0.6);}
+    html:not(.dark) .cat-toolbar-left{color:rgba(15,23,42,0.6);}
+    html:not(.dark) .cat-toolbar-right{color:rgba(15,23,42,0.6);}
+    html:not(.dark) .toolbar-select,.toolbar-search{background:#fff;border-color:rgba(15,23,42,0.18);color:#0f172a;}
+    html:not(.dark) .toolbar-select{background:#fff;border-color:rgba(15,23,42,0.18);color:#0f172a;}
+    html:not(.dark) .toolbar-search{background:#fff;border-color:rgba(15,23,42,0.18);color:#0f172a;}
+    html:not(.dark) .mini-btn{background:rgba(15,23,42,0.04);border-color:rgba(15,23,42,0.18);color:#334155;}
+    html:not(.dark) .cat-table-wrap{border-color:rgba(15,23,42,0.1);}
+    html:not(.dark) .cat-table{background:#fff;}
+    html:not(.dark) .cat-table th{background:#f1f5f9;color:rgba(15,23,42,0.5);}
+    html:not(.dark) .cat-table th,html:not(.dark) .cat-table td{border-bottom-color:rgba(15,23,42,0.07);color:#1e293b;}
+    html:not(.dark) .cat-table tr:hover td{background:rgba(15,23,42,0.02);}
+    html:not(.dark) .td-id{color:rgba(15,23,42,0.45);}
+    html:not(.dark) .cat-nombre{color:#0f172a;}
+    html:not(.dark) .td-desc{color:rgba(15,23,42,0.65);}
+    html:not(.dark) .cat-no-img{color:rgba(15,23,42,0.35);}
+    html:not(.dark) .no-data{color:rgba(15,23,42,0.35);}
+    html:not(.dark) .prod-count-badge{background:rgba(59,130,246,0.08);color:#1d4ed8;border-color:rgba(59,130,246,0.25);}
+    html:not(.dark) .row-icon-btn{background:rgba(15,23,42,0.03);border-color:rgba(15,23,42,0.15);}
+    html:not(.dark) .row-icon-btn.edit{color:#0284c7;border-color:rgba(2,132,199,0.35);}
+    html:not(.dark) .row-icon-btn.edit:hover{background:rgba(2,132,199,0.08);}
+    html:not(.dark) .row-icon-btn.delete{color:#dc2626;border-color:rgba(220,38,38,0.35);}
+    html:not(.dark) .row-icon-btn.delete:hover{background:rgba(220,38,38,0.08);}
+    html:not(.dark) .pagination-info{color:rgba(15,23,42,0.5);}
+    html:not(.dark) .page-btn{background:rgba(15,23,42,0.04);border-color:rgba(15,23,42,0.15);color:rgba(15,23,42,0.7);}
+    html:not(.dark) .page-btn:hover:not(.disabled):not(.active){background:rgba(15,23,42,0.1);color:#0f172a;}
+    html:not(.dark) .page-ellipsis{color:rgba(15,23,42,0.3);}
+
+    /* Image Viewer */
+    .img-viewer-modal{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,0.6);backdrop-filter:blur(12px);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity 0.22s ease;}
+    .img-viewer-modal.is-open{opacity:1;pointer-events:auto;}
+    .img-viewer-modal[hidden]{display:none !important;}
+    .img-viewer-panel{width:calc(100vw - 40px);max-width:520px;max-height:calc(100vh - 60px);overflow-y:auto;border-radius:24px;background:#1a1d25;box-shadow:0 0 0 1px rgba(255,255,255,0.06),0 24px 60px rgba(0,0,0,0.5);padding:0;position:relative;color:#eef0f6;transform:translateY(16px) scale(0.96);opacity:0;transition:transform 0.28s cubic-bezier(0.16,1,0.3,1),opacity 0.22s ease;}
+    .img-viewer-panel.is-open{transform:translateY(0) scale(1);opacity:1;}
+    .img-viewer-panel::-webkit-scrollbar{width:6px;}
+    .img-viewer-panel::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.12);border-radius:10px;}
+    .img-viewer-header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px 14px;border-bottom:1px solid rgba(255,255,255,0.06);}
+    .img-viewer-header-text{display:flex;flex-direction:column;gap:4px;}
+    .img-viewer-badge{display:inline-block;width:fit-content;font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;padding:3px 10px;border-radius:20px;background:linear-gradient(135deg,#e8521a,#ff7e3a);color:#fff;}
+    .img-viewer-title{margin:0;font-size:1.1rem;font-weight:800;color:#f4f5f9;}
+    .img-viewer-close{width:36px;height:36px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.6);cursor:pointer;display:grid;place-items:center;transition:all 0.15s;}
+    .img-viewer-close:hover{background:rgba(255,255,255,0.1);color:#fff;}
+    .img-viewer-close svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+    .img-viewer-preview-card{padding:16px 24px 0;}
+    .img-viewer-preview{width:100%;aspect-ratio:4/3;border-radius:16px;background:#12141a;border:1px solid rgba(255,255,255,0.06);overflow:hidden;display:grid;place-items:center;}
+    .img-viewer-img{width:100%;height:100%;object-fit:contain;display:block;}
+    .img-viewer-empty{display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,0.25);font-size:0.82rem;}
+    .img-viewer-empty svg{width:40px;height:40px;stroke:currentColor;fill:none;stroke-width:1.2;opacity:0.5;}
+    .img-viewer-counter{margin:8px 0 0;text-align:center;font-size:0.72rem;color:rgba(255,255,255,0.38);font-weight:600;}
+    .img-viewer-section{padding:14px 24px 0;}
+    .img-viewer-section-label{margin:0 0 10px;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.4);}
+    .img-viewer-list{display:flex;flex-direction:column;gap:6px;}
+    .img-viewer-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.03);transition:all 0.18s;}
+    .img-viewer-row:hover{background:rgba(255,255,255,0.06);}
+    .img-viewer-row.is-selected{border-color:rgba(232,82,26,0.5);background:rgba(232,82,26,0.08);}
+    .img-viewer-row-thumb{width:48px;height:48px;border-radius:10px;object-fit:cover;cursor:pointer;flex-shrink:0;border:2px solid rgba(255,255,255,0.08);transition:all 0.15s;}
+    .img-viewer-row-thumb:hover{border-color:rgba(232,82,26,0.6);transform:scale(1.05);}
+    .img-viewer-row.is-selected .img-viewer-row-thumb{border-color:#e8521a;}
+    .img-viewer-row-url{flex:1;min-width:0;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:10px 12px;color:#c8ccd6;font-size:0.74rem;font-family:'SF Mono',monospace;}
+    .img-viewer-row-url:focus{outline:none;border-color:rgba(232,82,26,0.5);}
+    .img-viewer-row-del{width:34px;height:34px;flex-shrink:0;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.03);color:rgba(255,255,255,0.4);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:all 0.15s;}
+    .img-viewer-row-del:hover{background:rgba(239,68,68,0.12);border-color:rgba(239,68,68,0.3);color:#f87171;}
+    .img-viewer-row-del svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+    .img-viewer-add-row{display:flex;gap:10px;}
+    .img-viewer-input-wrap{flex:1;min-width:0;position:relative;}
+    .img-viewer-input-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:rgba(255,255,255,0.3);fill:none;stroke-width:2;pointer-events:none;}
+    .img-viewer-input{width:100%;box-sizing:border-box;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:11px 14px 11px 36px;color:#d0d4de;font-size:0.82rem;}
+    .img-viewer-input:focus{outline:none;border-color:rgba(232,82,26,0.5);}
+    .img-viewer-input::placeholder{color:rgba(255,255,255,0.22);}
+    .img-viewer-add-btn{display:inline-flex;align-items:center;gap:6px;border:none;background:linear-gradient(135deg,#22c45e,#16a34a);color:#fff;border-radius:12px;padding:10px 18px;font-size:0.82rem;font-weight:700;cursor:pointer;white-space:nowrap;transition:all 0.15s;}
+    .img-viewer-add-btn:hover{transform:translateY(-1px);}
+    .img-viewer-add-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.5;}
+    .img-viewer-footer{display:flex;justify-content:flex-end;gap:10px;padding:18px 24px 22px;border-top:1px solid rgba(255,255,255,0.06);margin-top:18px;}
+    .img-viewer-cancel{border-radius:12px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.7);font-size:0.84rem;font-weight:600;padding:10px 20px;cursor:pointer;transition:all 0.15s;}
+    .img-viewer-cancel:hover{background:rgba(255,255,255,0.08);color:#fff;}
+    .img-viewer-save{display:inline-flex;align-items:center;gap:7px;border-radius:12px;border:none;background:linear-gradient(135deg,#e8521a,#ff7e3a);color:#fff;font-size:0.84rem;font-weight:700;padding:10px 24px;cursor:pointer;transition:all 0.15s;}
+    .img-viewer-save:hover{transform:translateY(-1px);}
+    .img-viewer-save svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.5;}
+    .img-viewer-row-drag{width:24px;flex-shrink:0;cursor:grab;display:grid;place-items:center;color:rgba(255,255,255,0.2);transition:color 0.15s;}
+    .img-viewer-row-drag:hover{color:rgba(255,255,255,0.5);}
+    .img-viewer-row-drag svg{width:18px;height:18px;stroke:currentColor;fill:currentColor;stroke-width:3;}
+    .img-viewer-row.is-dragging{opacity:0.4;transform:scale(0.97);}
+    .img-viewer-row.drag-over{border-color:rgba(232,82,26,0.6);background:rgba(232,82,26,0.1);}
+    html:not(.dark) .img-viewer-panel{background:#fff;color:#0f172a;}
+    html:not(.dark) .img-viewer-header{border-color:rgba(15,23,42,0.08);}
+    html:not(.dark) .img-viewer-title{color:#0f172a;}
+    html:not(.dark) .img-viewer-close{border-color:rgba(15,23,42,0.12);background:#f5f7fa;color:rgba(15,23,42,0.5);}
+    html:not(.dark) .img-viewer-preview{background:#f1f5f9;border-color:rgba(15,23,42,0.1);}
+    html:not(.dark) .img-viewer-row{background:#f9fafb;border-color:rgba(15,23,42,0.08);}
+    html:not(.dark) .img-viewer-row:hover{background:#f0f3f8;}
+    html:not(.dark) .img-viewer-row-url{background:#fff;border-color:rgba(15,23,42,0.12);color:#334155;}
+    html:not(.dark) .img-viewer-input{background:#fff;border-color:rgba(15,23,42,0.12);color:#0f172a;}
+    html:not(.dark) .img-viewer-footer{border-color:rgba(15,23,42,0.08);}
+    html:not(.dark) .img-viewer-cancel{border-color:rgba(15,23,42,0.15);background:#f5f7fa;color:rgba(15,23,42,0.7);}
+    html:not(.dark) .img-viewer-section-label{color:rgba(15,23,42,0.45);}
+    html:not(.dark) .img-viewer-counter{color:rgba(15,23,42,0.4);}
+    html:not(.dark) .img-viewer-row-drag{color:rgba(15,23,42,0.25);}
+
+    @media(max-width:1100px){.cat-admin-header{flex-direction:column}.cat-admin-top-actions{width:100%}.cat-toolbar{grid-template-columns:1fr}.cat-toolbar-center,.cat-toolbar-right{justify-self:start}}
+    @media(max-width:820px){.cat-form-grid{grid-template-columns:1fr}.toolbar-search{width:100%}.pagination-bar{flex-direction:column;align-items:flex-start}}
+  </style>
+</BaseLayout>

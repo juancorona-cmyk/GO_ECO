@@ -42,12 +42,20 @@
   --text-muted : #555555;
   --tech-orange: #fb670b;
 
+<<<<<<< HEAD
   /* ── Curvas de animación ── */
+=======
+  /* ── Curvas de animación (igual que el reveal) ── */
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   --ease-elegant: cubic-bezier(0.65, 0, 0.35, 1);
 
   /* ── Posiciones del carrusel ── */
   --item1-transform: translateX(-100%) translateY(-2%) scale(1.5);
+<<<<<<< HEAD
   --item1-filter   : blur(20px);   /* ✅ 40px → 20px */
+=======
+  --item1-filter   : blur(40px);
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   --item1-zIndex   : 11;
   --item1-opacity  : 0;
   --item2-transform: translateX(0);
@@ -63,7 +71,11 @@
   --item4-zIndex   : 8;
   --item4-opacity  : 1;
   --item5-transform: translate(120%, 30%) scale(0.3);
+<<<<<<< HEAD
   --item5-filter   : blur(20px);   /* ✅ 40px → 20px */
+=======
+  --item5-filter   : blur(40px);
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   --item5-zIndex   : 7;
   --item5-opacity  : 0;
 }
@@ -184,6 +196,7 @@ body, html {
    5. HERO — GRID DE IDIOMAS
    ============================================================================ */
 .hero-download-grid {
+<<<<<<< HEAD
   display        : flex;
   flex-direction : row;
   flex-wrap      : nowrap;
@@ -196,6 +209,18 @@ body, html {
 .hero-download-item {
   padding        : 26px 40px;   /* mais padding horizontal para não ficarem estreitos */
   min-width      : 160px;
+=======
+  display              : grid;
+  grid-template-columns: repeat(2, 220px);
+  gap                  : 18px;
+  width                : fit-content;
+  margin               : 0 auto;
+  justify-content      : center;
+}
+
+.hero-download-item {
+  padding        : 26px 22px;
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   background     : rgba(255, 255, 255, 0.09);
   border         : 1px solid rgba(255, 255, 255, 0.25);
   border-radius  : 14px;
@@ -285,10 +310,17 @@ body, html {
   to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
+<<<<<<< HEAD
 /* ✅ showContent — sin blur, solo translateY suave */
 @keyframes showContent {
   from { transform: translateY(-8px); opacity: 0; }
   to   { transform: translateY(0);    opacity: 1; }
+=======
+/* ✅ showContent igual al reveal: scale(0.95)+blur(10px) → scale(1)+blur(0) */
+@keyframes showContent {
+  from { transform: translateY(-14px); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 }
 
 
@@ -367,15 +399,23 @@ body, html {
 
 .carousel .list .item {
   position: absolute; left: 0%; width: 70%; height: 100%;
+<<<<<<< HEAD
   transition: left 0.4s, opacity 0.4s, width 0.4s; /* ✅ 0.5s → 0.4s */
+=======
+  transition: left 0.5s, opacity 0.5s, width 0.5s;
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 }
 
 .carousel .list .item img.catalog-thumb {
   width: 45%; height: auto; max-height: 80%;
   object-fit: contain;
   position: absolute; right: 5%; top: 50%;
+<<<<<<< HEAD
   transform: translateY(-50%);
   transition: right 0.4s; /* ✅ 1.5s → 0.4s — era el más lento */
+=======
+  transform: translateY(-50%); transition: right 1.5s;
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 }
 
 .carousel .list .item .introduce {
@@ -386,7 +426,11 @@ body, html {
   display: flex; flex-direction: column; justify-content: center; gap: 20px;
 }
 .carousel .list .item:nth-child(2) .introduce {
+<<<<<<< HEAD
   opacity: 1; pointer-events: auto; transition: opacity 0.35s; /* ✅ 0.5s → 0.35s */
+=======
+  opacity: 1; pointer-events: auto; transition: opacity 0.5s;
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 }
 
 
@@ -495,6 +539,7 @@ body, html {
 
 /* ============================================================================
    11. CAROUSEL — POSICIONES Y ANIMACIONES
+<<<<<<< HEAD
    ✅ CAMBIOS CLAVE:
      · blur en textos: 10px → 3px (casi imperceptible, no "borroso")
      · transition opacity: 1s → 0.35s
@@ -502,6 +547,12 @@ body, html {
      · transition filter: 0.8s → 0.3s
      · transition-delays: 0.4/0.5/0.6/0.7s → 0.1/0.15/0.2/0.25s
      · next/prev animations: 1.2s → 0.4s
+=======
+   Animaciones idénticas al reveal:
+     · scale(0.95) blur(10px) opacity 0  →  scale(1) blur(0) opacity 1
+     · opacity 1s ease-out | transform 1.2s ease-elegant | filter 0.8s ease-out
+     · transition-delay escalonado: 0.4s · 0.5s · 0.6s · 0.7s
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
    ============================================================================ */
 
 .carousel .list .item:nth-child(1)   { transform: var(--item1-transform); filter: var(--item1-filter); z-index: var(--item1-zIndex); opacity: var(--item1-opacity); pointer-events: none; }
@@ -511,11 +562,16 @@ body, html {
 .carousel .list .item:nth-child(5)   { transform: var(--item5-transform); filter: var(--item5-filter); opacity: var(--item5-opacity); pointer-events: none; }
 .carousel .list .item:nth-child(n+6) { opacity: 0; }
 
+<<<<<<< HEAD
 /* ── Estado inicial de los textos ── */
+=======
+/* ── Estado inicial de los textos (igual que reveal-content img) ── */
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 .carousel .list .item .introduce .title,
 .carousel .list .item .introduce .topic,
 .carousel .list .item .introduce .des,
 .carousel .list .item .introduce .catalog-actions {
+<<<<<<< HEAD
   transform : scale(0.97);          /* ✅ 0.95 → 0.97 (menos exagerado) */
   opacity   : 0;
   filter    : blur(3px);            /* ✅ 10px → 3px */
@@ -526,28 +582,53 @@ body, html {
 }
 
 /* ── Estado activo: :nth-child(2) ── */
+=======
+  transform : scale(0.95);
+  opacity   : 0;
+  filter    : blur(10px);
+  transition:
+    opacity   1s   ease-out,
+    transform 1.2s var(--ease-elegant),
+    filter    0.8s ease-out;
+}
+
+/* ── Estado activo: :nth-child(2) — igual que .reveal-container.active .reveal-content img ── */
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 .carousel .list .item:nth-child(2) .introduce .title {
   transform        : scale(1);
   opacity          : 1;
   filter           : blur(0px);
+<<<<<<< HEAD
   transition-delay : 0.1s;          /* ✅ 0.4s → 0.1s */
+=======
+  transition-delay : 0.4s;
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 }
 .carousel .list .item:nth-child(2) .introduce .topic {
   transform        : scale(1);
   opacity          : 1;
   filter           : blur(0px);
+<<<<<<< HEAD
   transition-delay : 0.15s;         /* ✅ 0.5s → 0.15s */
+=======
+  transition-delay : 0.5s;
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 }
 .carousel .list .item:nth-child(2) .introduce .des {
   transform        : scale(1);
   opacity          : 1;
   filter           : blur(0px);
+<<<<<<< HEAD
   transition-delay : 0.2s;          /* ✅ 0.6s → 0.2s */
+=======
+  transition-delay : 0.6s;
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 }
 .carousel .list .item:nth-child(2) .introduce .catalog-actions {
   transform        : scale(1);
   opacity          : 1;
   filter           : blur(0px);
+<<<<<<< HEAD
   transition-delay : 0.25s;         /* ✅ 0.7s → 0.25s */
 }
 
@@ -560,14 +641,31 @@ body, html {
 .carousel.prev .list .item:nth-child(4) { animation: transformFromPosition3 0.4s var(--ease-elegant) 1 forwards; }
 .carousel.prev .list .item:nth-child(3) { animation: transformFromPosition2 0.4s var(--ease-elegant) 1 forwards; }
 .carousel.prev .list .item:nth-child(2) { animation: transformFromPosition1 0.4s var(--ease-elegant) 1 forwards; }
+=======
+  transition-delay : 0.7s;
+}
+
+/* ── Next / Prev — duración alineada con el reveal (1.2s, ease-elegant) ── */
+.carousel.next .item:nth-child(1) { animation: transformFromPosition2 1.2s var(--ease-elegant) 1 forwards; }
+.carousel.next .item:nth-child(2) { animation: transformFromPosition3 1.2s var(--ease-elegant) 1 forwards; }
+.carousel.next .item:nth-child(3) { animation: transformFromPosition4 1.2s var(--ease-elegant) 1 forwards; }
+.carousel.next .item:nth-child(4) { animation: transformFromPosition5 1.2s var(--ease-elegant) 1 forwards; }
+.carousel.prev .list .item:nth-child(5) { animation: transformFromPosition4 1.2s var(--ease-elegant) 1 forwards; }
+.carousel.prev .list .item:nth-child(4) { animation: transformFromPosition3 1.2s var(--ease-elegant) 1 forwards; }
+.carousel.prev .list .item:nth-child(3) { animation: transformFromPosition2 1.2s var(--ease-elegant) 1 forwards; }
+.carousel.prev .list .item:nth-child(2) { animation: transformFromPosition1 1.2s var(--ease-elegant) 1 forwards; }
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 
 @keyframes transformFromPosition1 { from { transform: var(--item1-transform); filter: var(--item1-filter); opacity: var(--item1-opacity); } }
 @keyframes transformFromPosition2 { from { transform: var(--item2-transform); filter: var(--item2-filter); opacity: var(--item2-opacity); } }
 @keyframes transformFromPosition3 { from { transform: var(--item3-transform); filter: var(--item3-filter); opacity: var(--item3-opacity); } }
 @keyframes transformFromPosition4 { from { transform: var(--item4-transform); filter: var(--item4-filter); opacity: var(--item4-opacity); } }
 @keyframes transformFromPosition5 { from { transform: var(--item5-transform); filter: var(--item5-filter); opacity: var(--item5-opacity); } }
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 /* ============================================================================
    12. RESPONSIVE — PC PEQUEÑO (≤ 1280px)
    ============================================================================ */
@@ -829,8 +927,12 @@ body, html {
 
 /* ============================================================================
    17. DARK MODE MÓVIL
+<<<<<<< HEAD
    ============================================================================ */
 
    .download-btn {
     align-self: flex-start;
 }
+=======
+   ============================================================================ */
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc

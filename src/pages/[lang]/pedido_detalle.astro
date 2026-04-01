@@ -1,0 +1,681 @@
+---
+// src/pages/[lang]/mi-cuenta/pedido/[id].astro
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { languages, translations } from "../../i18n";
+
+export function getStaticPaths() {
+  return Object.keys(languages).map((lang) => ({
+    params: { lang, id: undefined },
+  }));
+}
+
+const { lang, id } = Astro.params;
+const currentLang = lang && lang in translations ? lang : "es";
+---
+
+<BaseLayout title="Detalle del Pedido" currentLang={currentLang}>
+
+<main class="od-page">
+
+  <!-- HEADER -->
+  <div class="od-header">
+    <a href={`/${currentLang}/mi-cuenta`} class="od-back">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      Mis pedidos
+    </a>
+    <div class="od-title-wrap">
+      <h1 class="od-title">Detalle del Pedido</h1>
+      <div id="od-order-badge" class="od-order-badge"></div>
+    </div>
+  </div>
+
+  <!-- LOADING -->
+  <div id="od-loading" class="od-loading">
+    <div class="od-spinner"></div>
+    <p>Cargando detalle…</p>
+  </div>
+
+  <!-- ERROR -->
+  <div id="od-error" class="od-error" hidden>
+    <span class="od-error-icon">⚠️</span>
+    <p id="od-error-msg">No se pudo cargar el pedido.</p>
+    <a href={`/${currentLang}/mi-cuenta`} class="od-btn-back">Volver a mis pedidos</a>
+  </div>
+
+  <!-- CONTENT -->
+  <div id="od-content" hidden>
+
+    <!-- TOP META BAR -->
+    <div class="od-meta-bar">
+      <div class="od-meta-item">
+        <span class="od-meta-label">Fecha</span>
+        <strong id="od-fecha"></strong>
+      </div>
+      <div class="od-meta-sep"></div>
+      <div class="od-meta-item">
+        <span class="od-meta-label">Estado</span>
+        <span id="od-estado-chip" class="od-estado-chip"></span>
+      </div>
+      <div class="od-meta-sep"></div>
+      <div class="od-meta-item">
+        <span class="od-meta-label">Total</span>
+        <strong id="od-total-top" class="od-total-top"></strong>
+      </div>
+    </div>
+
+    <!-- GRID PRINCIPAL -->
+    <div class="od-grid">
+
+      <!-- ── IZQUIERDA ── -->
+      <div class="od-left">
+
+        <!-- PRODUCTOS -->
+        <section class="od-card">
+          <div class="od-card-head">
+            <span class="od-card-icon">📦</span>
+            <h2>Productos comprados</h2>
+          </div>
+          <div id="od-items" class="od-items"></div>
+        </section>
+
+        <!-- ENVÍO -->
+        <section class="od-card" id="od-ship-card">
+          <div class="od-card-head">
+            <span class="od-card-icon">🚚</span>
+            <h2>Información de Envío</h2>
+          </div>
+          <div id="od-envio" class="od-envio-body"></div>
+        </section>
+
+        <!-- NOTAS -->
+        <section class="od-card" id="od-notes-card" hidden>
+          <div class="od-card-head">
+            <span class="od-card-icon">✎</span>
+            <h2>Notas del pedido</h2>
+          </div>
+          <p id="od-notas" class="od-notas-text"></p>
+        </section>
+
+      </div>
+
+      <!-- ── DERECHA ── -->
+      <div class="od-right">
+
+        <!-- RESUMEN DE COSTOS -->
+        <section class="od-card od-sticky-card">
+          <div class="od-card-head">
+            <span class="od-card-icon">🧾</span>
+            <h2>Resumen de costos</h2>
+          </div>
+          <div class="od-cost-lines">
+            <div class="od-cost-line">
+              <span>Subtotal productos</span>
+              <strong id="od-subtotal"></strong>
+            </div>
+            <div class="od-cost-line">
+              <span>Costo de envío</span>
+              <strong id="od-costo-envio"></strong>
+            </div>
+            <div class="od-cost-divider"></div>
+            <div class="od-cost-line od-cost-total">
+              <span>Total pagado</span>
+              <strong id="od-total-sum"></strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGO -->
+        <section class="od-card" id="od-pay-card">
+          <div class="od-card-head">
+            <span class="od-card-icon">💳</span>
+            <h2>Método de pago</h2>
+          </div>
+          <div id="od-pago" class="od-pago-body"></div>
+        </section>
+
+        <!-- DIRECCIÓN -->
+        <section class="od-card">
+          <div class="od-card-head">
+            <span class="od-card-icon">📍</span>
+            <h2>Dirección de entrega</h2>
+          </div>
+          <div id="od-direccion" class="od-direccion-body"></div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script is:inline define:vars={{ currentLang }}>
+(function () {
+
+  // ── Utils ──
+  const $ = (id) => document.getElementById(id);
+  const fmt = (v) =>
+    `$${Number(v || 0).toLocaleString("es-MX", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    })} MXN`;
+
+  function fmtDate(str) {
+    if (!str) return "—";
+    try {
+      return new Date(str).toLocaleDateString("es-MX", {
+        year: "numeric", month: "long", day: "numeric",
+      });
+    } catch { return str; }
+  }
+
+  function fmtDateShort(str) {
+    if (!str) return "—";
+    try {
+      return new Date(str).toLocaleDateString("es-MX", {
+        weekday: "short", month: "short", day: "numeric",
+      });
+    } catch { return str; }
+  }
+
+  // ── Estado chip ──
+  const ESTADO_MAP = {
+    pagado:      { label: "Pagado",      cls: "chip-green"  },
+    enviado:     { label: "Enviado",     cls: "chip-blue"   },
+    entregado:   { label: "Entregado",   cls: "chip-green"  },
+    cancelado:   { label: "Cancelado",   cls: "chip-red"    },
+    pendiente:   { label: "Pendiente",   cls: "chip-yellow" },
+    procesando:  { label: "Procesando",  cls: "chip-yellow" },
+    reembolsado: { label: "Reembolsado", cls: "chip-gray"   },
+    error_batch: { label: "Error",       cls: "chip-red"    },
+  };
+
+  const ENVIO_ESTADO_MAP = {
+    creado:    { label: "Guía generada", cls: "chip-blue",   icon: "📋" },
+    enviado:   { label: "En camino",     cls: "chip-blue",   icon: "🚚" },
+    entregado: { label: "Entregado",     cls: "chip-green",  icon: "✅" },
+    pendiente: { label: "Pendiente",     cls: "chip-yellow", icon: "⏳" },
+  };
+
+  // ── Obtener ID de la URL ──
+  function getOrderId() {
+    return new URLSearchParams(window.location.search).get("id");
+  }
+
+  // ── Render ──
+  function renderItems(items) {
+    const container = $("od-items");
+    if (!container) return;
+    container.innerHTML = "";
+    items.forEach((item, i) => {
+      const el = document.createElement("div");
+      el.className = "od-item";
+      el.style.animationDelay = `${i * 60}ms`;
+      const imgHTML = item.imagen
+        ? `<img src="${item.imagen}" alt="${item.nombre}" class="od-item-img" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+        : "";
+      const placeholderStyle = item.imagen ? "display:none" : "";
+      el.innerHTML = `
+        ${imgHTML}
+        <div class="od-item-placeholder" style="${placeholderStyle}">
+          <span>📦</span>
+        </div>
+        <div class="od-item-info">
+          <div class="od-item-name">${item.nombre}</div>
+          ${item.descripcion ? `<div class="od-item-desc">${item.descripcion.slice(0, 80)}${item.descripcion.length > 80 ? "…" : ""}</div>` : ""}
+          <div class="od-item-meta">
+            <span class="od-item-qty">× ${item.cantidad}</span>
+            <span class="od-item-unit">${fmt(item.precioUnitario)} c/u</span>
+          </div>
+        </div>
+        <div class="od-item-subtotal">${fmt(item.subtotal)}</div>
+      `;
+      container.appendChild(el);
+    });
+  }
+
+  function renderEnvio(envio, pedido) {
+    const container = $("od-envio");
+    if (!container) return;
+    if (!envio) {
+      container.innerHTML = `<p class="od-muted">Sin información de envío disponible.</p>`;
+      return;
+    }
+    const estadoInfo = ENVIO_ESTADO_MAP[envio.estado?.toLowerCase()] || { label: envio.estado, cls: "chip-gray", icon: "📦" };
+    const esGuiaReal = envio.guia && envio.guia !== "PENDIENTE";
+    container.innerHTML = `
+      <div class="od-envio-grid">
+        <div class="od-envio-row">
+          <span class="od-envio-label">Estado</span>
+          <span class="od-estado-chip ${estadoInfo.cls}">${estadoInfo.icon} ${estadoInfo.label}</span>
+        </div>
+        <div class="od-envio-row">
+          <span class="od-envio-label">Número de guía</span>
+          <span class="od-envio-val ${esGuiaReal ? "od-guia" : "od-muted"}">${envio.guia || "—"}</span>
+        </div>
+        ${envio.fechaEnvio ? `
+        <div class="od-envio-row">
+          <span class="od-envio-label">Fecha de envío</span>
+          <span class="od-envio-val">${fmtDate(envio.fechaEnvio)}</span>
+        </div>` : ""}
+        ${pedido.fechaEntregaEstimada ? `
+        <div class="od-envio-row">
+          <span class="od-envio-label">Entrega estimada</span>
+          <span class="od-envio-val od-highlight">${fmtDateShort(pedido.fechaEntregaEstimada)}</span>
+        </div>` : ""}
+        ${envio.fechaEntrega ? `
+        <div class="od-envio-row">
+          <span class="od-envio-label">Entregado el</span>
+          <span class="od-envio-val od-green">${fmtDate(envio.fechaEntrega)}</span>
+        </div>` : ""}
+      </div>
+      ${esGuiaReal ? `
+      <div class="od-track-hint">
+        <span>🔍</span>
+        <span>Usa el número de guía para rastrear tu paquete en el sitio del carrier.</span>
+      </div>` : ""}
+    `;
+  }
+
+  function renderPago(pago) {
+    const container = $("od-pago");
+    if (!container) return;
+    if (!pago) {
+      container.innerHTML = `<p class="od-muted">Sin información de pago.</p>`;
+      return;
+    }
+    const marca = (pago.marca || "Tarjeta").toUpperCase();
+    const last4 = pago.ultimos4 ? `•••• ${pago.ultimos4}` : "••••";
+    const tipoFin = pago.tipoFinanciamiento === "no_definido" ? null : pago.tipoFinanciamiento;
+    container.innerHTML = `
+      <div class="od-card-visual">
+        <div class="od-card-visual-inner">
+          <div class="od-card-brand">${marca}</div>
+          <div class="od-card-num">${last4}</div>
+          <div class="od-card-bottom">
+            <span>${pago.titular || ""}</span>
+            <span>${pago.vencimiento || ""}</span>
+          </div>
+        </div>
+      </div>
+      <div class="od-pago-details">
+        ${tipoFin ? `<div class="od-pago-row"><span>Tipo</span><span>${tipoFin}</span></div>` : ""}
+        <div class="od-pago-row"><span>Estado</span><span class="od-estado-chip chip-green" style="font-size:11px;padding:3px 8px">${pago.estado}</span></div>
+        <div class="od-pago-row"><span>Fecha</span><span>${fmtDate(pago.fecha)}</span></div>
+        ${pago.transaccion ? `<div class="od-pago-row od-txn"><span>ID transacción</span><span class="od-txn-id">${pago.transaccion.slice(0, 20)}…</span></div>` : ""}
+      </div>
+    `;
+  }
+
+  function renderDireccion(dir) {
+    const container = $("od-direccion");
+    if (!container) return;
+    container.innerHTML = `
+      <div class="od-dir-lines">
+        ${dir.nombre ? `<div class="od-dir-name">${dir.nombre}</div>` : ""}
+        <div class="od-dir-line">${dir.calle}</div>
+        <div class="od-dir-line">${dir.ciudad}, ${dir.estado}</div>
+        <div class="od-dir-line">CP ${dir.cp} — ${dir.pais}</div>
+      </div>
+    `;
+  }
+
+  // ── Load ──
+  async function loadOrder() {
+    const orderId = getOrderId();
+    if (!orderId) {
+      $("od-loading").hidden = true;
+      $("od-error-msg").textContent = "ID de pedido no encontrado en la URL.";
+      $("od-error").hidden = false;
+      return;
+    }
+
+    try {
+      const res = await fetch(`/api/pedidos/${orderId}`, { credentials: "include" });
+      const data = await res.json().catch(() => ({}));
+
+      $("od-loading").hidden = true;
+
+      if (res.status === 401) {
+        window.location.href = `/${currentLang}/login`;
+        return;
+      }
+      if (!res.ok || !data.success) {
+        $("od-error-msg").textContent = data.error || "No se pudo cargar el pedido.";
+        $("od-error").hidden = false;
+        return;
+      }
+
+      const p = data.pedido;
+
+      // Badge número
+      const badge = $("od-order-badge");
+      if (badge) badge.textContent = `#${p.numero}`;
+
+      // Meta bar
+      $("od-fecha").textContent = fmtDate(p.fecha);
+      const estadoInfo = ESTADO_MAP[p.estado?.toLowerCase()] || { label: p.estado, cls: "chip-gray" };
+      const estadoChip = $("od-estado-chip");
+      estadoChip.textContent = estadoInfo.label;
+      estadoChip.className = `od-estado-chip ${estadoInfo.cls}`;
+      $("od-total-top").textContent = fmt(p.total);
+
+      // Costos
+      $("od-subtotal").textContent = fmt(p.subtotalProductos);
+      $("od-costo-envio").textContent = p.costoEnvio === 0 ? "GRATIS" : fmt(p.costoEnvio);
+      $("od-total-sum").textContent = fmt(p.total);
+
+      // Items
+      renderItems(p.items);
+
+      // Envío
+      renderEnvio(p.envio, p);
+
+      // Pago
+      if (p.pago) renderPago(p.pago);
+      else $("od-pay-card").hidden = true;
+
+      // Dirección
+      renderDireccion(p.direccion);
+
+      // Notas
+      if (p.notasCliente) {
+        $("od-notas").textContent = p.notasCliente;
+        $("od-notes-card").hidden = false;
+      }
+
+      // Mostrar contenido
+      $("od-content").hidden = false;
+
+    } catch (err) {
+      console.error(err);
+      $("od-loading").hidden = true;
+      $("od-error-msg").textContent = "Error de conexión. Intenta de nuevo.";
+      $("od-error").hidden = false;
+    }
+  }
+
+  loadOrder();
+})();
+</script>
+
+<style is:global>
+/* ─── VARIABLES ─── */
+.od-page {
+  --od-bg: #ffffff;
+  --od-surface: #f7f8fa;
+  --od-surface2: #f0f1f4;
+  --od-text: #111827;
+  --od-text2: #6b7280;
+  --od-border: #e5e7eb;
+  --od-accent: #fb670b;
+  --od-accent2: #e55a00;
+  --od-green: #16a34a;
+  --od-green-bg: rgba(22,163,74,.09);
+  --od-blue: #2563eb;
+  --od-blue-bg: rgba(37,99,235,.08);
+  --od-yellow: #d97706;
+  --od-yellow-bg: rgba(217,119,6,.09);
+  --od-red: #dc2626;
+  --od-red-bg: rgba(220,38,38,.08);
+  --od-card-bg: #ffffff;
+  --od-shadow: 0 1px 4px rgba(0,0,0,.07), 0 4px 16px rgba(0,0,0,.04);
+  --od-radius: 14px;
+  --od-font: var(--fuente-cuerpo, 'NeueMontreal', Arial, sans-serif);
+  --od-font-title: var(--fuente-titulos, 'MorganitePro', sans-serif);
+
+  width: min(1200px, 94vw);
+  margin: auto;
+  padding: 80px 0 80px;
+  font-family: var(--od-font);
+  color: var(--od-text);
+}
+
+html.dark .od-page {
+  --od-bg: #0d1117;
+  --od-surface: #161b22;
+  --od-surface2: #1c2333;
+  --od-text: #e5e7eb;
+  --od-text2: #9ca3af;
+  --od-border: #30363d;
+  --od-card-bg: #161b22;
+  --od-shadow: 0 1px 4px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.2);
+}
+
+/* ─── HEADER ─── */
+.od-header { margin-bottom: 28px; }
+.od-back {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--od-accent); text-decoration: none; font-weight: 600;
+  font-size: 13px; margin-bottom: 14px;
+  transition: gap .2s;
+}
+.od-back:hover { gap: 10px; }
+.od-title-wrap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.od-title {
+  margin: 0; font-size: clamp(2rem, 5vw, 3.2rem);
+  font-family: var(--od-font-title); letter-spacing: .02em; line-height: .92;
+}
+.od-order-badge {
+  background: var(--od-accent); color: #fff;
+  font-size: 13px; font-weight: 700;
+  padding: 4px 14px; border-radius: 20px;
+  letter-spacing: .04em;
+}
+
+/* ─── LOADING / ERROR ─── */
+.od-loading {
+  text-align: center; padding: 80px 20px;
+  color: var(--od-text2); font-size: 15px;
+}
+.od-spinner {
+  width: 40px; height: 40px; margin: 0 auto 16px;
+  border: 3px solid var(--od-border);
+  border-top-color: var(--od-accent);
+  border-radius: 50%;
+  animation: od-spin .8s linear infinite;
+}
+@keyframes od-spin { to { transform: rotate(360deg); } }
+.od-error {
+  text-align: center; padding: 60px 20px;
+  border: 1px dashed var(--od-border);
+  border-radius: var(--od-radius);
+  background: var(--od-surface);
+}
+.od-error-icon { font-size: 40px; display: block; margin-bottom: 12px; }
+.od-error p { color: var(--od-text2); margin-bottom: 20px; }
+.od-btn-back {
+  display: inline-block; padding: 10px 24px;
+  background: var(--od-accent); color: #fff;
+  border-radius: 24px; text-decoration: none;
+  font-weight: 700; font-size: 14px;
+}
+
+/* ─── META BAR ─── */
+.od-meta-bar {
+  display: flex; align-items: center; gap: 0;
+  background: var(--od-card-bg);
+  border: 1px solid var(--od-border);
+  border-radius: var(--od-radius);
+  padding: 16px 24px;
+  box-shadow: var(--od-shadow);
+  margin-bottom: 24px;
+  flex-wrap: wrap; gap: 12px;
+}
+.od-meta-item { display: flex; flex-direction: column; gap: 3px; }
+.od-meta-label { font-size: 11px; font-weight: 600; color: var(--od-text2); text-transform: uppercase; letter-spacing: .06em; }
+.od-meta-item strong { font-size: 15px; }
+.od-meta-sep { width: 1px; height: 36px; background: var(--od-border); margin: 0 20px; }
+.od-total-top { font-size: 18px !important; color: var(--od-accent); }
+
+/* ─── ESTADO CHIPS ─── */
+.od-estado-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12px; font-weight: 700;
+  padding: 4px 10px; border-radius: 20px;
+  letter-spacing: .03em;
+}
+.chip-green  { background: var(--od-green-bg);  color: var(--od-green); }
+.chip-blue   { background: var(--od-blue-bg);   color: var(--od-blue); }
+.chip-yellow { background: var(--od-yellow-bg); color: var(--od-yellow); }
+.chip-red    { background: var(--od-red-bg);    color: var(--od-red); }
+.chip-gray   { background: var(--od-surface2);  color: var(--od-text2); }
+
+/* ─── GRID ─── */
+.od-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 20px;
+  align-items: start;
+}
+
+/* ─── CARDS ─── */
+.od-card {
+  background: var(--od-card-bg);
+  border: 1px solid var(--od-border);
+  border-radius: var(--od-radius);
+  box-shadow: var(--od-shadow);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.od-card-head {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--od-border);
+  background: var(--od-surface);
+}
+.od-card-icon { font-size: 18px; }
+.od-card-head h2 { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: .02em; }
+.od-sticky-card { position: sticky; top: 88px; }
+
+/* ─── ITEMS ─── */
+.od-items { display: flex; flex-direction: column; }
+.od-item {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--od-border);
+  animation: od-item-in .35s ease both;
+  transition: background .15s;
+}
+.od-item:last-child { border-bottom: none; }
+.od-item:hover { background: var(--od-surface); }
+@keyframes od-item-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.od-item-img {
+  width: 80px; height: 80px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--od-border);
+  display: block;
+}
+.od-item-placeholder {
+  width: 80px; height: 80px;
+  border-radius: 10px;
+  border: 1px solid var(--od-border);
+  background: var(--od-surface2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; color: var(--od-text2);
+  flex-shrink: 0;
+}
+.od-item-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.od-item-name { font-weight: 700; font-size: 14px; }
+.od-item-desc { font-size: 12px; color: var(--od-text2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.od-item-meta { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+.od-item-qty {
+  background: var(--od-surface2);
+  color: var(--od-text2);
+  font-size: 11px; font-weight: 700;
+  padding: 2px 8px; border-radius: 10px;
+}
+.od-item-unit { font-size: 12px; color: var(--od-text2); }
+.od-item-subtotal { font-weight: 700; font-size: 15px; white-space: nowrap; color: var(--od-text); }
+
+/* ─── ENVÍO ─── */
+.od-envio-body { padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+.od-envio-grid { display: flex; flex-direction: column; gap: 10px; }
+.od-envio-row { display: flex; align-items: center; justify-content: space-between; font-size: 13px; }
+.od-envio-label { color: var(--od-text2); font-weight: 600; font-size: 12px; }
+.od-envio-val { font-weight: 600; }
+.od-guia {
+  font-family: monospace; font-size: 13px;
+  background: var(--od-surface2); padding: 3px 8px; border-radius: 6px;
+  letter-spacing: .04em;
+}
+.od-highlight { color: var(--od-accent); font-weight: 700; }
+.od-green { color: var(--od-green); font-weight: 700; }
+.od-muted { color: var(--od-text2); font-size: 13px; }
+.od-track-hint {
+  display: flex; align-items: flex-start; gap: 8px;
+  background: var(--od-blue-bg); border-radius: 8px;
+  padding: 10px 12px; font-size: 12px; color: var(--od-blue);
+  line-height: 1.4;
+}
+
+/* ─── COSTOS ─── */
+.od-cost-lines { padding: 16px 20px; display: flex; flex-direction: column; gap: 2px; }
+.od-cost-line { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; font-size: 14px; }
+.od-cost-divider { height: 1px; background: var(--od-border); margin: 8px 0; }
+.od-cost-total { font-size: 18px; font-weight: 700; }
+.od-cost-total strong { color: var(--od-accent); }
+
+/* ─── PAGO ─── */
+.od-pago-body { padding: 16px 20px; display: flex; flex-direction: column; gap: 14px; }
+.od-card-visual {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  border-radius: 12px;
+  padding: 18px 20px 16px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.od-card-visual::before {
+  content: "";
+  position: absolute; top: -30px; right: -30px;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.05);
+}
+.od-card-visual::after {
+  content: "";
+  position: absolute; bottom: -20px; right: 20px;
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.04);
+}
+.od-card-visual-inner { position: relative; z-index: 1; }
+.od-card-brand { font-size: 11px; font-weight: 800; letter-spacing: .12em; opacity: .7; text-transform: uppercase; margin-bottom: 10px; }
+.od-card-num { font-size: 18px; font-weight: 600; letter-spacing: .12em; margin-bottom: 12px; font-family: monospace; }
+.od-card-bottom { display: flex; justify-content: space-between; font-size: 11px; opacity: .75; }
+.od-pago-details { display: flex; flex-direction: column; gap: 8px; }
+.od-pago-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+.od-pago-row span:first-child { color: var(--od-text2); }
+.od-txn-id { font-family: monospace; font-size: 11px; color: var(--od-text2); }
+
+/* ─── DIRECCIÓN ─── */
+.od-direccion-body { padding: 16px 20px; }
+.od-dir-name { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+.od-dir-line { font-size: 13px; color: var(--od-text2); line-height: 1.7; }
+
+/* ─── NOTAS ─── */
+.od-notas-text { padding: 16px 20px; margin: 0; font-size: 14px; color: var(--od-text2); font-style: italic; line-height: 1.6; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 860px) {
+  .od-grid { grid-template-columns: 1fr; }
+  .od-sticky-card { position: static; }
+  .od-meta-sep { display: none; }
+  .od-meta-bar { gap: 16px; }
+  .od-item { grid-template-columns: 64px 1fr auto; gap: 12px; }
+  .od-item-img, .od-item-placeholder { width: 64px; height: 64px; }
+}
+@media (max-width: 540px) {
+  .od-item { grid-template-columns: 56px 1fr; }
+  .od-item-subtotal { grid-column: 2; justify-self: start; }
+}
+</style>
+
+</BaseLayout>

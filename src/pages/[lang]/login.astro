@@ -1,0 +1,781 @@
+---
+// src/pages/[lang]/login.astro
+import AuthLayout from "../../layouts/AuthLayout.astro";
+import { languages, translations } from '../../i18n';
+
+export function getStaticPaths() {
+  return Object.keys(languages).map((lang) => ({
+    params: { lang },
+  }));
+}
+
+const { lang } = Astro.params;
+const currentLang = (lang && lang in translations) ? lang : 'es';
+const t = translations[currentLang as keyof typeof translations];
+---
+
+<AuthLayout title={`${t.nav.login} - Grupo Ortiz`} currentLang={currentLang}>
+
+<section class="login-section">
+  <div class="bg-particles" aria-hidden="true">
+    <span class="particle p1"></span>
+    <span class="particle p2"></span>
+    <span class="particle p3"></span>
+    <span class="particle p4"></span>
+    <span class="particle p5"></span>
+    <span class="particle p6"></span>
+    <span class="particle p7"></span>
+    <span class="particle p8"></span>
+  </div>
+
+  <div class="login-container">
+    <div class="login-header">
+      <img src="/images/logo/logo.png" alt="Logo Grupo Ortiz" class="login-logo">
+      <h1 class="login-title">{t.nav.login}</h1>
+      <p class="login-subtitle">Accede a tu cuenta para continuar</p>
+    </div>
+
+    <form class="login-form" id="login-form" autocomplete="off">
+      <div class="form-group">
+        <label for="correo" class="form-label">Correo electrónico</label>
+        <div class="input-wrapper">
+          <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="M22 4L12 13 2 4"/>
+          </svg>
+          <input type="email" id="correo" name="correo" class="form-input" placeholder="tu@correo.com" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="contrasena" class="form-label">Contraseña</label>
+        <div class="input-wrapper">
+          <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <input type="password" id="contrasena" name="contrasena" class="form-input" placeholder="••••••••" required>
+          <button type="button" id="toggle-password" class="eye-toggle" aria-label="Mostrar contraseña">
+            <svg id="eye-svg" class="eye-svg" width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path id="eyelid-top" class="eyelid" d="M6,32 Q32,10 58,32" stroke="var(--eye-stroke)" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path id="eyelid-bottom" class="eyelid" d="M6,32 Q32,54 58,32" stroke="var(--eye-stroke)" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <ellipse id="sclera" cx="32" cy="32" rx="18" ry="12" fill="#f0f0f0" stroke="var(--eye-stroke)" stroke-width="1.5"/>
+              <circle id="iris" cx="32" cy="32" r="8" fill="var(--iris-color)"/>
+              <circle id="pupil" cx="32" cy="32" r="3.8" fill="#0a0a0a"/>
+              <circle id="reflection" cx="29" cy="29.5" r="2" fill="rgba(255,255,255,0.85)"/>
+              <path id="eye-closed-line" class="eye-closed" d="M6,32 Q32,32 58,32" stroke="var(--eye-stroke)" stroke-width="3" fill="none" stroke-linecap="round" opacity="0"/>
+              <path id="lashes" class="lashes" d="M12,24 L10,20 M22,17 L21,12 M32,14 L32,9 M42,17 L43,12 M52,24 L54,20" stroke="var(--eye-stroke)" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="form-options">
+        <a href={`/${currentLang}/forgot-password`} class="forgot-link">¿Olvidaste tu contraseña?</a>
+      </div>
+
+      <button type="submit" class="btn-submit" id="submit-btn">
+        <span class="btn-text">{t.nav.login}</span>
+        <svg class="btn-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </form>
+
+    <div class="login-divider">
+      <span>o</span>
+    </div>
+
+    <div class="login-footer">
+      <p>¿No tienes cuenta? <a href={`/${currentLang}/register`} class="register-link">Regístrate aquí</a></p>
+    </div>
+  </div>
+
+  <section id="login-modal" class="login-modal" hidden>
+    <div id="login-modal-panel" class="login-modal-panel" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+      <button id="login-modal-close" class="login-modal-close" type="button" aria-label="Cerrar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="modal-icon-wrap" id="modal-icon-wrap">
+        <svg class="modal-icon modal-icon--success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        <svg class="modal-icon modal-icon--error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+      </div>
+      <p id="login-modal-kicker" class="login-modal-kicker">Estado</p>
+      <h2 id="login-modal-title">Mensaje</h2>
+      <p id="login-modal-message" class="login-modal-message"></p>
+      <button id="login-modal-ok" class="login-modal-ok" type="button">Aceptar</button>
+    </div>
+  </section>
+</section>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700&family=Sora:wght@600;700;800&display=swap');
+
+:root {
+  --primary: #e8521a;
+  --primary-light: #ff7e3a;
+  --primary-glow: rgba(232, 82, 26, 0.35);
+  --bg-deep: #0b0e17;
+  --bg-card: #12151f;
+  --bg-input: #1a1e2e;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-focus: rgba(232, 82, 26, 0.6);
+  --text-primary: #f3f5f9;
+  --text-secondary: rgba(255, 255, 255, 0.55);
+  --text-muted: rgba(255, 255, 255, 0.35);
+  --eye-stroke: #b0b8c8;
+  --iris-color: #e8521a;
+  --radius: 14px;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+.login-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-deep);
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(232, 82, 26, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 100%, rgba(99, 59, 230, 0.06) 0%, transparent 50%);
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text-primary);
+}
+
+.bg-particles { position: absolute; inset: 0; pointer-events: none; }
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.15;
+  animation: float-particle linear infinite;
+}
+.p1 { width: 6px; height: 6px; background: var(--primary); top: 12%; left: 8%;  animation-duration: 18s; }
+.p2 { width: 4px; height: 4px; background: #7c5cf7;        top: 28%; left: 82%; animation-duration: 22s; animation-delay: -4s; }
+.p3 { width: 8px; height: 8px; background: var(--primary); top: 65%; left: 15%; animation-duration: 25s; animation-delay: -8s; }
+.p4 { width: 5px; height: 5px; background: #5ca8f7;        top: 80%; left: 70%; animation-duration: 20s; animation-delay: -2s; }
+.p5 { width: 3px; height: 3px; background: var(--primary-light); top: 45%; left: 92%; animation-duration: 16s; animation-delay: -6s; }
+.p6 { width: 7px; height: 7px; background: #7c5cf7;        top: 90%; left: 40%; animation-duration: 28s; animation-delay: -10s; }
+.p7 { width: 4px; height: 4px; background: var(--primary); top: 5%;  left: 55%; animation-duration: 21s; animation-delay: -3s; }
+.p8 { width: 5px; height: 5px; background: #5ca8f7;        top: 55%; left: 35%; animation-duration: 19s; animation-delay: -7s; }
+
+@keyframes float-particle {
+  0%, 100% { transform: translateY(0) translateX(0) scale(1); }
+  25%      { transform: translateY(-40px) translateX(20px) scale(1.2); }
+  50%      { transform: translateY(-10px) translateX(-15px) scale(0.8); }
+  75%      { transform: translateY(-50px) translateX(10px) scale(1.1); }
+}
+
+.login-container {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.3),
+    0 40px 80px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  padding: 2.8rem 2.5rem 2.2rem;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  animation: card-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes card-enter {
+  from { opacity: 0; transform: translateY(30px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.login-header { margin-bottom: 2rem; animation: fade-up 0.5s 0.15s both; }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.login-logo {
+  width: 64px;
+  height: auto;
+  margin-bottom: 0.8rem;
+  filter: drop-shadow(0 0 20px var(--primary-glow));
+}
+
+.login-title {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 0.3rem;
+  letter-spacing: -0.02em;
+}
+
+.login-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.login-form { margin-bottom: 1.4rem; }
+
+.form-group {
+  margin-bottom: 1.3rem;
+  text-align: left;
+  animation: fade-up 0.5s both;
+}
+.form-group:nth-child(1) { animation-delay: 0.25s; }
+.form-group:nth-child(2) { animation-delay: 0.35s; }
+
+.form-label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-weight: 500;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.02em;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: color var(--transition);
+  z-index: 2;
+}
+
+.input-wrapper:focus-within .input-icon {
+  color: var(--primary);
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.8rem 0.8rem 0.8rem 2.8rem;
+  background: var(--bg-input);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text-primary);
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+  outline: none;
+}
+
+.form-input::placeholder { color: var(--text-muted); }
+
+.form-input:focus {
+  border-color: var(--border-focus);
+  background: rgba(232, 82, 26, 0.04);
+  box-shadow: 0 0 0 3px rgba(232, 82, 26, 0.1);
+}
+
+.eye-toggle {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  border-radius: 8px;
+  transition: background var(--transition);
+}
+
+.eye-toggle:hover { background: rgba(255, 255, 255, 0.06); }
+
+.eye-svg { overflow: visible; transition: transform 0.15s ease; }
+.eye-svg .eyelid { transition: d 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+.eye-svg #sclera { transition: ry 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s; }
+.eye-svg #iris,
+.eye-svg #pupil,
+.eye-svg #reflection { transition: cx 0.08s ease-out, cy 0.08s ease-out, r 0.2s ease, opacity 0.3s; }
+.eye-svg .lashes { transition: opacity 0.3s; }
+
+.eye-svg.is-closed #sclera    { ry: 0; opacity: 0; }
+.eye-svg.is-closed #iris      { opacity: 0; }
+.eye-svg.is-closed #pupil     { opacity: 0; }
+.eye-svg.is-closed #reflection { opacity: 0; }
+.eye-svg.is-closed .lashes    { opacity: 0; }
+.eye-svg.is-closed #eye-closed-line { opacity: 1 !important; }
+
+.form-options {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1.5rem;
+  font-size: 0.85rem;
+  animation: fade-up 0.5s 0.45s both;
+}
+
+.forgot-link {
+  color: var(--primary-light);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color var(--transition);
+}
+.forgot-link:hover { color: #ffaa7a; text-decoration: underline; }
+
+.btn-submit {
+  width: 100%;
+  padding: 0.85rem 1.2rem;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff;
+  font-family: 'Sora', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.25s ease;
+  animation: fade-up 0.5s 0.55s both;
+}
+
+.btn-submit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.btn-submit:hover::before { opacity: 1; }
+.btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(232, 82, 26, 0.35);
+}
+
+.btn-submit:active { transform: translateY(0) scale(0.98); }
+
+.btn-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-arrow { transition: transform 0.2s ease; }
+.btn-submit:hover .btn-arrow { transform: translateX(3px); }
+
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1.2rem;
+  animation: fade-up 0.5s 0.6s both;
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-subtle);
+}
+
+.login-divider span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.login-footer {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  animation: fade-up 0.5s 0.65s both;
+}
+
+.register-link {
+  color: var(--primary-light);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color var(--transition);
+}
+.register-link:hover { color: #ffaa7a; text-decoration: underline; }
+
+.login-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(8, 11, 19, 0.7);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.login-modal.is-open { opacity: 1; pointer-events: auto; }
+.login-modal[hidden] { display: none !important; }
+
+.login-modal-panel {
+  width: min(420px, calc(100vw - 28px));
+  border-radius: 18px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+  padding: 2rem 1.8rem;
+  transform: translateY(14px) scale(0.96);
+  opacity: 0;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  position: relative;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.login-modal-panel.is-open { transform: translateY(0) scale(1); opacity: 1; }
+
+.login-modal-close {
+  position: absolute;
+  top: 14px; right: 14px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-secondary);
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+
+.login-modal-close:hover { background: rgba(255, 255, 255, 0.12); color: var(--text-primary); }
+
+.modal-icon-wrap {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 1rem;
+}
+
+.modal-icon { width: 28px; height: 28px; display: none; }
+
+.login-modal.success .modal-icon-wrap { background: rgba(34, 197, 94, 0.12); border: 1.5px solid rgba(34, 197, 94, 0.3); }
+.login-modal.success .modal-icon--success { display: block; color: #22c55e; }
+
+.login-modal.error .modal-icon-wrap { background: rgba(239, 68, 68, 0.12); border: 1.5px solid rgba(239, 68, 68, 0.3); }
+.login-modal.error .modal-icon--error { display: block; color: #ef4444; }
+
+.login-modal-kicker {
+  margin: 0 0 6px;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+
+.login-modal.success .login-modal-kicker { color: #86efac; }
+.login-modal.error .login-modal-kicker { color: #fca5a5; }
+
+.login-modal-panel h2 {
+  margin: 0;
+  font-family: 'Sora', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.login-modal-message {
+  margin: 10px 0 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.login-modal-ok {
+  margin-top: 1.4rem;
+  width: 100%;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 0.8rem 1rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.login-modal-ok:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(232, 82, 26, 0.3);
+}
+
+@media (max-width: 480px) {
+  .login-container { padding: 2rem 1.5rem 1.6rem; }
+  .login-title { font-size: 1.5rem; }
+}
+</style>
+
+<script is:inline>
+(function(){
+  var currentLang = document.documentElement.lang || 'es';
+  var form = document.getElementById('login-form');
+  if (!form) return;
+
+  /* ── EYE TRACKING ── */
+  var eyeSvg       = document.getElementById('eye-svg');
+  var iris         = document.getElementById('iris');
+  var pupil        = document.getElementById('pupil');
+  var reflection   = document.getElementById('reflection');
+  var toggleBtn    = document.getElementById('toggle-password');
+  var passwordInput= document.getElementById('contrasena');
+
+  var isPasswordVisible = false;
+  var isEyeOpen = true;
+  var eyeRect = null;
+  var targetX = 32, targetY = 32;
+  var currentX = 32, currentY = 32;
+  var EYE_MOVE_RADIUS = 5;
+
+  function updateEyeRect() {
+    if (eyeSvg) eyeRect = eyeSvg.getBoundingClientRect();
+  }
+
+  window.addEventListener('resize', updateEyeRect);
+  window.addEventListener('scroll', updateEyeRect, { passive: true });
+  setTimeout(updateEyeRect, 300);
+
+  document.addEventListener('mousemove', function(e) {
+    if (!eyeRect || !isEyeOpen) return;
+    var eyeCenterX = eyeRect.left + eyeRect.width / 2;
+    var eyeCenterY = eyeRect.top + eyeRect.height / 2;
+    var dx = e.clientX - eyeCenterX;
+    var dy = e.clientY - eyeCenterY;
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    var maxDist = Math.max(window.innerWidth, window.innerHeight) * 0.5;
+    var factor = Math.min(dist / maxDist, 1);
+    var angle = Math.atan2(dy, dx);
+    targetX = 32 + Math.cos(angle) * EYE_MOVE_RADIUS * factor;
+    targetY = 32 + Math.sin(angle) * EYE_MOVE_RADIUS * factor;
+  });
+
+  function animateEye() {
+    if (isEyeOpen && iris && pupil && reflection) {
+      currentX += (targetX - currentX) * 0.18;
+      currentY += (targetY - currentY) * 0.18;
+      iris.setAttribute('cx', currentX.toFixed(2));
+      iris.setAttribute('cy', currentY.toFixed(2));
+      pupil.setAttribute('cx', currentX.toFixed(2));
+      pupil.setAttribute('cy', currentY.toFixed(2));
+      reflection.setAttribute('cx', (currentX - 3).toFixed(2));
+      reflection.setAttribute('cy', (currentY - 2.5).toFixed(2));
+    }
+    requestAnimationFrame(animateEye);
+  }
+  requestAnimationFrame(animateEye);
+
+  if (toggleBtn && passwordInput && eyeSvg) {
+    toggleBtn.addEventListener('click', function() {
+      isPasswordVisible = !isPasswordVisible;
+      if (isPasswordVisible) {
+        passwordInput.type = 'text';
+        eyeSvg.classList.add('is-closed');
+        isEyeOpen = false;
+      } else {
+        passwordInput.type = 'password';
+        eyeSvg.classList.remove('is-closed');
+        isEyeOpen = true;
+        updateEyeRect();
+      }
+    });
+  }
+
+  /* ── MODAL ── */
+  var modalEl       = document.getElementById('login-modal');
+  var modalPanelEl  = document.getElementById('login-modal-panel');
+  var modalKickerEl = document.getElementById('login-modal-kicker');
+  var modalTitleEl  = document.getElementById('login-modal-title');
+  var modalMessageEl= document.getElementById('login-modal-message');
+  var modalOkEl     = document.getElementById('login-modal-ok');
+  var modalCloseEl  = document.getElementById('login-modal-close');
+  var modalRedirect = '';
+
+  function closeModal() {
+    if (!modalEl || !modalPanelEl) return;
+    modalPanelEl.classList.remove('is-open');
+    setTimeout(function() {
+      modalEl.classList.remove('is-open', 'success', 'error');
+      modalEl.hidden = true;
+      if (modalRedirect) {
+        var url = modalRedirect;
+        modalRedirect = '';
+        window.location.href = url;
+      }
+    }, 200);
+  }
+
+  function openModal(opts) {
+    if (!modalEl || !modalPanelEl) return;
+    modalRedirect = opts.redirectTo || '';
+    if (modalTitleEl) modalTitleEl.textContent = opts.title || 'Error';
+    if (modalMessageEl) modalMessageEl.textContent = opts.message || '';
+    if (modalKickerEl) modalKickerEl.textContent = opts.type === 'success' ? 'Éxito' : 'Error';
+    if (modalOkEl) modalOkEl.textContent = opts.buttonText || 'Aceptar';
+    modalEl.hidden = false;
+    modalEl.classList.remove('success', 'error');
+    modalEl.classList.add('is-open', opts.type || 'error');
+    setTimeout(function() { modalPanelEl.classList.add('is-open'); }, 10);
+  }
+
+  if (modalOkEl) modalOkEl.addEventListener('click', closeModal);
+  if (modalCloseEl) modalCloseEl.addEventListener('click', closeModal);
+  if (modalEl) modalEl.addEventListener('click', function(e) { if (e.target === modalEl) closeModal(); });
+
+  /* ── ENCRIPTACIÓN RSA ── */
+  var cachedPublicKey = null;
+
+  async function fetchPublicKey() {
+    if (cachedPublicKey) return cachedPublicKey;
+    console.log('[login] Pidiendo llave pública...');
+    var res = await fetch('/api/public-key');
+    if (!res.ok) throw new Error('public-key respondió ' + res.status);
+    var json = await res.json();
+    if (!json.publicKey) throw new Error('No se recibió publicKey en JSON');
+    cachedPublicKey = json.publicKey;
+    console.log('[login] Llave pública recibida OK');
+    return cachedPublicKey;
+  }
+
+  async function importPublicKey(pem) {
+    var pemClean = pem
+      .replace(/-----BEGIN PUBLIC KEY-----/, '')
+      .replace(/-----END PUBLIC KEY-----/, '')
+      .replace(/[\n\r\s]/g, '');
+    var binaryStr = atob(pemClean);
+    var bytes = new Uint8Array(binaryStr.length);
+    for (var i = 0; i < binaryStr.length; i++) {
+      bytes[i] = binaryStr.charCodeAt(i);
+    }
+    return window.crypto.subtle.importKey(
+      'spki',
+      bytes.buffer,
+      { name: 'RSA-OAEP', hash: 'SHA-256' },
+      false,
+      ['encrypt']
+    );
+  }
+
+  async function encryptText(plainText, publicKeyPem) {
+    var key = await importPublicKey(publicKeyPem);
+    var encoded = new TextEncoder().encode(plainText);
+    var encrypted = await window.crypto.subtle.encrypt(
+      { name: 'RSA-OAEP' },
+      key,
+      encoded
+    );
+    var bytes = new Uint8Array(encrypted);
+    var binary = '';
+    for (var i = 0; i < bytes.length; i++) {
+      binary += String.fromCharCode(bytes[i]);
+    }
+    return btoa(binary);
+  }
+
+  /* ── CSRF helper ── */
+  function getCsrfToken() {
+    var match = document.cookie.match(/go_csrf=([^;]+)/);
+    return match ? match[1] : '';
+  }
+
+  /* ── FORM SUBMIT ── */
+  var correoInput     = document.getElementById('correo');
+  var contrasenaInput = document.getElementById('contrasena');
+  var submitBtn       = document.getElementById('submit-btn');
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    var correo = correoInput ? correoInput.value : '';
+    var contrasena = contrasenaInput ? contrasenaInput.value : '';
+
+    if (!correo || !contrasena) {
+      openModal({ type: 'error', title: 'Campos incompletos', message: 'Por favor completa todos los campos.' });
+      return;
+    }
+
+    if (submitBtn) submitBtn.disabled = true;
+
+    try {
+      // Intentar encriptar la contraseña
+      var contrasenaFinal = contrasena;
+      try {
+        var publicKeyPem = await fetchPublicKey();
+        contrasenaFinal = await encryptText(contrasena, publicKeyPem);
+        console.log('[login] Contraseña encriptada OK (largo: ' + contrasenaFinal.length + ')');
+      } catch (encErr) {
+        console.warn('[login] Encriptación falló, enviando sin encriptar:', encErr.message);
+        // Si la encriptación falla, enviar sin encriptar (el backend lo maneja)
+      }
+
+      var formData = new FormData();
+      formData.append('correo', correo);
+      formData.append('contrasena', contrasenaFinal);
+
+      var response = await fetch('/api/login', {
+        method: 'POST',
+        body: formData,
+        credentials: 'include',
+        headers: { 'x-csrf-token': getCsrfToken() }
+      });
+
+      var data = await response.json();
+
+      if (response.ok && data.success) {
+        openModal({
+          type: 'success',
+          title: ('Bienvenido ' + (data.user.nombre || '')).trim(),
+          message: 'Inicio de sesión exitoso.',
+          buttonText: 'Continuar',
+          redirectTo: '/' + currentLang + '/',
+        });
+        return;
+      }
+
+      openModal({
+        type: 'error',
+        title: 'No se pudo iniciar sesión',
+        message: data.error || 'Error al iniciar sesión',
+      });
+      if (submitBtn) submitBtn.disabled = false;
+    } catch (error) {
+      console.error('[login] Error general:', error);
+      cachedPublicKey = null;
+      openModal({
+        type: 'error',
+        title: 'Error de conexión',
+        message: 'Error de conexión. Por favor, intenta nuevamente.',
+      });
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
+
+})();
+</script>
+
+</AuthLayout>

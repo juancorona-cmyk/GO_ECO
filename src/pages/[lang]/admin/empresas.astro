@@ -1,0 +1,547 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { languages } from "../../../i18n";
+
+export function getStaticPaths() {
+  return Object.keys(languages).map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const currentLang = lang && lang in languages ? lang : "es";
+
+let role = "";
+try {
+  const authSession = Astro.cookies.get("authSession")?.value;
+  if (authSession) {
+    const session = JSON.parse(authSession);
+    role = String(session?.rol || "").toLowerCase();
+  }
+} catch {
+  role = "";
+}
+
+if (!role) return Astro.redirect(`/${currentLang}/login`);
+if (role !== "superusuario") return Astro.redirect(`/${currentLang}`);
+---
+
+<BaseLayout title="Gestión de empresas" currentLang={currentLang}>
+  <main class="emp-page">
+    <section class="emp-shell">
+
+      <header class="emp-header">
+        <div>
+          <p class="emp-kicker">SuperAdmin</p>
+          <h1>Gestión de empresas</h1>
+          <p class="emp-subtitle">Crea empresas y genera sus administradores automáticamente.</p>
+        </div>
+        <div class="emp-header-actions">
+          <button id="btnAddEmpresa" class="emp-add-btn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Nueva empresa
+          </button>
+          <a class="emp-back" href={`/${currentLang}`}>Volver al sitio</a>
+        </div>
+      </header>
+
+      <!-- Status -->
+      <section id="empStatus" class="emp-status" hidden></section>
+
+      <!-- Modal crear/editar -->
+      <div id="empModal" class="emp-modal" hidden>
+        <div class="emp-modal-overlay" id="empModalOverlay"></div>
+        <article class="emp-modal-panel" role="dialog" aria-modal="true" aria-labelledby="empModalTitle">
+          <button id="empModalClose" class="emp-modal-close" type="button" aria-label="Cerrar">×</button>
+          <h3 id="empModalTitle">Nueva empresa</h3>
+
+          <form id="empForm" autocomplete="off" novalidate>
+            <input type="hidden" id="empId" value="" />
+
+            <fieldset class="emp-fieldset">
+              <legend>Datos de la empresa</legend>
+              <div class="emp-grid">
+                <div class="emp-field">
+                  <label for="empNombre">Nombre empresa *</label>
+                  <input id="empNombre" name="nombre_empresa" type="text" placeholder="Distribuidora XYZ S.A. de C.V." required />
+                </div>
+                <div class="emp-field">
+                  <label for="empRfc">RFC</label>
+                  <input id="empRfc" name="rfc" type="text" placeholder="XYZ240101ABC" maxlength="13" />
+                </div>
+                <div class="emp-field">
+                  <label for="empSitio">Sitio web</label>
+                  <input id="empSitio" name="sitio_web" type="url" placeholder="https://empresa.com" />
+                </div>
+                <div class="emp-field" id="empEstadoWrap" hidden>
+                  <label for="empEstado">Estado</label>
+                  <select id="empEstado" name="estado">
+                    <option value="activo">Activo</option>
+                    <option value="inactivo">Inactivo</option>
+                    <option value="suspendido">Suspendido</option>
+                  </select>
+                </div>
+              </div>
+              <div class="emp-field">
+                <label for="empDesc">Descripción</label>
+                <textarea id="empDesc" name="descripcion" rows="2" placeholder="Breve descripción de la empresa"></textarea>
+              </div>
+            </fieldset>
+
+            <fieldset class="emp-fieldset" id="empAdminFieldset">
+              <legend>Administrador de la empresa</legend>
+              <p class="emp-hint">Se generará una contraseña automáticamente.</p>
+              <div class="emp-grid">
+                <div class="emp-field">
+                  <label for="empAdminNombre">Nombre *</label>
+                  <input id="empAdminNombre" name="admin_nombre" type="text" placeholder="Juan" required />
+                </div>
+                <div class="emp-field">
+                  <label for="empAdminApellido">Apellido paterno *</label>
+                  <input id="empAdminApellido" name="admin_apellido" type="text" placeholder="Pérez" required />
+                </div>
+                <div class="emp-field">
+                  <label for="empAdminApellidoM">Apellido materno</label>
+                  <input id="empAdminApellidoM" name="admin_apellido_materno" type="text" placeholder="García" />
+                </div>
+                <div class="emp-field">
+                  <label for="empAdminCorreo">Correo *</label>
+                  <input id="empAdminCorreo" name="admin_correo" type="email" placeholder="admin@empresa.com" required />
+                </div>
+                <div class="emp-field">
+                  <label for="empAdminTel">Teléfono</label>
+                  <input id="empAdminTel" name="admin_telefono" type="tel" placeholder="+52 55 0000 0000" />
+                </div>
+              </div>
+            </fieldset>
+
+            <div id="empFormError" class="emp-form-error" hidden></div>
+            <div class="emp-modal-actions">
+              <button type="button" id="empFormCancel" class="emp-btn secondary">Cancelar</button>
+              <button type="submit" id="empFormSubmit" class="emp-btn primary">Crear empresa</button>
+            </div>
+          </form>
+        </article>
+      </div>
+
+      <!-- Modal credenciales -->
+      <div id="empCredsModal" class="emp-modal" hidden>
+        <div class="emp-modal-overlay" id="empCredsOverlay"></div>
+        <article class="emp-modal-panel emp-creds-panel" role="dialog" aria-modal="true">
+          <h3 class="emp-creds-title">✅ Empresa creada</h3>
+          <p class="emp-creds-warning">Guarda estas credenciales ahora — la contraseña no se podrá recuperar.</p>
+          <div class="emp-creds-list">
+            <div class="emp-creds-row"><span class="emp-creds-label">Empresa</span><span id="credsEmpresa" class="emp-creds-val"></span></div>
+            <div class="emp-creds-row"><span class="emp-creds-label">Correo</span><span id="credsCorreo" class="emp-creds-val"></span></div>
+            <div class="emp-creds-row"><span class="emp-creds-label">Contraseña</span><span id="credsPass" class="emp-creds-val emp-mono"></span></div>
+            <div class="emp-creds-row"><span class="emp-creds-label">Rol</span><span class="emp-creds-val">Admin</span></div>
+          </div>
+          <div class="emp-modal-actions">
+            <button id="btnCopyCreds" class="emp-btn success">Copiar todo</button>
+            <button id="btnCloseCreds" class="emp-btn secondary">Cerrar</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Confirmar eliminar -->
+      <div id="empDelModal" class="emp-modal" hidden>
+        <div class="emp-modal-overlay" id="empDelOverlay"></div>
+        <article class="emp-modal-panel" role="dialog" aria-modal="true">
+          <h3>Confirmar eliminación</h3>
+          <p id="empDelMsg" class="emp-del-msg"></p>
+          <p class="emp-hint">Esta acción es irreversible. Las sucursales se eliminarán; el usuario admin permanece.</p>
+          <div class="emp-modal-actions">
+            <button id="empDelCancel" class="emp-btn secondary">Cancelar</button>
+            <button id="empDelConfirm" class="emp-btn danger">Sí, eliminar</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Tabla -->
+      <div class="emp-table-wrap">
+        <div class="emp-table-toolbar">
+          <input id="empSearch" type="search" placeholder="Buscar empresa, RFC o correo…" class="emp-search" />
+          <span id="empCount" class="emp-count"></span>
+        </div>
+        <div id="empTableContainer">
+          <table class="emp-table">
+            <thead>
+              <tr>
+                <th>Empresa</th>
+                <th>RFC</th>
+                <th>Estado</th>
+                <th>Administrador</th>
+                <th>Creación</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="empTableBody">
+              <tr><td colspan="6" class="emp-empty">Cargando…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+  </main>
+</BaseLayout>
+
+<style is:global>
+  .emp-page { min-height: 100vh; padding: 108px 20px 40px; }
+  .emp-shell { max-width: 1100px; margin: 0 auto; }
+
+  .emp-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+  .emp-kicker { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: #A855F7; margin-bottom: 4px; }
+  .emp-header h1 { font-size: 24px; font-weight: 700; color: #f1f1f1; margin: 0 0 4px; }
+  .emp-subtitle { font-size: 13px; color: rgba(255,255,255,.45); }
+  .emp-header-actions { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
+  .emp-add-btn { display: flex; align-items: center; gap: 6px; padding: 9px 18px; background: #A855F7; color: #fff; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: background .15s; }
+  .emp-add-btn:hover { background: #9333EA; }
+  .emp-add-btn svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2.5; fill: none; stroke-linecap: round; }
+  .emp-back { font-size: 12px; color: rgba(255,255,255,.4); text-decoration: none; padding: 9px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,.08); transition: color .15s; }
+  .emp-back:hover { color: rgba(255,255,255,.8); }
+
+  .emp-status { margin-bottom: 16px; padding: 10px 16px; border-radius: 8px; font-size: 13px; }
+  .emp-status.ok    { background: rgba(34,197,94,.1);  color: #22C55E; border: 1px solid rgba(34,197,94,.25); }
+  .emp-status.error { background: rgba(239,68,68,.1);  color: #EF4444; border: 1px solid rgba(239,68,68,.25); }
+
+  /* Modals */
+  .emp-modal { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .emp-modal[hidden] { display: none; }
+  .emp-modal-overlay { position: absolute; inset: 0; background: rgba(0,0,0,.75); }
+  .emp-modal-panel { position: relative; background: #111; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; width: 100%; max-width: 620px; max-height: 90vh; overflow-y: auto; padding: 28px; box-shadow: 0 40px 80px rgba(0,0,0,.9); }
+  .emp-modal-panel h3 { font-size: 16px; font-weight: 700; color: #f1f1f1; margin: 0 0 20px; }
+  .emp-modal-close { position: absolute; top: 16px; right: 18px; background: none; border: none; color: rgba(255,255,255,.4); font-size: 20px; cursor: pointer; line-height: 1; }
+  .emp-modal-close:hover { color: #fff; }
+  .emp-form-error { background: rgba(239,68,68,.12); border: 1px solid rgba(239,68,68,.3); border-radius: 8px; color: #EF4444; font-size: 13px; padding: 10px 14px; margin-top: 12px; }
+  .emp-modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; }
+
+  /* Form */
+  .emp-fieldset { border: 1px solid rgba(255,255,255,.07); border-radius: 10px; padding: 16px 18px; margin-bottom: 18px; }
+  .emp-fieldset legend { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: rgba(255,255,255,.4); padding: 0 6px; }
+  .emp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .emp-field { display: flex; flex-direction: column; gap: 5px; }
+  .emp-field label { font-size: 11px; color: rgba(255,255,255,.4); }
+  .emp-field input, .emp-field select, .emp-field textarea {
+    background: #1a1a1a; border: 1px solid rgba(255,255,255,.08); border-radius: 8px;
+    padding: 9px 12px; color: rgba(255,255,255,.9); font-size: 13px; outline: none;
+    transition: border-color .15s; font-family: inherit; resize: vertical;
+  }
+  .emp-field input:focus, .emp-field select:focus, .emp-field textarea:focus { border-color: rgba(168,85,247,.5); }
+  .emp-hint { font-size: 11px; color: rgba(245,158,11,.8); margin: -4px 0 12px; }
+
+  .emp-btn { padding: 9px 20px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid transparent; transition: all .15s; font-family: inherit; }
+  .emp-btn.primary  { background: #A855F7; color: #fff; }
+  .emp-btn.primary:hover { background: #9333EA; }
+  .emp-btn.secondary{ background: rgba(255,255,255,.06); color: rgba(255,255,255,.7); border-color: rgba(255,255,255,.08); }
+  .emp-btn.secondary:hover { background: rgba(255,255,255,.1); }
+  .emp-btn.danger   { background: rgba(239,68,68,.15); color: #EF4444; border-color: rgba(239,68,68,.3); }
+  .emp-btn.danger:hover { background: rgba(239,68,68,.25); }
+  .emp-btn.success  { background: rgba(34,197,94,.15); color: #22C55E; border-color: rgba(34,197,94,.3); }
+  .emp-btn.success:hover { background: rgba(34,197,94,.25); }
+  .emp-btn:disabled { opacity: .4; cursor: not-allowed; }
+
+  /* Credenciales */
+  .emp-creds-panel { max-width: 480px; }
+  .emp-creds-title { color: #22C55E !important; }
+  .emp-creds-warning { font-size: 12px; color: rgba(245,158,11,.9); margin-bottom: 18px; }
+  .emp-creds-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 4px; }
+  .emp-creds-row { display: flex; flex-direction: column; gap: 3px; padding: 10px 14px; background: rgba(255,255,255,.04); border-radius: 8px; border: 1px solid rgba(255,255,255,.06); }
+  .emp-creds-label { font-size: 10px; text-transform: uppercase; letter-spacing: .07em; color: rgba(255,255,255,.3); }
+  .emp-creds-val { font-size: 14px; color: rgba(255,255,255,.9); }
+  .emp-mono { font-family: 'Courier New', monospace; letter-spacing: .05em; color: #A855F7 !important; font-size: 15px !important; font-weight: 700; }
+
+  /* Tabla */
+  .emp-table-wrap { background: #111; border: 1px solid rgba(255,255,255,.07); border-radius: 12px; overflow: hidden; }
+  .emp-table-toolbar { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .emp-search { flex: 1; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 8px; padding: 8px 12px; color: rgba(255,255,255,.8); font-size: 12px; outline: none; font-family: inherit; }
+  .emp-search:focus { border-color: rgba(168,85,247,.4); }
+  .emp-count { font-size: 11px; color: rgba(255,255,255,.3); white-space: nowrap; }
+
+  .emp-table { width: 100%; border-collapse: collapse; font-size: 13px; color: #e8e8e8; }
+  .emp-table thead th { padding: 10px 14px; text-align: left; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: rgba(255,255,255,.45); background: rgba(255,255,255,.04); border-bottom: 1px solid rgba(255,255,255,.08); white-space: nowrap; }
+  .emp-table tbody tr { border-bottom: 1px solid rgba(255,255,255,.05); transition: background .12s; }
+  .emp-table tbody tr:hover { background: rgba(168,85,247,.07); }
+  .emp-table td { padding: 14px 14px; color: #f0f0f0; vertical-align: middle; font-size: 13.5px; }
+  .emp-table td strong { color: #ffffff; font-weight: 600; font-size: 14px; }
+  .emp-table td span[style*="monospace"], .emp-table td [class*="mono"] { color: #c4b5fd; }
+
+  .emp-badge { display: inline-block; padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+  .emp-badge.activo    { background: rgba(34,197,94,.1);  color: #22C55E; }
+  .emp-badge.inactivo  { background: rgba(245,158,11,.1); color: #F59E0B; }
+  .emp-badge.suspendido{ background: rgba(239,68,68,.1);  color: #EF4444; }
+
+  .emp-row-actions { display: flex; gap: 7px; }
+  .emp-row-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 600;
+    cursor: pointer; border: none; transition: all .15s; font-family: inherit;
+    letter-spacing: .01em; white-space: nowrap;
+  }
+  .emp-row-btn.edit {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(99,102,241,.35);
+  }
+  .emp-row-btn.edit:hover {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    box-shadow: 0 4px 14px rgba(99,102,241,.5);
+    transform: translateY(-1px);
+  }
+  .emp-row-btn.del {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(239,68,68,.3);
+  }
+  .emp-row-btn.del:hover {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    box-shadow: 0 4px 14px rgba(239,68,68,.5);
+    transform: translateY(-1px);
+  }
+
+  .emp-empty { text-align: center; padding: 48px; color: rgba(255,255,255,.25); font-size: 13px; }
+  .emp-del-msg { color: rgba(255,255,255,.7); font-size: 13px; margin-bottom: 6px; }
+  .emp-admin-info { font-size: 12px; color: #a78bfa; margin-top: 3px; }
+
+  @media (max-width: 640px) {
+    .emp-grid { grid-template-columns: 1fr; }
+    .emp-header { flex-direction: column; }
+    .emp-table-wrap { overflow-x: auto; }
+  }
+</style>
+
+<script>
+  // @ts-nocheck
+  const API = '/api/admin/empresas';
+  let empresasData = [];
+  let editingId = null;
+  let deleteId = null;
+
+  const $ = (id) => document.getElementById(id);
+
+  function showStatus(msg, type = 'ok') {
+    const el = $('empStatus');
+    el.textContent = msg;
+    el.className = `emp-status ${type}`;
+    el.hidden = false;
+    setTimeout(() => { el.hidden = true; }, 5000);
+  }
+
+  function badgeHtml(estado) {
+    return `<span class="emp-badge ${estado}">${estado.charAt(0).toUpperCase() + estado.slice(1)}</span>`;
+  }
+
+  function renderTable(data) {
+    const q = $('empSearch').value.toLowerCase().trim();
+    const filtered = data.filter(e =>
+      !q ||
+      e.Nombre_Empresa.toLowerCase().includes(q) ||
+      (e.RFC || '').toLowerCase().includes(q) ||
+      (e.Usuario_Correo || '').toLowerCase().includes(q)
+    );
+
+    $('empCount').textContent = `${filtered.length} empresa${filtered.length !== 1 ? 's' : ''}`;
+
+    const tbody = $('empTableBody');
+    if (!filtered.length) {
+      tbody.innerHTML = `<tr><td colspan="6" class="emp-empty">Sin resultados</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(e => {
+      const fecha = e.Fecha_Creacion
+        ? new Date(e.Fecha_Creacion).toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' })
+        : '—';
+      return `
+        <tr>
+          <td><strong>${e.Nombre_Empresa}</strong></td>
+          <td style="font-family:monospace;font-size:12px;color:#c4b5fd;letter-spacing:.03em">${e.RFC || '—'}</td>
+          <td>${badgeHtml(e.Estado || 'activo')}</td>
+          <td>
+            <span style="color:#f0f0f0;font-weight:500">${e.Usuario_Nombre || ''} ${e.Usuario_Apellido || ''}</span>
+            <div class="emp-admin-info">${e.Usuario_Correo || ''}</div>
+          </td>
+          <td style="font-size:12px;color:rgba(255,255,255,.55)">${fecha}</td>
+          <td>
+            <div class="emp-row-actions">
+              <button class="emp-row-btn edit" data-emp-edit="${e.Id_Empresa}">Editar</button>
+              <button class="emp-row-btn del"  data-emp-del="${e.Id_Empresa}" data-emp-name="${e.Nombre_Empresa}">Eliminar</button>
+            </div>
+          </td>
+        </tr>`;
+    }).join('');
+
+    // Delegación de eventos de fila
+    tbody.querySelectorAll('[data-emp-edit]').forEach(btn => {
+      btn.addEventListener('click', () => openEdit(Number(btn.dataset.empEdit)));
+    });
+    tbody.querySelectorAll('[data-emp-del]').forEach(btn => {
+      btn.addEventListener('click', () => openDelete(Number(btn.dataset.empDel), btn.dataset.empName));
+    });
+  }
+
+  async function loadEmpresas() {
+    $('empTableBody').innerHTML = `<tr><td colspan="6" class="emp-empty">Cargando…</td></tr>`;
+    try {
+      const res = await fetch(API, { credentials: 'include' });
+      const data = await res.json();
+      if (!data.success) { showStatus(data.error || 'Error al cargar', 'error'); return; }
+      empresasData = data.empresas || [];
+      renderTable(empresasData);
+    } catch {
+      showStatus('Error de red al cargar empresas', 'error');
+    }
+  }
+
+  // ── Abrir modal crear ──
+  function openCreate() {
+    editingId = null;
+    $('empModalTitle').textContent = 'Nueva empresa';
+    $('empFormSubmit').textContent = 'Crear empresa';
+    $('empAdminFieldset').hidden = false;
+    $('empEstadoWrap').hidden = true;
+    $('empForm').reset();
+    $('empId').value = '';
+    $('empModal').hidden = false;
+  }
+
+  // ── Abrir modal editar ──
+  function openEdit(id) {
+    const e = empresasData.find(x => x.Id_Empresa === id);
+    if (!e) return;
+    editingId = id;
+    $('empModalTitle').innerHTML = `Editando: <span style="color:#f97316;">${e.Nombre_Empresa}</span>`;
+    $('empFormSubmit').textContent = 'Guardar cambios';
+    $('empAdminFieldset').hidden = true;
+    $('empEstadoWrap').hidden = false;
+    $('empId').value = id;
+    $('empNombre').value  = e.Nombre_Empresa || '';
+    $('empRfc').value     = e.RFC            || '';
+    $('empSitio').value   = e.Sitio_Web      || '';
+    $('empDesc').value    = e.Descripcion    || '';
+    $('empEstado').value  = e.Estado         || 'activo';
+    $('empModal').hidden = false;
+  }
+
+  function closeModal() {
+    $('empModal').hidden = true;
+    $('empForm').reset();
+    clearFormError();
+    editingId = null;
+  }
+
+  function showFormError(msg) {
+    const el = $('empFormError');
+    el.textContent = '⚠ ' + msg;
+    el.hidden = false;
+    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  function clearFormError() {
+    const el = $('empFormError');
+    if (el) { el.hidden = true; el.textContent = ''; }
+  }
+
+  // ── Submit form ──
+  $('empForm').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    clearFormError();
+    const btn = $('empFormSubmit');
+    btn.disabled = true;
+    btn.textContent = 'Guardando…';
+
+    const body = {
+      nombre_empresa: $('empNombre').value.trim(),
+      rfc:            $('empRfc').value.trim(),
+      descripcion:    $('empDesc').value.trim(),
+      sitio_web:      $('empSitio').value.trim(),
+    };
+
+    let method = 'POST';
+    if (editingId) {
+      method = 'PUT';
+      body.id     = editingId;
+      body.estado = $('empEstado').value;
+    } else {
+      body.admin_nombre            = $('empAdminNombre').value.trim();
+      body.admin_apellido          = $('empAdminApellido').value.trim();
+      body.admin_apellido_materno  = $('empAdminApellidoM').value.trim();
+      body.admin_correo            = $('empAdminCorreo').value.trim();
+      body.admin_telefono          = $('empAdminTel').value.trim();
+    }
+
+    try {
+      const res  = await fetch(API, { method, credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const data = await res.json();
+
+      if (!data.success) {
+        showFormError(data.error || 'Error desconocido del servidor');
+        return;
+      }
+
+      closeModal();
+      await loadEmpresas();
+
+      if (method === 'POST' && data.credenciales) {
+        $('credsEmpresa').textContent = data.empresa.nombre;
+        $('credsCorreo').textContent  = data.credenciales.correo;
+        $('credsPass').textContent    = data.credenciales.password;
+        $('empCredsModal').hidden = false;
+      } else {
+        showStatus('Empresa actualizada correctamente.');
+      }
+    } catch (err) {
+      showFormError('Error de red: ' + (err?.message || 'No se pudo conectar con el servidor'));
+    } finally {
+      btn.disabled = false;
+      btn.textContent = editingId ? 'Guardar cambios' : 'Crear empresa';
+    }
+  });
+
+  // ── Eliminar ──
+  function openDelete(id, name) {
+    deleteId = id;
+    $('empDelMsg').textContent = `¿Eliminar la empresa "${name}"?`;
+    $('empDelModal').hidden = false;
+  }
+
+  $('empDelConfirm').addEventListener('click', async () => {
+    if (!deleteId) return;
+    $('empDelConfirm').disabled = true;
+    try {
+      const res  = await fetch(API, { method: 'DELETE', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: deleteId }) });
+      const data = await res.json();
+      if (!data.success) { showStatus(data.error || 'Error', 'error'); return; }
+      $('empDelModal').hidden = true;
+      deleteId = null;
+      showStatus('Empresa eliminada.');
+      await loadEmpresas();
+    } catch {
+      showStatus('Error de red', 'error');
+    } finally {
+      $('empDelConfirm').disabled = false;
+    }
+  });
+
+  // ── Copiar credenciales ──
+  $('btnCopyCreds').addEventListener('click', () => {
+    const txt = `Empresa: ${$('credsEmpresa').textContent}\nCorreo: ${$('credsCorreo').textContent}\nContraseña: ${$('credsPass').textContent}`;
+    navigator.clipboard.writeText(txt).then(() => {
+      $('btnCopyCreds').textContent = '✓ Copiado';
+      setTimeout(() => { $('btnCopyCreds').textContent = 'Copiar todo'; }, 2000);
+    });
+  });
+
+  // ── Búsqueda en tiempo real ──
+  $('empSearch').addEventListener('input', () => renderTable(empresasData));
+
+  // ── Wires de botones ──
+  $('btnAddEmpresa').addEventListener('click', openCreate);
+  $('empModalClose').addEventListener('click', closeModal);
+  $('empFormCancel').addEventListener('click', closeModal);
+  $('empModalOverlay').addEventListener('click', closeModal);
+  $('empDelCancel').addEventListener('click', () => { $('empDelModal').hidden = true; deleteId = null; });
+  $('empDelOverlay').addEventListener('click', () => { $('empDelModal').hidden = true; deleteId = null; });
+  $('btnCloseCreds').addEventListener('click', () => { $('empCredsModal').hidden = true; });
+  $('empCredsOverlay').addEventListener('click', () => { $('empCredsModal').hidden = true; });
+
+  // ── Cargar al iniciar ──
+  loadEmpresas();
+</script>

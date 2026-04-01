@@ -8,11 +8,20 @@ export const es = {
     home: 'Inicio',
     products: 'Productos',
     catalog: 'Catálogo',
+<<<<<<< HEAD
+=======
+    promos: 'Promociones',
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
     about: 'Nosotros',
     company: 'La Empresa',
     social: 'Impacto Social',
     distributor: 'Distribuidor',
+<<<<<<< HEAD
     contact: 'Contacto'
+=======
+    contact: 'Contacto',
+    login: 'Iniciar Sesión'
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   },
 
   // =================================================
@@ -41,6 +50,7 @@ export const es = {
   // =================================================
   // CHATBOT (BotGo)
   // =================================================
+<<<<<<< HEAD
 chatbot: {
   // ── Mensajes generales ──
   greeting:            '¡Hola! Soy BotGo 🤖. ¿En qué puedo ayudarte hoy?',
@@ -80,6 +90,19 @@ chatbot: {
   install: "Instalar",
   notNow: "Ahora no",
   timeLabel: "ahora"
+=======
+  chatbot: {
+  greeting: '¡Hola! Soy BotGo 🤖. ¿En qué puedo ayudarte hoy?',
+  placeholder: 'Escribe un mensaje...',
+  listeningState: 'Escuchando...',   // ← faltaba (usabas "listening")
+  thinking: 'Pensando...',           // ← faltaba
+  errorMsg: 'Error de conexión.',    // ← faltaba (usabas "error")
+  salesBtn: 'Cotizar por WhatsApp',
+  voiceAssistantTitle: 'Asistente Virtual',  // ← faltaba
+  voiceCode: 'es-MX',
+  waStart: 'Hola Grupo Ortiz, me gustaría una cotización',
+  pdfBtn: 'Ver catálogo PDF',        // ← faltaba
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 },
 
   // =================================================
@@ -156,7 +179,11 @@ chatbot: {
     divisions: [
       {
         id: "1",
+<<<<<<< HEAD
         name: "STRETCH FILM",
+=======
+        name: "PELÍCULA ESTIRABLE",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         desc: "Película stretch para asegurar y proteger cargas. Solución eficiente para paletizado y transporte seguro.",
         image: "/images/catalogo/img1.webp",
         catalogs: {
@@ -238,6 +265,7 @@ chatbot: {
       slug: "stretch-film",
       video: "carrusel/stretch-film.mp4"
     },
+<<<<<<< HEAD
       {
       img: "carrusel/img4.webp",
       division: "ARPILLA",
@@ -245,6 +273,8 @@ chatbot: {
       slug: "arpillas",
       video: "carrusel/arpillas.mp4"
     },
+=======
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
     {
       img: "carrusel/img2.webp",
       division: "CUERDA",
@@ -259,7 +289,17 @@ chatbot: {
       slug: "rafias",
       video: "carrusel/rafia.mp4"
     },
+<<<<<<< HEAD
 
+=======
+    {
+      img: "carrusel/img4.webp",
+      division: "ARPILLA",
+      descripcion: "Sacos de malla de Rafia de Polipropileno en tejido plano con costura reforzada tipo 'L'. Diseño ventilado ideal para frutas y verduras.",
+      slug: "arpillas",
+      video: "carrusel/arpillas.mp4"
+    },
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
     {
       img: "carrusel/img5.webp",
       division: "SACO",
@@ -294,14 +334,20 @@ chatbot: {
     specs_labels: {
       width: "Ancho",
       length: "Largo",
+<<<<<<< HEAD
       gauge: "Gauge",
       weight: "Peso",
+=======
+      gauge: "Calibre/Micras",
+      weight: "Peso del Rollo",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       type: "Uso"
     },
 
     products: [
       {
         name: 'STRETCH PREMIUM',
+<<<<<<< HEAD
         img: '/images/stretch/premium.png',
         video: "/videos/stretch/fondo.mp4",
         link: '#',
@@ -311,6 +357,17 @@ chatbot: {
           '/images/stretch/premium2.png',
           '/images/stretch/premium.png',
           '/images/stretch/premium3.png'
+=======
+        img: '/images/stretch/stretch.png',
+        video: "/videos/stretch/fondo.mp4",
+        link: '#',
+        description: "Diseñada para el paletizado manual, esta película stretch de estiramiento moderado ofrece una solución práctica y eficiente para asegurar cargas sin necesidad de maquinaria automática. Su composición garantiza buena resistencia y desempeño confiable en procesos de embalaje.",
+        specs_values: { width: "19-30 cm", length: "1000-15000", gauge: "40-110", weight: "10-40 kg", type: "Manual" },
+        gallery: [
+          '/images/stretch/stretch2.png',
+          '/images/stretch/stretch.png',
+          '/images/stretch/stretch3.png'
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         ]
       },
       {
@@ -318,8 +375,13 @@ chatbot: {
         img: '/images/stretch/stretch.png',
         video: "/videos/stretch/fondo.mp4",
         link: '#',
+<<<<<<< HEAD
         description: "Diseñada para aplicarse con máquinas envolvedoras tradicionales, esta película stretch ofrece alto rendimiento y excelente desempeño en procesos automatizados de paletizado. Su formulación garantiza resistencia y estabilidad en la sujeción de cargas.",
         specs_values: { width: "18-30 pulg", length: "2000-15000 fit", gauge: "50-110", weight: "10-49 kg", type: "Automático" },
+=======
+        description: "Diseñada para aplicarse con máquinas envolvedoras de baja y media velocidad, esta película stretch ofrece alto rendimiento y excelente desempeño en procesos automatizados de paletizado. Su formulación garantiza resistencia y estabilidad en la sujeción de cargas.",
+        specs_values: { width: "18-30 cm", length: "2000-15000", gauge: "50-110", weight: "10-49 kg", type: "Automático" },
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         gallery: [
           '/images/stretch/stretch2.png',
           '/images/stretch/stretch.png',
@@ -328,6 +390,7 @@ chatbot: {
       },
       {
         name: 'MANUAL PREESTIRADO',
+<<<<<<< HEAD
         img: '/images/stretch/prestirado.png',
         video: "/videos/stretch/fondo.mp4",
         link: '#',
@@ -378,11 +441,47 @@ gallery: [
         link: '#',
         description: "Formulada especialmente para aplicaciones en envoltura manual con estiramiento limitado, esta película stretch ofrece alto desempeño y gran confiabilidad en procesos de embalaje. Su composición garantiza estabilidad y eficiencia en la sujeción de cargas.",
         specs_values: { width: "17-30 pulg", length: "1000-15000 fit", gauge: "40-90", weight: "10-40 kg", type: "Manual", color: "Negro/Color" },
+=======
+        img: '/images/stretch/stretch.png',
+        video: "/videos/stretch/fondo.mp4",
+        link: '#',
+        description: "Diseñada para aplicación manual de alto desempeño, esta película preestirada destaca por ofrecer uno de los menores espesores del mercado. Su tecnología elimina la necesidad de ejercer fuerza adicional al envolver, facilitando su uso inmediato y mejorando la eficiencia en el proceso de paletizado.",
+        specs_values: { width: "16-17 cm", length: "7000-25000", gauge: "40-120", weight: "10-40 kg", type: "Manual" },
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         gallery: [
           '/images/stretch/stretch2.png',
           '/images/stretch/stretch.png',
           '/images/stretch/stretch3.png'
         ]
+<<<<<<< HEAD
+=======
+      },
+      {
+        name: 'MANUAL BANDING',
+        img: '/images/stretch/manual.png',
+        video: "/videos/stretch/fondo.mp4",
+        link: '#',
+        description: "Diseñada para su aplicación en envoltura manual con estiramiento moderado, esta película stretch tradicional ofrece excelente desempeño en procesos de embalaje y aseguramiento de carga. Su composición garantiza resistencia y estabilidad en aplicaciones generales.",
+        specs_values: { width: "3-12 cm", length: "7000-25000", gauge: "40-120", weight: "10-40 kg", type: "Manual" },
+        gallery: [
+          '/images/stretch/stretch2.png',
+          '/images/stretch/manual.png',
+          '/images/stretch/rigido3.png'
+        ]
+      },
+      {
+        name: 'MANUAL RÍGIDO',
+        img: '/images/stretch/rigido.png',
+        video: "/videos/stretch/fondo.mp4",
+        link: '#',
+        description: "Formulada especialmente para aplicaciones en envoltura manual con estiramiento limitado, esta película stretch ofrece alto desempeño y gran confiabilidad en procesos de embalaje. Su composición garantiza estabilidad y eficiencia en la sujeción de cargas.",
+        specs_values: { width: "17-30 cm", length: "1000-15000", gauge: "40-90", weight: "10-40 kg", type: "Manual", color: "Negro/Color" },
+        gallery: [
+          '/images/stretch/rigido2.png',
+          '/images/stretch/rigido.png',
+          '/images/stretch/rigido3.png'
+        ]
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       }
     ]
   },
@@ -535,7 +634,11 @@ gallery: [
     products: [
       {
         name: 'ARPILLA CIRCULAR',
+<<<<<<< HEAD
         img: '/images/arpillas/arpilla.webp',
+=======
+        img: '/images/arpillas/arpilla.png',
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         video: "/videos/arpilla/circular.mp4",
         link: '#',
         description: "Fabricada con polipropileno 100% virgen y construcción rafia, esta arpilla ofrece alta resistencia y excelente rendimiento en aplicaciones de empaque y almacenamiento. Su calidad garantiza durabilidad y un desempeño confiable en el manejo de diversos productos.",
@@ -546,13 +649,22 @@ gallery: [
         },
         gallery: [
           '/images/arpillas/circular2.png',
+<<<<<<< HEAD
           '/images/arpillas/arpilla.webp',
+=======
+          '/images/arpillas/arpilla.png',
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
           '/images/arpillas/circular3.png'
         ]
       },
       {
+<<<<<<< HEAD
         name: 'ARPILLA MONOFILAMENTO CIRCULAR',
         img: '/images/arpillas/arpilla2.webp',
+=======
+        name: 'ARPILLA MONOFILAMENTO',
+        img: '/images/arpillas/arpilla2.png',
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         video: "/videos/arpilla/mono.mp4",
         link: '#',
         description: "Fabricada con polipropileno 100% virgen y construcción rafia/monofilamento, esta arpilla ofrece alta resistencia y excelente rendimiento en aplicaciones de empaque y almacenamiento. Su estructura proporciona durabilidad y desempeño confiable en el manejo y protección de diversos productos.",
@@ -564,13 +676,21 @@ gallery: [
         },
         gallery: [
           '/images/arpillas/mono2.png',
+<<<<<<< HEAD
           '/images/arpillas/arpilla2.webp',
+=======
+          '/images/arpillas/arpilla2.png',
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
           '/images/arpillas/mono3.png'
         ]
       },
       {
         name: 'ARPILLA COSTURA LATERAL',
+<<<<<<< HEAD
         img: '/images/arpillas/arpilla3.webp',
+=======
+        img: '/images/arpillas/arpilla3.png',
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         video: "/videos/arpilla/costura.mp4",
         link: '#',
         description: "Fabricada con polipropileno 100% virgen y construcción rafia/monofilamento, esta arpilla ofrece alta resistencia y excelente desempeño en aplicaciones de empaque y almacenamiento. Su estructura garantiza durabilidad y confiabilidad en el manejo de distintos productos.",
@@ -583,13 +703,21 @@ gallery: [
         },
         gallery: [
           '/images/arpillas/lateral1.png',
+<<<<<<< HEAD
           '/images/arpillas/arpilla3.webp',
+=======
+          '/images/arpillas/arpilla3.png',
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
           '/images/arpillas/lateral3.png'
         ]
       },
       {
         name: 'ARPILLA ETIQUETA LAMINADA',
+<<<<<<< HEAD
         img: '/images/arpillas/arpilla4.webp',
+=======
+        img: '/images/arpillas/arpilla4.png',
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         video: "/videos/arpilla/etiqueta.mp4",
         link: '#',
         description: "Fabricada con polipropileno 100% virgen y construcción rafia/rafia, esta arpilla ofrece alta resistencia y excelente desempeño en procesos de empaque y almacenamiento. Su tejido garantiza durabilidad y confiabilidad para aplicaciones exigentes tanto en el mercado nacional como de exportación.",
@@ -602,7 +730,11 @@ gallery: [
         },
         gallery: [
           '/images/arpillas/laminado1.png',
+<<<<<<< HEAD
           '/images/arpillas/arpilla4.webp',
+=======
+          '/images/arpillas/arpilla4.png',
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
           '/images/arpillas/laminado3.png'
         ]
       }
@@ -669,7 +801,11 @@ gallery: [
         link: '#',
         description: "Fabricados con material reciclado proveniente de la merma del mismo proceso de producción, estos sacos ofrecen resistencia y buena durabilidad a un costo más accesible. Su fabricación permite un desempeño confiable en aplicaciones generales de empaque y almacenamiento.",
         specs_values: {
+<<<<<<< HEAD
           load: "45-80 kg",
+=======
+          load: "30-80 kg",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
           unit: "49-115 cm",
           mat: "PP",
           weight: "120-200 kgf"
@@ -708,9 +844,15 @@ gallery: [
         video: "/videos/esquinero/esquinero.mp4",
         link: "#",
         specs_values: {
+<<<<<<< HEAD
           tab:    "1.5 pulg",
           thick:  "0.08 mm",
           length: "11.81 cm"
+=======
+          tab:    "1.5",
+          thick:  "0.08",
+          length: "11.81"
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         },
         gallery: [
           '/images/esquinero/esquinero2.png',
@@ -725,9 +867,15 @@ gallery: [
         video: "/videos/esquinero/esquinero.mp4",
         link: "#",
         specs_values: {
+<<<<<<< HEAD
           tab:    "1.5 pulg",
           thick:  "0.08 mm",
           length: "11.81 cm"
+=======
+          tab:    "1.5",
+          thick:  "0.08",
+          length: "11.81"
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         },
         gallery: [
           '/images/esquinero/esquinerob2.png',
@@ -792,7 +940,11 @@ gallery: [
         }
       },
       {
+<<<<<<< HEAD
         name: "STAND UP POUCH",
+=======
+        name: "STAND UP POUCH X ORIGANICS",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         description: "Línea de bolsas con diseños decorativos atractivos: Frutos Rojos, Flores, Frutas, Espigas, Regalo Azul y Regalo Rosa. Cierre tipo zipper, estructura resistente y acabados Natural o Metalizado. Disponibles en tamaños de 150 g hasta 1 kg. Ideales para quienes buscan un empaque de alta calidad y atractivo visual.",
         img: "/images/flexible/standup-origanics.png",
         video: "/videos/flexible/standup-origanics.mp4",
@@ -863,7 +1015,11 @@ gallery: [
         email:    "Correo Electrónico",
         products: "PRODUCTOS DE INTERÉS"
       },
+<<<<<<< HEAD
       products_list: ["Sacos", "Flexibles", "Rafia", "Esquinero", "Cuerdas", "Stretch", "Otro", "Todos"],
+=======
+      products_list: ["Sacos", "Flexibles", "Rafia", "Esquinero", "Cuerdas", "Stretch", "Otro","Todos"],
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       btn:         "ENVIAR SOLICITUD",
       success_msg: "Solicitud Enviada"
     }
@@ -876,6 +1032,7 @@ gallery: [
     meta_title: "Quiénes Somos | Grupo Ortiz",
 
     timeline: {
+<<<<<<< HEAD
       title_white:   "NUESTRA",
       title_orange:  "TRAYECTORIA",
       nav_prev:      "Anterior",
@@ -898,6 +1055,68 @@ gallery: [
       label: "Nuestros Principios",
       title: "Filosofía GO",
       img:   "/images/about/GO.webp",
+=======
+      title_white: "NUESTRA",
+      title_orange: "TRAYECTORIA",
+      nav_prev: "Anterior",
+      nav_next: "Siguiente",
+      events: [
+        {
+          year: "1959",
+          title: "El Comienzo",
+          short: "Fundación en Morelia",
+          img: "tiempo/timeline-1959.webp",
+          description: "Desde 1959, Grupo Ortiz formó parte del desarrollo industrial de México. Fundado en Morelia por Nicandro Ortiz, el grupo nació con una visión firme: combinar tecnología de punta con el talento y la dedicación de su gente para construir una empresa sólida, innovadora y comprometida con la calidad."
+        },
+        {
+          year: "1970",
+          title: "Expansión Industrial",
+          short: "Sacos y arpillas",
+          img: "tiempo/timeline-1970.webp",
+          description: "En 1970, iniciamos la producción de sacos y arpillas de polipropileno, marcando una etapa clave en nuestro crecimiento industrial. Este paso estratégico fortaleció nuestra capacidad operativa, amplió nuestra participación comercial y consolidó nuestra presencia dentro del mercado nacional."
+        },
+        {
+          year: "1985",
+          title: "Innovación Tecnológica",
+          short: "Maquinaria europea",
+          img: "tiempo/timeline-1985.webp",
+          description: "En 1985, incorporamos maquinaria europea de última generación, fortaleciendo nuestra infraestructura industrial y optimizando nuestros procesos productivos. Esta inversión estratégica elevó nuestros estándares de calidad, incrementó la eficiencia operativa y reafirmó nuestro compromiso con la innovación tecnológica."
+        },
+        {
+          year: "1995",
+          title: "Diversificación",
+          short: "Nuevas líneas",
+          img: "tiempo/timeline-1995.webp",
+          description: "En 1995, ampliamos nuestras líneas de producción incorporando stretch film, empaques flexibles y productos especializados para la industria. Esta expansión estratégica diversificó nuestro portafolio, fortaleció nuestra competitividad en el sector y nos permitió atender nuevas demandas del mercado nacional."
+        },
+        {
+          year: "2005",
+          title: "Expansión Internacional",
+          short: "América y Europa",
+          img: "tiempo/timeline-2005.webp",
+          description: "En 2005, iniciamos exportaciones hacia América y Europa, marcando un paso decisivo en nuestra expansión internacional. Este logro posicionó a la empresa como un referente en la industria de polímeros plásticos, fortaleciendo nuestra presencia global y consolidando nuestra competitividad en mercados internacionales."
+        },
+        {
+          year: "2015",
+          title: "Sostenibilidad",
+          short: "Planta de reciclado",
+          img: "tiempo/timeline-2015.webp",
+          description: "En 2015, implementamos una planta de reciclado y fortalecimos nuestros programas de sustentabilidad, reafirmando nuestro compromiso con el medio ambiente. Esta iniciativa estratégica optimizó el aprovechamiento de recursos, impulsó prácticas responsables y consolidó nuestra visión de crecimiento."
+        },
+        {
+          year: "2026",
+          title: "Presente",
+          short: "Líder industrial",
+          img: "tiempo/timeline-2026.webp",
+          description: "En 2026, contamos con 17 plantas de producción, más de 4,000 colaboradores y una capacidad anual de 220,000 toneladas. Este crecimiento sostenido nos consolida como líderes en la industria del plástico, respaldados por una infraestructura sólida, talento humano especializado y una visión estratégica orientada al futuro."
+        }
+      ]
+    },
+
+   filosofia: {
+      label: "Nuestros Principios",
+      title: "Filosofía GO",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       items: [
         "Obsesión por la satisfacción del cliente, no por la competencia.",
         "Pasión por la invención e innovación constante.",
@@ -910,7 +1129,10 @@ gallery: [
     vision: {
       label: "Hacia dónde vamos",
       title: "Visión",
+<<<<<<< HEAD
       img:   "/images/about/GO2.webp",
+=======
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       items: [
         "Ser la compañía del planeta más orientada al cliente.",
         "Ofrecer toda solución integral para cualquier negocio.",
@@ -923,6 +1145,7 @@ gallery: [
       title_white:  "Infraestructura",
       title_orange: "que respalda",
       stats: [
+<<<<<<< HEAD
         { number: "13",     label: "Plantas de Producción",   desc: "Instalaciones estratégicamente ubicadas para atender mercados nacionales e internacionales.", icon: "number" },
         { number: "+3,000", label: "Colaboradores",           desc: "Equipo especializado que impulsa cada proceso productivo.", icon: "number" },
         { number: "260",    label: "Unidades Logísticas",     desc: "Flota propia que garantiza distribución eficiente y entregas seguras a nivel nacional e internacional.", icon: "number" },
@@ -940,6 +1163,21 @@ gallery: [
       locations: [
         { key: "monterrey", number: "1 PLANTA",   badge: "Monterrey, Nuevo León" },
         { key: "michoacan", number: "12 PLANTAS", badge: "Morelia, Michoacán"    }
+=======
+  { number: "10",      label: "Plantas de Producción",   desc: "Instalaciones estratégicamente ubicadas para atender mercados nacionales e internacionales.", icon: "number" },
+  { number: "+3,000",  label: "Colaboradores",           desc: "Equipo especializado que impulsa cada proceso productivo.", icon: "number" },
+  { number: "260",     label: "Unidades Logísticas",     desc: "Flota propia que garantiza distribución eficiente y entregas seguras a nivel nacional e internacional.", icon: "number" },
+  { number: "Global",  label: "Presencia Internacional", desc: "Exportación y distribución en América y Europa.", icon: "globe" }
+]
+    },
+
+    plantas: {
+      title:    "Nuestras Plantas",
+      subtitle: "17 Plantas de Producción",
+      locations: [
+        { key: "monterrey", number: "1 PLANTA",   badge: "Monterrey, Nuevo León" },
+        { key: "michoacan", number: "16 PLANTAS", badge: "Morelia, Michoacán"    }
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       ]
     },
 
@@ -952,10 +1190,48 @@ gallery: [
       btn_tour:     "Ver Recorrido 3D",
       btn_soon:     "Próximamente",
       items: [
+<<<<<<< HEAD
         { id: "extrusoras", num: "01", title: "Stretch Film",         tag: "Morelia, Mich.", desc: "Líneas de extrusión de alta capacidad donde el polipropileno se transforma en hilo plano de precisión.",                   thumb: "/images/virtual/RT.webp", link: "https://my.matterport.com/show/?m=YoM2tyXMeyb&ss=2&sr=2.97,.12&play=1&qs=1&ts=1", soon: true  },
         { id: "telares",    num: "02", title: "Arpillas",             tag: "Morelia, Mich.", desc: "Telares de última generación que tejen el hilo para producir tela de polipropileno con máxima uniformidad.",               thumb: "/images/virtual/RA.webp", link: "https://my.matterport.com/show/?m=2xCe1VajMjj&ss=1&sr=2.28,-1.47&play=1&qs=1&ts=1", soon: false },
         { id: "laminado",   num: "03", title: "Laminado e Impresión", tag: "Morelia, Mich.", desc: "Área de laminado y flexografía donde los sacos reciben acabados, impresión y tratamiento final de calidad.",               thumb: "/images/virtual/RS.webp", link: "", soon: true  },
         { id: "reciclado",  num: "04", title: "Planta de Reciclado",  tag: "Morelia, Mich.", desc: "Nuestro centro de reciclado de polipropileno, comprometido con la economía circular y el medio ambiente.",                 link: "", soon: true  }
+=======
+        {
+          id: "extrusoras", num: "01",
+          title: "Stretch Film",
+          tag:   "Morelia, Mich.",
+          desc:  "Líneas de extrusión de alta capacidad donde el polipropileno se transforma en hilo plano de precisión.",
+          thumb: "/images/virtual/RT.webp",
+          link:  "https://my.matterport.com/show/?m=YoM2tyXMeyb&ss=2&sr=2.97,.12&play=1&qs=1&ts=1",
+          soon:  true
+        },
+        {
+          id: "telares", num: "02",
+          title: "Arpillas",
+          tag:   "Morelia, Mich.",
+          desc:  "Telares de última generación que tejen el hilo para producir tela de polipropileno con máxima uniformidad.",
+          link:  "https://my.matterport.com/show/?m=2xCe1VajMjj&ss=1&sr=2.28,-1.47&play=1&qs=1&ts=1",
+          thumb: "/images/virtual/RA.webp",
+          soon:  false
+        },
+        {
+          id: "laminado", num: "03",
+          title: "Laminado e Impresión",
+          tag:   "Morelia, Mich.",
+          desc:  "Área de laminado y flexografía donde los sacos reciben acabados, impresión y tratamiento final de calidad.",
+          link:  "",
+          thumb: "/images/virtual/RS.webp",
+          soon:  true
+        },
+        {
+          id: "reciclado", num: "04",
+          title: "Planta de Reciclado",
+          tag:   "Morelia, Mich.",
+          desc:  "Nuestro centro de reciclado de polipropileno, comprometido con la economía circular y el medio ambiente.",
+          link:  "",
+          soon:  true
+        }
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       ]
     },
 
@@ -965,6 +1241,7 @@ gallery: [
       planta_label:  "PLANTA",
       plantas_label: "PLANTAS",
       items: [
+<<<<<<< HEAD
         { num: "04", label: "Sacos",                  width: 100, delay: 0   },
         { num: "02", label: "Arpillas",               width: 50,  delay: 100 },
         { num: "01", label: "Cuerda",                  width: 25,  delay: 200 },
@@ -973,6 +1250,16 @@ gallery: [
         { num: "01", label: "Reciclaje",               width: 25,  delay: 500 },
         { num: "03", label: "Esquineros",  width: 75,  delay: 600 },
         { num: "01", label: "Flete",                   width: 25,  delay: 700 },
+=======
+        { num: "04", label: "Producción de Saco",     width: 100, delay: 0   },
+        { num: "02", label: "Producción de Arpillas", width: 50,  delay: 100 },
+        { num: "01", label: "Cuerda y Rafia",          width: 25,  delay: 200 },
+        { num: "02", label: "Stretch Film",            width: 50,  delay: 300 },
+        { num: "01", label: "Empaques Flexibles",      width: 25,  delay: 400 },
+        { num: "01", label: "Reciclado",               width: 25,  delay: 500 },
+        { num: "03", label: "Esquineros",              width: 75,  delay: 600 },
+        { num: "01", label: "Fleje",                   width: 25,  delay: 700 },
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         { num: "01", label: "Desechables",             width: 25,  delay: 800 },
         { num: "01", label: "Bolsas",                  width: 25,  delay: 900 }
       ]
@@ -1010,6 +1297,7 @@ gallery: [
   // =================================================
   // PÁGINA: IMPACTO SOCIAL
   // =================================================
+<<<<<<< HEAD
   impacto_social: {
     page_title: "Impacto Social | Grupo Ortiz",
 
@@ -1170,24 +1458,199 @@ gallery: [
     }
   },
 
+=======
+ impacto_social: {
+  page_title: "Impacto Social | Grupo Ortiz",
+
+  hero: {
+    eyebrow:          "IMPACTO SOCIAL",
+    title_top:    "Construimos Juntos",
+title_bottom: "UN MUNDO MEJOR",
+    subtitle:         "Apoyamos hogares, empoderamos mujeres, damos segundas oportunidades y cuidamos el planeta. Cada paso que damos busca transformar vidas y construir un futuro lleno de esperanza.",
+    stat_female:      "% Plantilla Femenina",
+    stat_recycled:    "Toneladas Recicladas",
+    stat_initiatives: "Iniciativas Activas"
+  },
+
+  ods: {
+    title:       "NUESTRO NORTE",
+    subtitle:    "Agenda 2030",
+    description: "Nos guiamos por los Objetivos de Desarrollo Sostenible de la ONU para construir un mundo más justo, próspero y sostenible.",
+    cards: [
+      { n: 1,  title: "Fin de la Pobreza",          link: "https://sdgs.un.org/es/goals/goal1",  img: "/images/odc/1.png"  },
+      { n: 2,  title: "Hambre Cero",                link: "https://sdgs.un.org/es/goals/goal2",  img: "/images/odc/2.png"  },
+      { n: 3,  title: "Salud y Bienestar",          link: "https://sdgs.un.org/es/goals/goal3",  img: "/images/odc/3.png"  },
+      { n: 4,  title: "Educación de Calidad",       link: "https://sdgs.un.org/es/goals/goal4",  img: "/images/odc/4.png"  },
+      { n: 5,  title: "Igualdad de Género",         link: "https://sdgs.un.org/es/goals/goal5",  img: "/images/odc/5.png"  },
+      { n: 6,  title: "Agua Limpia",                link: "https://sdgs.un.org/es/goals/goal6",  img: "/images/odc/6.png"  },
+      { n: 7,  title: "Energía Asequible",          link: "https://sdgs.un.org/es/goals/goal7",  img: "/images/odc/7.png"  },
+      { n: 8,  title: "Trabajo Decente",            link: "https://sdgs.un.org/es/goals/goal8",  img: "/images/odc/8.png"  },
+      { n: 9,  title: "Industria e Innovación",     link: "https://sdgs.un.org/es/goals/goal9",  img: "/images/odc/9.png"  },
+      { n: 10, title: "Reducción de Desigualdades", link: "https://sdgs.un.org/es/goals/goal10", img: "/images/odc/10.png" },
+      { n: 11, title: "Ciudades Sostenibles",       link: "https://sdgs.un.org/es/goals/goal11", img: "/images/odc/11.png" },
+      { n: 12, title: "Producción Responsable",     link: "https://sdgs.un.org/es/goals/goal12", img: "/images/odc/12.png" },
+      { n: 13, title: "Acción por el Clima",        link: "https://sdgs.un.org/es/goals/goal13", img: "/images/odc/13.png" },
+      { n: 14, title: "Vida Submarina",             link: "https://sdgs.un.org/es/goals/goal14", img: "/images/odc/14.png" },
+      { n: 15, title: "Vida de Ecosistemas",        link: "https://sdgs.un.org/es/goals/goal15", img: "/images/odc/15.png" },
+      { n: 16, title: "Paz y Justicia",             link: "https://sdgs.un.org/es/goals/goal16", img: "/images/odc/16.png" },
+      { n: 17, title: "Alianzas para Lograrlos",    link: "https://sdgs.un.org/es/goals/goal17", img: "/images/odc/17.png" },
+    ]
+  },
+
+  vision: {
+    title:        "NUESTRO IMPACTO",
+    title_orange: "POSITIVO",
+    subtitle:     "Transformamos la industria",
+    pilars: [
+      {
+        label: "PILAR 01",
+        title: "PRODUCTOS DE LA TIERRA",
+        desc:  "Desarrollo de materiales innovadores y ecológicos para empaques flexibles que respetan el medio ambiente y reducen la huella de carbono.",
+        img:   "/images/impacto/products.webp"
+      },
+      {
+        label: "PILAR 02",
+        title: "PRÁCTICAS DE LA TIERRA",
+        desc:  "Manufactura limpia y economía circular en todos nuestros procesos productivos, cerrando ciclos y eliminando desperdicios.",
+        img:   "/images/impacto/practices.webp"
+      },
+      {
+        label: "PILAR 03",
+        title: "TIERRA SOCIAL",
+        desc:  "Compromiso integral con clientes, empleados y comunidades, generando impacto social positivo y oportunidades reales.",
+        img:   "/images/impacto/social.webp"
+      }
+    ]
+  },
+
+  oceanos: {
+    hero_title:           "Comprometidos con un futuro",
+    hero_title_highlight: "más limpio para nuestros océanos",
+    intro: "En Grupo Ortiz, creemos en un mundo donde los océanos vuelvan a brillar. Al apoyar iniciativas globales como The Ocean Cleanup y el Tom Ford Plastic Innovation Prize powered by Lonely Whale, trabajamos para reducir el plástico en nuestros mares. Cada compra que haces con nosotros es un paso hacia un planeta más limpio y un futuro sostenible para todos. ¡Juntos salvamos los océanos!",
+    features: [
+      { title: "Apoyamos la limpieza global",        desc: "Colaborando con iniciativas como The Ocean Cleanup."                          },
+      { title: "Promovemos la innovación sostenible", desc: "A través de programas como el Tom Ford Plastic Innovation Prize."             },
+      { title: "Fomentamos productos responsables",   desc: "que reducen el impacto ambiental en los océanos."                            },
+      { title: "Inspiramos acción colectiva",         desc: "invitando a clientes y socios a ser parte del cambio."                       }
+    ],
+    partners: [
+      {
+        title:  "Innovación Tom Ford",
+        desc:   "Esta iniciativa global busca revolucionar la industria del plástico al premiar y promover soluciones innovadoras que reemplacen los plásticos desechables. Su enfoque está en alternativas sostenibles y escalables que reduzcan el impacto ambiental, protejan los océanos y fomenten un cambio hacia materiales más responsables para el planeta.",
+        btn:    "CONOCE MÁS",
+        link:   "https://unwrapthefuture.org/",
+        video:  "/videos/impacto/oceancleanup.mp4",
+        poster: "/images/impacto/cultura-calidad.jpg"
+      },
+      {
+        title:  "Limpieza del océano",
+        desc:   "Dedicada a limpiar los océanos del mundo, esta organización desarrolla tecnología avanzada para eliminar plásticos acumulados en los mares y prevenir su llegada mediante la intervención en los ríos, principales fuentes de contaminación. Su misión es restaurar la salud de los ecosistemas marinos, protegiendo la biodiversidad y asegurando un futuro limpio para las próximas generaciones.",
+        btn:    "CONOCE MÁS",
+        link:   "https://theoceancleanup.com/",
+        video:  "/videos/impacto/tomford.mp4",
+        poster: "/images/impacto/tomford.webp"
+      }
+    ]
+  },
+
+  stats: {
+    recycled: "Toneladas Recicladas",
+    female:   "% Plantilla Femenina",
+    families: "Familias Beneficiadas"
+  },
+
+  timeline: {
+    title:    "INICIATIVAS QUE TRANSFORMAN",
+    subtitle: "Impacto positivo duradero",
+    items: [
+      {
+        num: "01", title: "HOGAR DE ESPERANZA",
+        desc:       "Apoyo a Casa Hogar en Tacámbaro, Michoacán. Cada niño merece un hogar lleno de amor.",
+        desc_short: "Apoyo a Casa Hogar en Tacámbaro, Michoacán.",
+        img:        "/images/impacto/hogar.mp4",
+        isVideo:    true,
+        poster:     "/images/impacto/hogar.webp"
+      },
+      {
+        num: "02", title: "DESPENSA GO",
+        desc:       "Unidos por la comunidad. Entrega de despensas con amor.",
+        desc_short: "Entrega de despensas con amor a la comunidad.",
+        img:        "/images/impacto/despensas.webp",
+        isVideo:    false
+      },
+      {
+        num: "03", title: "CERO HUELLA",
+        desc:       "Política de cero desperdicios. Transformando residuos en oportunidades.",
+        desc_short: "Política de cero desperdicios. Transformando residuos.",
+        img:        "/images/impacto/composta.webp",
+        isVideo:    false
+      },
+      {
+        num: "04", title: "COMPOSTA VIVA",
+        desc:       "Fabricación de productos compostables. Innovación que respeta la naturaleza.",
+        desc_short: "Productos compostables. Innovación sustentable.",
+        img:        "/images/impacto/GO.webp",
+        isVideo:    false
+      },
+      {
+        num: "05", title: "BRILLA GO",
+        desc:       "Regalos por desempeño al equipo GO. Reconociendo el esfuerzo.",
+        desc_short: "Reconocimiento al equipo GO por su desempeño.",
+        img:        "/images/impacto/woman.webp",
+        isVideo:    false
+      },
+      {
+        num: "06", title: "MANOS QUE LIDERAN",
+        desc:       "Plantilla 84% femenina. Empoderando mujeres líderes.",
+        desc_short: "56.82% plantilla femenina. Empoderando líderes.",
+        img:        "/images/impacto/bio.webp",
+        isVideo:    false
+      }
+    ]
+  },
+
+  cta: {
+    title:        "Juntos",
+    title_orange: "Transformamos",
+    desc:         "Somos el socio estratégico que tu empresa necesita para crecer con tecnología, experiencia y resultados.",
+    contact:      "Contáctanos",
+    products:     "Ver Productos"
+  }
+},
+
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   // =================================================
   // PÁGINA: HOME (Index)
   // =================================================
   home: {
+<<<<<<< HEAD
     meta_title: "Grupo Ortiz | Fabricante de Polímeros y Empaques en México",
     meta_description: "Más de 65 años fabricando stretch film, sacos, cuerdas, rafia, arpillas y empaques flexibles. Líder en polímeros plásticos en México y Latinoamérica.",
+=======
+    meta_title: "Inicio | Grupo Ortiz",
+
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
     hero: {
       eyebrow:      "Desde 1959",
       title_top:    "SOMOS EL PRINCIPAL",
       title_bot:    "FABRICANTE DE LATINOAMÉRICA",
+<<<<<<< HEAD
       video: "home_zv3jjz",
+=======
+      video:        "background.mp4",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       subtitle:     "Más de 65 años fabricando soluciones de alta ingeniería para industrias en los cinco continentes.",
       btn_products: "Nuestros Productos",
       btn_about:    "Conocer Más",
       stats: [
         { number: 65,   label: "Años de Experiencia" },
+<<<<<<< HEAD
         { number: 3000, prefix: "+", label: "Colaboradores" },
         { number: 5,    prefix: "",  label: "Continentes"   }
+=======
+        { number: 3000, prefix: "+", label: "Colaboradores"        },
+        { number: 5,    prefix: "", label: "Continentes" }
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       ]
     },
 
@@ -1197,6 +1660,7 @@ gallery: [
       title_em:  "especialización",
       link_text: "Ver productos",
       items: [
+<<<<<<< HEAD
         { title: "Arpilla",          tag: "División 01", description: "Sacos de malla de rafia de polipropileno en tejido plano y circular. Diseño ventilado ideal para frutas, verduras y productos agrícolas.",                     img: "/images/divisiones/arpilla.webp",           color: "#2d8a4e", slug: "arpillas",           soon: false },
         { title: "Cuerda",           tag: "División 02", description: "Cuerdas de polipropileno de alta tenacidad para usos agrícolas, industriales y marinos. Gran resistencia a la intemperie y filtro UV incorporado.",            img: "/images/divisiones/cuerdas.webp",           color: "#1a5f8a", slug: "cuerdas",            soon: false },
         { title: "Rafia",            tag: "División 03", description: "Rafia de polipropileno de alto rendimiento. Gran ligereza, alta resistencia a la rotura y versatilidad para agricultura, avicultura y horticultura.",          img: "/images/divisiones/rafia.webp",             color: "#8a6d2d", slug: "rafias",             soon: false },
@@ -1205,6 +1669,48 @@ gallery: [
         { title: "Stretch film",     tag: "División 06", description: "Película estirable de alta claridad óptica. Asegura la integridad de la carga con eficiencia en costos. Incluye opción biodegradable.",                       img: "/images/divisiones/film-estirable.webp",    color: "#2c5f8a", slug: "stretch-film",       soon: false },
         { title: "Esquinero",        tag: "División 07", description: "Esquineros de cartón kraft para protección de bordes durante el almacenamiento y transporte. Distribución uniforme de presión y máxima estabilidad de carga.", img: "/images/divisiones/esquineros.webp",        color: "#7b3fa0", slug: "esquineros",         soon: false },
         { title: "Desechable",       tag: "División 10", description: "Productos desechables de polipropileno para uso industrial, alimentario y hospitalario. Soluciones higiénicas, económicas y de alta resistencia.",            img: "/images/divisiones/desechables.webp",       color: "#e05500", slug: "desechables",        soon: true  }
+=======
+        {
+          title: "Arpilla",         tag: "División 01",
+          description: "Sacos de malla de rafia de polipropileno en tejido plano y circular. Diseño ventilado ideal para frutas, verduras y productos agrícolas.",
+          img: "/images/divisiones/arpilla.webp",           color: "#2d8a4e",  slug: "arpillas",           soon: false
+        },
+        {
+          title: "Cuerda",          tag: "División 02",
+          description: "Cuerdas de polipropileno de alta tenacidad para usos agrícolas, industriales y marinos. Gran resistencia a la intemperie y filtro UV incorporado.",
+          img: "/images/divisiones/cuerdas.webp",           color: "#1a5f8a",  slug: "cuerdas",            soon: false
+        },
+        {
+          title: "Rafia",            tag: "División 03",
+          description: "Rafia de polipropileno de alto rendimiento. Gran ligereza, alta resistencia a la rotura y versatilidad para agricultura, avicultura y horticultura.",
+          img: "/images/divisiones/rafia.webp",             color: "#8a6d2d",  slug: "rafias",             soon: false
+        },
+        {
+          title: "Empaque Flexible", tag: "División 04",
+          description: "Películas de alta barrera y laminación especializada. Protección óptima para alimentos y productos industriales con tecnología de vanguardia.",
+          img: "/images/divisiones/bolsa.webp",             color: "#0d7377",  slug: "empaques-flexibles", soon: false
+        },
+        {
+          title: "Saco",            tag: "División 05",
+          description: "Sacos de rafia de calidad superior. Solución de envasado robusta para alimentos, productos químicos, fertilizantes y productos a granel.",
+          img: "/images/divisiones/sacos.webp",             color: "#3a7d44",  slug: "sacos",              soon: false
+        },
+        {
+          title: "Stretch film", tag: "División 06",
+          description: "Película estirable de alta claridad óptica. Asegura la integridad de la carga con eficiencia en costos. Incluye opción biodegradable.",
+          img: "/images/divisiones/film-estirable.webp",    color: "#2c5f8a",  slug: "stretch-film",       soon: false
+        },
+        {
+          title: "Esquinero",       tag: "División 07",
+          description: "Esquineros de cartón kraft para protección de bordes durante el almacenamiento y transporte. Distribución uniforme de presión y máxima estabilidad de carga.",
+          img: "/images/divisiones/esquineros.webp",        color: "#7b3fa0",  slug: "esquineros",         soon: false
+        },
+        {
+          title: "Desechable",      tag: "División 10",
+          description: "Productos desechables de polipropileno para uso industrial, alimentario y hospitalario. Soluciones higiénicas, económicas y de alta resistencia.",
+          img: "/images/divisiones/desechables.webp",       color: "#e05500",  slug: "desechables",        soon: true
+        }
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       ]
     },
 
@@ -1215,6 +1721,7 @@ gallery: [
       body:          "Somos referente en la industria de polímeros plásticos en México y Latinoamérica, con procesos certificados y capacidad de respuesta global.",
       btn:           "Nuestra Historia",
       badge1_label:  "Unidades de Negocio",
+<<<<<<< HEAD
       badge1_number: 13,
       badge2_label:  "Divisiones",
       badge2_number: 6,
@@ -1223,6 +1730,16 @@ gallery: [
         { title: "Calidad Certificada",  description: "Productos que cumplen con los más altos estándares internacionales de manufactura."  },
         { title: "Innovación Constante", description: "Inversión permanente en I+D para mantener el liderazgo tecnológico del sector."       },
         { title: "Alcance Global",       description: "Presencia activa en 5 continentes con una red de distribución eficiente."            }
+=======
+      badge1_number: 10,
+      badge2_label:  "Divisiones",
+      badge2_number: 6,
+      img:           "/images/planta-produccion.webp",
+      features: [
+        { title: "Calidad Certificada",  description: "Productos que cumplen con los más altos estándares internacionales de manufactura."   },
+        { title: "Innovación Constante", description: "Inversión permanente en I+D para mantener el liderazgo tecnológico del sector."        },
+        { title: "Alcance Global",       description: "Presencia activa en 5 continentes con una red de distribución eficiente."             }
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       ]
     },
 
@@ -1231,10 +1748,17 @@ gallery: [
       title:    "Nuestras",
       title_em: "Certificaciones",
       items: [
+<<<<<<< HEAD
         { code: "Kosher Pareve",     name: "KMD México",     img: "/images/certificaciones/KOSHER.jpeg"   },
         { code: "FSSC 22000",        name: "LRQA Certified", img: "/images/certificaciones/LRQA.png"      },
         { code: "AIB International", name: "Since 1919",     img: "/images/certificaciones/AIB.png"       },
         { code: "ISO 9001",          name: "Bureau Veritas", img: "/images/certificaciones/CERTIFIED.png" }
+=======
+        { code: "Kosher Pareve", name: "KMD México",     img: "/images/certificaciones/KOSHER.jpeg"   },
+        { code: "FSSC 22000",    name: "LRQA Certified", img: "/images/certificaciones/LRQA.png"      },
+        { code: "AIB International", name: "Since 1919", img: "/images/certificaciones/AIB.png"       },
+        { code: "ISO 9001",      name: "Bureau Veritas", img: "/images/certificaciones/CERTIFIED.png" }
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       ]
     },
 
@@ -1256,7 +1780,11 @@ gallery: [
       title:    "Exportamos al",
       title_em: "mundo",
       desc:     "Nuestros productos llegan a clientes en más de 30 países, consolidando nuestra posición como líderes en polímeros plásticos.",
+<<<<<<< HEAD
       video: "camion_n1nitn",
+=======
+      video:    "/camion.mp4",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       stats: [
         { number: 65,   label: "Años"        },
         { number: 30,   prefix: "+", label: "Países"      },

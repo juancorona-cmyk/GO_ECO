@@ -73,7 +73,11 @@ export default function QuienesSomos() {
           position: relative;
           overflow: hidden;
           background: transparent;
+<<<<<<< HEAD
           font-family: 'NeueMontreal', sans-serif;
+=======
+          font-family: 'Poppins', sans-serif;
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         }
 
         .full-bg {

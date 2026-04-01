@@ -1,22 +1,42 @@
 ---
 // src/components/Footer.astro
 import "../styles/footer.css"; 
+<<<<<<< HEAD
 import { translations } from "../i18n";
+=======
+import { translations } from "../i18n"; // Asegúrate que la ruta a i18n sea correcta
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 
 interface Props {
   currentLang?: string;
 }
 
+<<<<<<< HEAD
 const { currentLang = 'es' } = Astro.props;
 const t = translations[currentLang as keyof typeof translations] || translations.es;
 
+=======
+// 1. Lógica para obtener el idioma y las traducciones
+const { currentLang = 'es' } = Astro.props;
+const t = translations[currentLang as keyof typeof translations] || translations.es;
+
+// 2. Función helper para los links (opcional, para mantener el idioma en la URL)
+// Ejemplo: si estás en inglés, devuelve "/en/slug"
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 const getLink = (slug: string) => {
   return currentLang === 'es' ? `/${slug}` : `/${currentLang}/${slug}`;
 };
 ---
+<<<<<<< HEAD
 
 <footer class="minimal-footer">
   <div class="footer-container">
+=======
+<link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css'>
+
+<footer class="minimal-footer">
+<div class="footer-container">
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
     
     <div class="top-section">
       
@@ -24,6 +44,7 @@ const getLink = (slug: string) => {
         <h2 class="logo">GRUPO ORTIZ&reg;</h2>
         
         <div class="brand-contact">
+<<<<<<< HEAD
           <a href="mailto:atencionacliente@grupo-ortiz.com" class="contact-item">
             <!-- Ícono envelope SVG -->
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -38,6 +59,13 @@ const getLink = (slug: string) => {
               <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.56 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
             </svg>
             +52 44-32-07-25-93
+=======
+          <a href="mailto:contacto@grupoortiz.com" class="contact-item">
+            <i class="fas fa-envelope"></i> atencionacliente@grupo-ortiz.com
+          </a>
+          <a href="tel:+525512345678" class="contact-item">
+            <i class="fas fa-phone-alt"></i> +52 44-32-07-25-93
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
           </a>
         </div>
       </div>
@@ -45,9 +73,15 @@ const getLink = (slug: string) => {
       <div class="links-area">
         
         <div class="col">
+<<<<<<< HEAD
           <a href="#">{t.footer.about_us}</a>
           <a href="about">{t.footer.about}</a>
           <a href="social">{t.footer.social_impact}</a>
+=======
+          <a href="about">{t.footer.about_us}</a>
+          <a href="#">{t.footer.about}</a>
+          <a href="#">{t.footer.social_impact}</a>
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         </div>
 
         <div class="col">
@@ -67,6 +101,7 @@ const getLink = (slug: string) => {
 
     <div class="bottom-section">
       <div class="social-icons">
+<<<<<<< HEAD
 
         <!-- Facebook -->
         <a href="https://www.facebook.com/people/Grupo-Ort%C3%ADz/61559817857366/" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
@@ -101,6 +136,12 @@ const getLink = (slug: string) => {
   </svg>
 </a>
 
+=======
+        <a href="https://www.facebook.com/people/Grupo-Ort%C3%ADz/61559817857366/"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/grupoortiz_mexico?igsh=dWJtbHhrN3A2d254"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/company/grupo-ortiz-mexico-pol%C3%ADmeros/"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       </div>
       <p class="copyright">
         &copy; {new Date().getFullYear()} Grupo Ortiz, SA. de CV. {t.footer.rights}

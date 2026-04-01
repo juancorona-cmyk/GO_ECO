@@ -2,8 +2,13 @@
    1. VARIABLES & CONFIGURACIÓN GLOBAL
    ========================================= */
 :root {
+<<<<<<< HEAD
   --primary-orange: #FB670B;
   --primary-orange-dark: #e05500;
+=======
+  --primary-orange: #F24F13;
+  --primary-orange-dark: #d63f0a;
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   --bg-light: #F9F9FB;
   --white: #ffffff;
   --text-dark: #333333;
@@ -16,7 +21,11 @@
   --chat-text-secondary: #666666;
   --chat-bubble-assistant-bg: #262626;
   --chat-bubble-assistant-text: #ffffff;
+<<<<<<< HEAD
   --chat-bubble-user-bg: #FB670B;
+=======
+  --chat-bubble-user-bg: #F24F13;
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   --chat-bubble-user-text: #ffffff;
   --chat-input-bg: #ffffff;
   --chat-input-text: #333333;
@@ -31,9 +40,15 @@ html.dark {
   --chat-window-bg: rgba(38, 38, 38, 0.98);
   --chat-text-main: #ffffff;
   --chat-text-secondary: #cccccc;
+<<<<<<< HEAD
   --chat-bubble-assistant-bg: #ffffff;
   --chat-bubble-assistant-text: #333333;
   --chat-bubble-user-bg: #FB670B;
+=======
+--chat-bubble-assistant-bg: #ffffff;
+--chat-bubble-assistant-text: #333333;
+  --chat-bubble-user-bg: #F24F13;
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   --chat-bubble-user-text: #ffffff;
   --chat-input-bg: #3a3a3a;
   --chat-input-text: #ffffff;
@@ -52,7 +67,11 @@ html.dark {
   bottom: 20px;
   right: 20px;
   z-index: 200000 !important;
+<<<<<<< HEAD
   font-family: 'NeueMontreal', 'Segoe UI', sans-serif;
+=======
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   cursor: default;
 }
 
@@ -91,14 +110,23 @@ html.dark {
    ========================================= */
 .botgo-window {
   width: 360px;
+<<<<<<< HEAD
   height: calc(100vh - 190px);
   max-height: 580px;
   min-height: 400px;
+=======
+  height: 600px;
+  max-height: calc(100vh - 100px);
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   background-color: var(--chat-window-bg);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: var(--chat-text-main) !important;
+<<<<<<< HEAD
   border-radius: 28px;
+=======
+  border-radius: 35px;
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   box-shadow: var(--shadow-soft);
   display: flex;
   flex-direction: column;
@@ -173,7 +201,11 @@ html.dark .header-back-btn { color: #ffffff; }
   flex: 1;
   padding: 15px 20px;
   overflow-y: auto;
+<<<<<<< HEAD
   overflow-x: visible;
+=======
+  overflow-x: visible;        /* ✅ FIX: era hidden, ocultaba botones */
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   background-color: transparent;
   display: flex;
   flex-direction: column;
@@ -192,11 +224,19 @@ html.dark .header-back-btn { color: #ffffff; }
   background-color: rgba(242, 79, 19, 0.3);
 }
 
+<<<<<<< HEAD
+=======
+/* ── Fila de mensaje ── */
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 .msg-row {
   display: flex;
   align-items: flex-start;
   gap: 8px;
+<<<<<<< HEAD
   max-width: 85%;
+=======
+  max-width: 85%;             /* ✅ FIX: era 92%, ahora da más espacio */
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   min-width: 0;
   flex-shrink: 0;
 }
@@ -208,6 +248,10 @@ html.dark .header-back-btn { color: #ffffff; }
   align-self: flex-start;
 }
 
+<<<<<<< HEAD
+=======
+/* ── Columna burbuja + botones ── */
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 .msg-col {
   display: flex;
   flex-direction: column;
@@ -215,12 +259,20 @@ html.dark .header-back-btn { color: #ffffff; }
   min-width: 0;
   max-width: 100%;
   align-items: flex-start;
+<<<<<<< HEAD
   overflow: visible;
+=======
+  overflow: visible;          /* ✅ FIX: agregar para no ocultar botones */
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 }
 .msg-row.user .msg-col {
   align-items: flex-end;
 }
 
+<<<<<<< HEAD
+=======
+/* ── Avatar pequeño ── */
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 .msg-avatar-small {
   width: 28px;
   height: 28px;
@@ -229,6 +281,10 @@ html.dark .header-back-btn { color: #ffffff; }
 }
 .msg-icon-svg { width: 100%; height: 100%; }
 
+<<<<<<< HEAD
+=======
+/* ── Burbuja base ── */
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 .msg-bubble {
   padding: 12px 16px;
   border-radius: 20px;
@@ -281,8 +337,13 @@ html.dark .msg-bubble.assistant a {
 .msg-bubble th { background: #000; color: white; padding: 6px; text-align: left; word-break: break-word; }
 .msg-bubble td { border: 1px solid #ffffff; padding: 6px; word-break: break-word; }
 
+<<<<<<< HEAD
 .msg-bubble.assistant strong, .msg-bubble.assistant b { color: #FB670B; font-weight: 700; }
 html.dark .msg-bubble.assistant strong, html.dark .msg-bubble.assistant b { color: #FB670B; font-weight: 700; }
+=======
+.msg-bubble.assistant strong, .msg-bubble.assistant b { color: #F24F13; font-weight: 700; }
+html.dark .msg-bubble.assistant strong, html.dark .msg-bubble.assistant b { color: #F24F13; font-weight: 700; }
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 
 .msg-bubble.assistant p { margin: 0 0 8px 0; }
 .msg-bubble.assistant p:last-child { margin-bottom: 0; }
@@ -292,16 +353,29 @@ html.dark .msg-bubble.assistant strong, html.dark .msg-bubble.assistant b { colo
 .msg-bubble.assistant li p { margin: 0; display: inline; }
 .msg-bubble.assistant h1,.msg-bubble.assistant h2,.msg-bubble.assistant h3,
 .msg-bubble.assistant h4,.msg-bubble.assistant h5,.msg-bubble.assistant h6 {
+<<<<<<< HEAD
   color: #FB670B; font-weight: 800; margin-top: 12px; margin-bottom: 6px;
   line-height: 1.2; font-size: 16px;
 }
 html.dark .msg-bubble.assistant h1,html.dark .msg-bubble.assistant h2,
 html.dark .msg-bubble.assistant h3,html.dark .msg-bubble.assistant h4 { color: #FB670B; }
+=======
+  color: #F24F13; font-weight: 800; margin-top: 12px; margin-bottom: 6px;
+  line-height: 1.2; font-size: 16px;
+}
+html.dark .msg-bubble.assistant h1,html.dark .msg-bubble.assistant h2,
+html.dark .msg-bubble.assistant h3,html.dark .msg-bubble.assistant h4 { color: #F24F13; }
+
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 .msg-bubble.assistant h1:first-child,.msg-bubble.assistant h2:first-child,
 .msg-bubble.assistant h3:first-child { margin-top: 0; }
 
 /* =========================================
+<<<<<<< HEAD
    7. BOTONES DE ACCIÓN
+=======
+   7. BOTONES DE ACCIÓN (ÚNICA DEFINICIÓN)
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
    ========================================= */
 .msg-actions {
   display: flex;
@@ -366,6 +440,20 @@ html.dark .msg-action-pdf {
   border-color: rgba(242, 79, 19, 0.6) !important;
 }
 
+<<<<<<< HEAD
+=======
+/* Móvil: botones full-width */
+@media screen and (max-width: 1024px) {
+  .msg-actions { width: 100%; max-width: 100%; }
+  .msg-action-btn {
+    width: 100% !important;
+    min-width: unset !important;
+    justify-content: center;
+    align-self: stretch;
+  }
+}
+
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 /* =========================================
    8. FOOTER E INPUT
    ========================================= */
@@ -450,13 +538,21 @@ html.dark .action-btn-mic:hover { color: var(--primary-orange); }
 }
 html.dark .action-btn-send {
   background-color: #ffffff;
+<<<<<<< HEAD
   color: #FB670B;
+=======
+  color: #F24F13;
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   box-shadow: 0 2px 5px rgba(255,255,255,0.4);
 }
 html.dark .action-btn-send:hover:not(:disabled) {
   background-color: #f0f0f0;
   transform: scale(1.05);
+<<<<<<< HEAD
   color: #FB670B;
+=======
+  color: #F24F13;
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 }
 
 /* =========================================
@@ -492,6 +588,7 @@ html.dark .action-btn-send:hover:not(:disabled) {
 }
 
 /* =========================================
+<<<<<<< HEAD
    10. ESTRUCTURA DE TEXTO EN BURBUJA
    ========================================= */
 .msg-p { margin: 0 0 6px 0; line-height: 1.55; }
@@ -503,6 +600,85 @@ html.dark .msg-strong { color: #FB670B; }
 .msg-ol { list-style-type: decimal; }
 .msg-li { margin-bottom: 3px; line-height: 1.45; color: inherit; }
 .msg-link-stripped { font-weight: 600; }
+=======
+   10. RESPONSIVE
+   ========================================= */
+@media screen and (max-width: 1024px) {
+  .botgo-container {
+    right: 0; left: auto;
+    top: 20%; bottom: auto;
+    transform: translateY(-50%);
+    width: auto;
+    z-index: 100000 !important;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .botgo-button {
+    width: 60px; height: 50px;
+    border-radius: 25px 0 0 25px;
+    border-right: none;
+    margin: 0;
+    box-shadow: -4px 0 15px rgba(0,0,0,0.15);
+    padding-right: 5px;
+  }
+  .botgo-btn-icon { width: 28px; height: 28px; }
+
+  .botgo-container.open {
+    top: 0; left: 0; bottom: 0; right: 0;
+    width: 100%; height: 100%;
+    transform: none;
+    align-items: flex-start;
+  }
+  .botgo-container.open .botgo-button { display: none; }
+
+  .botgo-window {
+    position: fixed !important;
+    z-index: 10000 !important;
+    top: 0; left: 0; right: 0; bottom: 0;
+    width: 100vw !important;
+    height: 100dvh !important;
+    max-height: none !important;
+    border-radius: 0 !important;
+    border: none !important;
+    margin: 0 !important;
+    transform: translateY(110%);
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+  .botgo-window.show { transform: translateY(0); }
+
+  .botgo-footer-curve {
+    border-radius: 0;
+    padding: 12px 20px;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+  .botgo-header-clean {
+    padding-top: calc(15px + env(safe-area-inset-top));
+  }
+  .botgo-input-field { font-size: 16px; }
+
+  /* En móvil los botones ocupan todo el ancho */
+  .msg-actions {
+    width: 100%;
+    max-width: 100%;
+  }
+  .msg-action-btn {
+    width: 100% !important;
+    min-width: unset !important;
+    justify-content: center;
+    align-self: stretch;
+  }
+  /* En móvil el msg-row puede ser más ancho */
+  .msg-row {
+    max-width: 92%;
+  }
+}
+
+@media screen and (min-width: 1025px) and (max-height: 800px) {
+  .botgo-window { height: 480px; bottom: 70px; }
+  .botgo-messages { padding: 10px 15px; }
+  .botgo-header-clean { padding: 15px 20px 5px 20px; }
+}
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 
 /* =========================================
    11. INTERFAZ DE VOZ
@@ -519,12 +695,20 @@ html.dark .msg-strong { color: #FB670B; }
 }
 
 .voice-header {
+<<<<<<< HEAD
   padding: 16px 20px;
+=======
+  padding: 20px 25px;
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   display: flex; justify-content: space-between; align-items: center;
   width: 100%; box-sizing: border-box;
   z-index: 20; flex-shrink: 0;
 }
+<<<<<<< HEAD
 .voice-header span { font-weight: 600; color: var(--text-grey); font-size: 0.9rem; }
+=======
+.voice-header span { font-weight: 600; color: var(--text-grey); font-size: 0.95rem; }
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 
 .voice-close-btn {
   background: none; border: none;
@@ -537,6 +721,7 @@ html.dark .msg-strong { color: #FB670B; }
 .voice-content {
   flex: 1;
   display: flex; flex-direction: column;
+<<<<<<< HEAD
   align-items: center; justify-content: flex-start;
   padding: 12px 16px 0;
   width: 100%; box-sizing: border-box;
@@ -559,6 +744,23 @@ html.dark .msg-strong { color: #FB670B; }
 .assistant-speech-text {
   font-size: 0.95rem; color: var(--chat-text-main);
   font-weight: 500; line-height: 1.45;
+=======
+  align-items: center; justify-content: center;
+  padding: 0 20px;
+  width: 100%; box-sizing: border-box;
+  gap: 25px; min-height: 0;
+}
+
+.voice-text-display {
+  position: relative; width: 100%; max-width: 300px;
+  height: 85px; max-height: 85px;
+  overflow: hidden; text-align: center;
+  display: flex; justify-content: center;
+}
+.assistant-speech-text {
+  font-size: 1.05rem; color: var(--chat-text-main);
+  font-weight: 500; line-height: 1.5;
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   margin: 0; padding: 0; width: 100%;
   animation: fadeInUp 0.6s ease-out;
   word-break: break-word; overflow-wrap: break-word;
@@ -566,6 +768,7 @@ html.dark .msg-strong { color: #FB670B; }
 .assistant-speech-text a { color: var(--primary-orange); text-decoration: none; font-weight: 600; }
 .voice-text-display::after {
   content: ""; position: absolute; bottom: 0; left: 0;
+<<<<<<< HEAD
   width: 100%; height: 50%;
   background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, var(--chat-voice-text-fade) 90%);
   pointer-events: none;
@@ -785,11 +988,76 @@ html.dark .msg-strong { color: #FB670B; }
   position: relative;
   z-index: 10;
 }
+=======
+  width: 100%; height: 60%;
+  background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, var(--chat-voice-text-fade) 90%);
+  pointer-events: none;
+}
+.user-listening-text { font-size: 1.2rem; color: var(--primary-orange); font-style: italic; }
+.assistant-thinking-text { font-size: 1.1rem; color: #999; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   12. ESFERA (ORB)
+   ========================================= */
+.voice-orb-container {
+  width: 120px; height: 120px;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto; flex-shrink: 0;
+}
+.voice-orb-core {
+  width: 60px; height: 60px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ff8c5a, var(--primary-orange));
+  box-shadow: 0 0 30px rgba(242, 79, 19, 0.4);
+  z-index: 10; transition: all 0.3s ease;
+}
+.voice-orb-ring {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%; border: 2px solid var(--primary-orange);
+  opacity: 0; z-index: 1; width: 60px; height: 60px;
+}
+
+.voice-orb-container.idle .voice-orb-core { animation: orb-breathe 4s infinite ease-in-out; }
+.voice-orb-container.listening .voice-orb-core { transform: scale(0.8); filter: brightness(1.1); }
+.voice-orb-container.listening .voice-orb-ring.ring-1 { width: 100%; height: 100%; opacity: 0.3; border-width: 1px; }
+.voice-orb-container.thinking .voice-orb-core {
+  animation: orb-pulse-fast 0.6s infinite alternate;
+  background: radial-gradient(circle at 30% 30%, #fff, #bdc3c7);
+}
+.voice-orb-container.speaking .voice-orb-core { animation: orb-beat 0.5s infinite alternate; }
+.voice-orb-container.speaking .voice-orb-ring.ring-1 { animation: wave-expand 1.5s infinite ease-out; }
+.voice-orb-container.speaking .voice-orb-ring.ring-2 { animation: wave-expand 1.5s infinite ease-out 0.5s; }
+
+@keyframes orb-breathe {
+  0%,100% { transform: scale(0.95); box-shadow: 0 0 25px rgba(242,79,19,0.3); }
+  50%      { transform: scale(1.05); box-shadow: 0 0 40px rgba(242,79,19,0.6); }
+}
+@keyframes orb-pulse-fast { to { transform: scale(1.1); } }
+@keyframes orb-beat {
+  0%   { transform: scale(1);   box-shadow: 0 0 20px rgba(242,79,19,0.5); }
+  100% { transform: scale(1.1); box-shadow: 0 0 40px rgba(242,79,19,0.9); }
+}
+@keyframes wave-expand {
+  0%   { width: 60px;  height: 60px;  opacity: 0.8; border-width: 3px; }
+  100% { width: 180px; height: 180px; opacity: 0;   border-width: 0px; }
+}
+
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 /* =========================================
    13. CONTROLES DE VOZ
    ========================================= */
 .voice-controls {
+<<<<<<< HEAD
   padding: 14px 40px 20px;
+=======
+  padding: 30px 40px;
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   display: flex; align-items: center; justify-content: space-between;
   background: transparent; flex-shrink: 0;
 }
@@ -822,6 +1090,7 @@ html.dark .msg-strong { color: #FB670B; }
 }
 
 /* =========================================
+<<<<<<< HEAD
    14. DESKTOP — TOOLTIP CON CARDS
    (ahora igual que la vista móvil)
    ========================================= */
@@ -1795,4 +2064,40 @@ html.dark .cv-upload-hint { color: rgba(180,180,180,0.6); }
   opacity: 1;
   visibility: visible;
   transition: opacity 0.2s ease;
+=======
+   14. ESTRUCTURA DE TEXTO EN BURBUJA
+   ========================================= */
+.msg-p { margin: 0 0 6px 0; line-height: 1.55; }
+.msg-p:last-child { margin-bottom: 0; }
+.msg-strong { font-weight: 700; color: #F24F13; }
+html.dark .msg-strong { color: #F24F13; }
+.msg-ul, .msg-ol { margin: 4px 0 8px 16px; padding: 0; }
+.msg-ul { list-style-type: disc; }
+.msg-ol { list-style-type: decimal; }
+.msg-li { margin-bottom: 3px; line-height: 1.45; color: inherit; }
+.msg-link-stripped { font-weight: 600; }
+
+.msg-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.msg-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+  width: fit-content;
+}
+
+.msg-action-wa {
+  background-color: #25D366;
+  color: white;
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 }

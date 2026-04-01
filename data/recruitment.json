@@ -98,6 +98,7 @@
     "ts": "2026-03-04T21:05:21.025Z",
     "tsFormatted": "04 de marzo de 2026, 03:05 p.m.",
     "tsUpdated": "2026-03-04T21:24:22.494Z"
+<<<<<<< HEAD
   },
   {
     "id": "cand_1773267608486_n4acw",
@@ -242,5 +243,7 @@
     "estado": "nuevo",
     "ts": "2026-03-11T22:57:18.196Z",
     "tsFormatted": "11 de marzo de 2026 a las 04:57 p.m."
+=======
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   }
 ]

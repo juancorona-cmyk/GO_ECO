@@ -3,6 +3,7 @@ import react from '@astrojs/react';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import AstroPWA from '@vite-pwa/astro';
+<<<<<<< HEAD
 import vercel from '@astrojs/vercel/serverless';
 
 export default defineConfig({
@@ -14,6 +15,17 @@ export default defineConfig({
     // para que no los sobrescriba en rutas serverless
     isr: false,
   }),
+=======
+import node from '@astrojs/node';
+import basicSsl from '@vitejs/plugin-basic-ssl';
+
+export default defineConfig({
+  site: 'https://example.com',
+
+  // ✅ Server Rendered
+  output: 'server',
+  adapter: node({ mode: 'standalone' }),  // ← el servidor real
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 
   server: {
     host: true,
@@ -26,11 +38,16 @@ export default defineConfig({
     sitemap(),
     AstroPWA({
       registerType: 'autoUpdate',
+<<<<<<< HEAD
       devOptions: {
         enabled: false
       },
       manifest: {
         name: 'GO - Grupo Ortiz',
+=======
+      manifest: {
+        name: 'GO',
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         short_name: 'GO',
         description: 'UI GO',
         theme_color: '#ffffff',
@@ -38,15 +55,22 @@ export default defineConfig({
         display: 'standalone',
         orientation: 'portrait',
         start_url: '/',
+<<<<<<< HEAD
         scope: '/',
         icons: [
           { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
           { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },
           { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+=======
+        icons: [
+          { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         ]
       },
       workbox: {
         maximumFileSizeToCacheInBytes: 45000000,
+<<<<<<< HEAD
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webp}'],
         navigateFallback: null,
         runtimeCaching: [
@@ -59,10 +83,14 @@ export default defineConfig({
             }
           }
         ]
+=======
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,webp}']
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       }
     })
   ],
 
+<<<<<<< HEAD
 vite: {
   envPrefix: ['TURSO_', 'JWT_', 'OPENAI_', 'NOTIFY_'],
   ssr: {
@@ -89,3 +117,21 @@ vite: {
     }
   }
 });
+=======
+  vite: {
+    plugins: [
+      process.env.NODE_ENV === 'development' && basicSsl()
+    ].filter(Boolean),
+
+    server: {
+      host: true,
+      allowedHosts: 'all',
+      strictPort: true
+    },
+
+    define: {
+      CESIUM_BASE_URL: JSON.stringify('/cesium')
+    }
+  }
+});
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc

@@ -6,7 +6,10 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
+<<<<<<< HEAD
     align-items: flex-start; /* ← Alineado a la izquierda en PC */
+=======
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 }
 
 .download-label {
@@ -14,7 +17,11 @@
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.15em;
+<<<<<<< HEAD
     color: #fb670b;
+=======
+    color: #fb670b; /* Naranja corporativo */
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
     text-transform: uppercase;
     opacity: 0.8;
 }
@@ -25,18 +32,31 @@
     flex-wrap: wrap;
 }
 
+<<<<<<< HEAD
+=======
+/* Botones de Idioma estilo "Tag" o "Chip" minimalista */
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 .lang-btn {
     text-decoration: none;
     font-family: var(--fuente-cuerpo);
     font-size: 0.75rem;
     font-weight: 700;
+<<<<<<< HEAD
     color: var(--productos-text);
     background: rgba(0, 0, 0, 0.05);
+=======
+    color: var(--productos-text); /* Se adapta al tema claro/oscuro si tienes variables */
+    background: rgba(0, 0, 0, 0.05); /* Fondo muy sutil */
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
     border: 1px solid rgba(0, 0, 0, 0.1);
     
     width: 40px;
     height: 40px;
+<<<<<<< HEAD
     border-radius: 50%;
+=======
+    border-radius: 50%; /* Círculos perfectos */
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
     
     display: flex;
     align-items: center;
@@ -45,6 +65,10 @@
     transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
+<<<<<<< HEAD
+=======
+/* Efecto Hover */
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 .lang-btn:hover {
     background: #fb670b;
     color: #ffffff;
@@ -56,7 +80,11 @@
 /* Ajustes para Móvil */
 @media screen and (max-width: 1024px) {
     .download-container {
+<<<<<<< HEAD
         align-items: center; /* Centrado en móvil (sobreescribe el flex-start) */
+=======
+        align-items: center; /* Centrado en móvil */
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         margin-top: 15px;
     }
     
@@ -66,8 +94,14 @@
     }
 
     .lang-btn {
+<<<<<<< HEAD
         width: 45px;
         height: 45px;
         background: rgba(0, 0, 0, 0.08);
+=======
+        width: 45px; /* Un poco más grandes para el dedo */
+        height: 45px;
+        background: rgba(0, 0, 0, 0.08); /* Un poco más oscuro para contraste */
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
     }
 }

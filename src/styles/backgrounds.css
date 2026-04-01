@@ -5,7 +5,11 @@
 /* --- VARIABLES DE COLOR --- */
 :root {
   /* Color Corporativo */
+<<<<<<< HEAD
  --tech-orange: #FB670B;
+=======
+ --tech-orange: #FF5500;
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   
   /* =========================================
      MODO CLARO (LIGHT MODE)

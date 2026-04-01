@@ -1,0 +1,456 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { languages } from "../../../i18n";
+
+export function getStaticPaths() {
+  return Object.keys(languages).map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const currentLang = lang && lang in languages ? lang : "es";
+
+let role = "";
+try {
+  const authSession = Astro.cookies.get("authSession")?.value;
+  if (authSession) {
+    const session = JSON.parse(authSession);
+    role = String(session?.rol || "").toLowerCase();
+  }
+} catch { role = ""; }
+
+if (!role) return Astro.redirect(`/${currentLang}/login`);
+if (role !== "admin" && role !== "superusuario") return Astro.redirect(`/${currentLang}`);
+---
+
+<BaseLayout title="Gestión de pedidos" currentLang={currentLang}>
+
+  <script is:inline>
+  (function(g){
+    if(document.getElementById('go-modal-styles'))return;
+    const s=document.createElement('style');
+    s.id='go-modal-styles';
+    s.textContent=`
+      .go-modal-backdrop{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;transition:opacity 220ms ease}
+      .go-modal-backdrop.go-visible{opacity:1}
+      .go-modal{background:#1f2937;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.4);padding:2rem 2rem 1.6rem;width:100%;max-width:420px;text-align:center;transform:scale(.88) translateY(20px);transition:transform 260ms cubic-bezier(.34,1.56,.64,1);position:relative}
+      .go-modal-backdrop.go-visible .go-modal{transform:scale(1) translateY(0)}
+      .go-modal-icon{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.1rem}
+      .go-modal-icon.success{background:#ecfdf5;color:#0b7a31}.go-modal-icon.error{background:#fff1f1;color:#c62828}
+      .go-modal-title{font-size:1.35rem;font-weight:700;color:#f9fafb;margin:0 0 .5rem;font-family:Arial,sans-serif!important;letter-spacing:normal!important;text-transform:none!important}
+      .go-modal-text{font-size:.97rem;color:#9ca3af;margin:0 0 1.4rem;line-height:1.5;font-family:Arial,sans-serif!important}
+      .go-modal-actions{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
+      .go-modal-btn{padding:.65rem 1.6rem;border-radius:10px;font-size:.95rem;font-weight:600;cursor:pointer;border:none;transition:filter 160ms,transform 100ms;min-width:110px;font-family:Arial,sans-serif!important}
+      .go-modal-btn:hover{filter:brightness(1.08)}.go-modal-btn:active{transform:scale(.97)}
+      .go-modal-btn.primary{background:#3b82f6;color:#fff}.go-modal-btn.danger{background:#c62828;color:#fff}
+      .go-modal-progress{position:absolute;bottom:0;left:0;height:4px;border-radius:0 0 18px 18px;background:#3b82f6;width:100%;transform-origin:left;animation:go-progress linear forwards}
+      @keyframes go-progress{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+    `;
+    document.head.appendChild(s);
+    const IC={
+      success:`<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+      error:`<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
+    };
+    function show(o){
+      return new Promise(function(res){
+        var type=o.type||'success',title=o.title||'',text=o.text||'',ac=o.autoClose||0;
+        var bd=document.createElement('div');bd.className='go-modal-backdrop';
+        bd.innerHTML='<div class="go-modal" role="dialog"><div class="go-modal-icon '+type+'">'+(IC[type]||IC.success)+'</div><h2 class="go-modal-title">'+title+'</h2>'+(text?'<p class="go-modal-text">'+text+'</p>':'')+'<div class="go-modal-actions"><button class="go-modal-btn '+(type==='error'?'danger':'primary')+'" id="gmok">Aceptar</button></div>'+(ac?'<div class="go-modal-progress" style="animation-duration:'+ac+'ms"></div>':'')+'</div>';
+        document.body.appendChild(bd);requestAnimationFrame(function(){bd.classList.add('go-visible');});
+        function close(){bd.classList.remove('go-visible');setTimeout(function(){bd.remove();},260);res(true);}
+        bd.querySelector('#gmok').addEventListener('click',close);
+        if(ac)setTimeout(close,ac);
+      });
+    }
+    g.Modal={
+      success:function(t,x,o){return show(Object.assign({type:'success',title:t,text:x},o||{}));},
+      error:  function(t,x,o){return show(Object.assign({type:'error',  title:t,text:x},o||{}));},
+    };
+  })(window);
+  </script>
+
+  <main class="orders-admin-page">
+    <section class="orders-admin-shell">
+
+      <header class="orders-admin-header">
+        <div>
+          <p class="orders-admin-kicker">Panel Admin</p>
+          <h1>Gestión de pedidos</h1>
+          <p class="orders-admin-subtitle">Consulta pedidos con pago, dirección y detalle de compra.</p>
+        </div>
+        <a class="orders-admin-back" href={`/${currentLang}`}>← Volver al sitio</a>
+      </header>
+
+      <section class="orders-list-section">
+        <article class="orders-card">
+          <div class="orders-toolbar">
+            <div class="orders-toolbar-left">
+              <label for="rowsPerPage">Mostrar</label>
+              <select id="rowsPerPage" class="toolbar-select">
+                <option value="10">10</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+              </select>
+              <span>por página</span>
+            </div>
+            <div class="orders-toolbar-center">
+              <button id="btnCopy"  class="mini-btn" type="button">Copiar</button>
+              <button id="btnExcel" class="mini-btn success" type="button">Excel</button>
+              <button id="btnPdf"   class="mini-btn danger"  type="button">PDF</button>
+              <button id="btnCsv"   class="mini-btn info"    type="button">CSV</button>
+            </div>
+            <div class="orders-toolbar-right">
+              <label for="searchOrders">Buscar:</label>
+              <input id="searchOrders" class="toolbar-search" type="text" placeholder="Pedido, cliente, correo, ciudad..." />
+            </div>
+          </div>
+
+          <div class="orders-list-header">
+            <h2>Lista de pedidos</h2>
+            <div id="ordersStatsBar" class="stats-bar"></div>
+          </div>
+
+          <div class="orders-table-wrap">
+            <table class="orders-table">
+              <thead>
+                <tr>
+                  <th>Pedido</th>
+                  <th>Fecha</th>
+                  <th>Cliente</th>
+                  <th>Correo</th>
+                  <th>Cant.</th>
+                  <th>Total</th>
+                  <th>Método</th>
+                  <th>Débito/Crédito</th>
+                  <th>Tarjeta</th>
+                  <th>Dirección</th>
+                  <th>Estado pago</th>
+                  <th>Estado pedido</th>
+                  <th>Items</th>
+                </tr>
+              </thead>
+              <tbody id="ordersRows">
+                <tr><td colspan="13" class="orders-loading">Cargando pedidos…</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pagination-bar">
+            <span id="ordersResultsInfo" class="pagination-info"></span>
+            <div class="pagination-controls" id="paginationControls"></div>
+          </div>
+        </article>
+      </section>
+
+    </section>
+  </main>
+
+  <script is:inline>
+    const rowsEl           = document.getElementById("ordersRows");
+    const searchOrdersEl   = document.getElementById("searchOrders");
+    const rowsPerPageEl    = document.getElementById("rowsPerPage");
+    const resultsInfoEl    = document.getElementById("ordersResultsInfo");
+    const statsBarEl       = document.getElementById("ordersStatsBar");
+    const paginationControlsEl = document.getElementById("paginationControls");
+    const btnCopy  = document.getElementById("btnCopy");
+    const btnExcel = document.getElementById("btnExcel");
+    const btnPdf   = document.getElementById("btnPdf");
+    const btnCsv   = document.getElementById("btnCsv");
+
+    let orders = [], filteredOrders = [], currentPage = 1;
+
+    /* ─── formatters ─── */
+    const norm = v => String(v||"").toLowerCase().trim();
+    const money = v => `$MX ${Number(v||0).toFixed(2)}`;
+    function fDate(v){const d=new Date(v);if(isNaN(d.getTime()))return"—";return d.toLocaleString("es-MX",{year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"});}
+    const fMetodo = o => { const m=String(o.pago?.metodo||""); return m==="tarjeta"?"Tarjeta":m||"—"; };
+    const fFin = o => { const t=String(o.pago?.tipoFinanciamiento||"no_definido"); if(t==="debito")return"Débito"; if(t==="credito")return"Crédito"; return"No definido"; };
+    const fTarjeta = o => { const m=String(o.pago?.marcaTarjeta||"").toUpperCase(),l4=String(o.pago?.ultimos4||""); if(!m&&!l4)return"—"; return`${m||"TARJETA"} ****${l4||"----"}`; };
+    const trunc = (t,n=80) => { const s=String(t||""); return s.length>n?s.slice(0,n)+"…":s; };
+
+    /* ─── estado badges ─── */
+    function badgePago(v){
+      const s=String(v||"—").toLowerCase();
+      if(s==="pagado"||s==="completado")return`<span class="order-badge badge-green">${v}</span>`;
+      if(s==="pendiente")return`<span class="order-badge badge-yellow">${v}</span>`;
+      if(s==="fallido"||s==="rechazado")return`<span class="order-badge badge-red">${v}</span>`;
+      return`<span class="order-badge badge-gray">${v||"—"}</span>`;
+    }
+    function badgePedido(v){
+      const s=String(v||"—").toLowerCase();
+      if(s==="entregado"||s==="completado")return`<span class="order-badge badge-green">${v}</span>`;
+      if(s==="enviado")return`<span class="order-badge badge-blue">${v}</span>`;
+      if(s==="procesando"||s==="en proceso")return`<span class="order-badge badge-yellow">${v}</span>`;
+      if(s==="cancelado")return`<span class="order-badge badge-red">${v}</span>`;
+      return`<span class="order-badge badge-gray">${v||"—"}</span>`;
+    }
+
+    /* ─── filter + paginate ─── */
+    function applyFilters(){
+      const q=norm(searchOrdersEl?.value||"");
+      filteredOrders=orders.filter(o=>{
+        if(!q)return true;
+        return[o.numeroPedido,o.usuario?.nombreCompleto,o.usuario?.correo,o.usuario?.telefono,o.direccion?.completa,o.estadoPedido,o.pago?.estado,o.resumenItems,fTarjeta(o),fFin(o)].map(norm).join(" ").includes(q);
+      });
+    }
+    function getPageData(){
+      applyFilters();
+      const perPage=Number(rowsPerPageEl?.value||10);
+      const totalPages=Math.max(1,Math.ceil(filteredOrders.length/perPage));
+      if(currentPage>totalPages)currentPage=totalPages;
+      const start=(currentPage-1)*perPage;
+      return{items:filteredOrders.slice(start,start+perPage),total:filteredOrders.length,totalPages,start};
+    }
+
+    /* ─── pagination UI ─── */
+    function renderPagination({total,totalPages,start,items}){
+      if(resultsInfoEl)resultsInfoEl.textContent=total===0?"Sin resultados":`Mostrando ${start+1}–${start+items.length} de ${total} pedidos`;
+      if(!paginationControlsEl)return;
+      paginationControlsEl.innerHTML="";
+      if(totalPages<=1)return;
+      const mkBtn=(label,page,active,disabled)=>{
+        const b=document.createElement("button");
+        b.className="page-btn"+(active?" active":"")+(disabled?" disabled":"");
+        b.innerHTML=label;b.disabled=disabled;
+        if(!disabled&&!active)b.addEventListener("click",()=>{currentPage=page;renderOrders();});
+        return b;
+      };
+      paginationControlsEl.appendChild(mkBtn("‹",currentPage-1,false,currentPage===1));
+      let prev=0;const pages=new Set([1,totalPages]);
+      for(let i=Math.max(2,currentPage-2);i<=Math.min(totalPages-1,currentPage+2);i++)pages.add(i);
+      [...pages].sort((a,b)=>a-b).forEach(p=>{
+        if(prev&&p-prev>1)paginationControlsEl.appendChild(Object.assign(document.createElement("span"),{className:"page-ellipsis",textContent:"…"}));
+        paginationControlsEl.appendChild(mkBtn(p,p,p===currentPage,false));prev=p;
+      });
+      paginationControlsEl.appendChild(mkBtn("›",currentPage+1,false,currentPage===totalPages));
+    }
+
+    /* ─── stats ─── */
+    function renderStats(){
+      if(!statsBarEl)return;
+      const total=orders.length;
+      const pagados=orders.filter(o=>["pagado","completado"].includes(String(o.pago?.estado||"").toLowerCase())).length;
+      const pendientes=orders.filter(o=>String(o.pago?.estado||"").toLowerCase()==="pendiente").length;
+      const totalMonto=orders.reduce((s,o)=>s+Number(o.pago?.monto??o.totalPedido??0),0);
+      statsBarEl.innerHTML=`
+        <span class="stat-chip">${total} total</span>
+        <span class="stat-chip stat-chip--green">${pagados} pagados</span>
+        ${pendientes?`<span class="stat-chip stat-chip--yellow">${pendientes} pendientes</span>`:""}
+        <span class="stat-chip stat-chip--blue">$MX ${totalMonto.toFixed(2)}</span>
+      `;
+    }
+
+    /* ─── render ─── */
+    function renderOrders(){
+      if(!rowsEl)return;
+      rowsEl.innerHTML="";
+      const pageData=getPageData();
+      if(!pageData.items.length){
+        rowsEl.innerHTML=`<tr><td colspan="13" class="orders-empty">Sin resultados</td></tr>`;
+        renderPagination(pageData);return;
+      }
+      pageData.items.forEach(o=>{
+        const tr=document.createElement("tr");
+        tr.innerHTML=`
+          <td class="td-pedido">#${o.numeroPedido||"—"}</td>
+          <td class="td-fecha">${fDate(o.fechaPedido)}</td>
+          <td class="td-cliente"><strong>${o.usuario?.nombreCompleto||"—"}</strong></td>
+          <td class="td-correo">${o.usuario?.correo||"—"}</td>
+          <td class="td-cant">${Number(o.cantidadTotal||0)}</td>
+          <td class="td-total">${money(o.pago?.monto??o.totalPedido)}</td>
+          <td>${fMetodo(o)}</td>
+          <td>${fFin(o)}</td>
+          <td class="td-tarjeta">${fTarjeta(o)}</td>
+          <td class="td-dir" title="${o.direccion?.completa||""}">${trunc(o.direccion?.completa||"Sin dirección",55)}</td>
+          <td>${badgePago(o.pago?.estado)}</td>
+          <td>${badgePedido(o.estadoPedido)}</td>
+          <td class="td-items" title="${o.resumenItems||""}">${trunc(o.resumenItems||"—",80)}</td>`;
+        rowsEl.appendChild(tr);
+      });
+      renderPagination(pageData);
+      renderStats();
+    }
+
+    /* ─── fetch ─── */
+    async function fetchOrders(){
+      try{
+        const r=await fetch("/api/admin/pedidos",{credentials:"include"});
+        const d=await r.json().catch(()=>({}));
+        if(!r.ok||!d?.success)throw new Error(d?.error||"No se pudieron cargar pedidos");
+        orders=Array.isArray(d.pedidos)?d.pedidos:[];
+        renderOrders();
+      }catch(err){
+        if(rowsEl)rowsEl.innerHTML=`<tr><td colspan="13" class="orders-empty orders-empty--error">Error: ${err.message}</td></tr>`;
+        Modal.error("Error","No se pudieron cargar los pedidos");
+      }
+    }
+
+    /* ─── export helpers ─── */
+    function toRow(o){return[`#${o.numeroPedido||"—"}`,fDate(o.fechaPedido),o.usuario?.nombreCompleto||"—",o.usuario?.correo||"—",Number(o.cantidadTotal||0),money(o.pago?.monto??o.totalPedido),fMetodo(o),fFin(o),fTarjeta(o),o.direccion?.completa||"Sin dirección",o.pago?.estado||"—",o.estadoPedido||"—",o.resumenItems||"—"];}
+    function toText(list){return list.map(o=>toRow(o).join("\t")).join("\n");}
+    function toCsv(list){const h="pedido,fecha,cliente,correo,cantidad,total,metodo,tipo,tarjeta,direccion,estado_pago,estado_pedido,items";const b=list.map(o=>toRow(o).map(v=>`"${String(v).replaceAll('"','""')}"`).join(",")).join("\n");return`${h}\n${b}`;}
+    function download(content,name,mime){const blob=new Blob([content],{type:mime});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);}
+
+    /* ─── events ─── */
+    searchOrdersEl?.addEventListener("input",()=>{currentPage=1;renderOrders();});
+    rowsPerPageEl?.addEventListener("change",()=>{currentPage=1;renderOrders();});
+
+    btnCopy?.addEventListener("click",async()=>{
+      try{
+        const hdr="PEDIDO\tFECHA\tCLIENTE\tCORREO\tCANT\tTOTAL\tMETODO\tTIPO\tTARJETA\tDIRECCION\tESTADO_PAGO\tESTADO_PEDIDO\tITEMS";
+        await navigator.clipboard.writeText(`${hdr}\n${toText(filteredOrders)}`);
+        Modal.success("Copiado","Datos copiados al portapapeles",{autoClose:1800});
+      }catch{Modal.error("Error","No se pudo copiar al portapapeles");}
+    });
+    btnCsv?.addEventListener("click",()=>{download(toCsv(filteredOrders),"pedidos.csv","text/csv;charset=utf-8;");Modal.success("CSV","Archivo descargado",{autoClose:1800});});
+    btnExcel?.addEventListener("click",()=>{
+      const rows=filteredOrders.map(o=>`<tr>${toRow(o).map(v=>`<td>${v}</td>`).join("")}</tr>`).join("");
+      download(`<table><thead><tr><th>Pedido</th><th>Fecha</th><th>Cliente</th><th>Correo</th><th>Cant</th><th>Total</th><th>Método</th><th>Tipo</th><th>Tarjeta</th><th>Dirección</th><th>Estado pago</th><th>Estado pedido</th><th>Items</th></tr></thead><tbody>${rows}</tbody></table>`,"pedidos.xls","application/vnd.ms-excel;charset=utf-8;");
+      Modal.success("Excel","Archivo descargado",{autoClose:1800});
+    });
+    btnPdf?.addEventListener("click",()=>{
+      const rows=filteredOrders.map(o=>`<tr>${toRow(o).map(v=>`<td>${v}</td>`).join("")}</tr>`).join("");
+      const w=window.open("","_blank","width=1400,height=780");
+      if(!w){Modal.error("Error","No se pudo abrir la ventana");return;}
+      w.document.write(`<html><head><title>Pedidos</title><style>body{font-family:Arial;padding:16px;color:#111}table{width:100%;border-collapse:collapse;font-size:10px}th,td{border:1px solid #ccc;padding:5px;text-align:left;vertical-align:top}th{background:#f0f0f0}</style></head><body><h1>Pedidos</h1><table><thead><tr><th>Pedido</th><th>Fecha</th><th>Cliente</th><th>Correo</th><th>Cant</th><th>Total</th><th>Método</th><th>Tipo</th><th>Tarjeta</th><th>Dirección</th><th>Estado pago</th><th>Estado pedido</th><th>Items</th></tr></thead><tbody>${rows}</tbody></table></body></html>`);
+      w.document.close();w.focus();w.print();
+      Modal.success("PDF","Ventana de impresión abierta",{autoClose:1800});
+    });
+
+    fetchOrders();
+  </script>
+
+  <script>
+    (function(){
+      try{const t=localStorage.getItem("theme");if(t==="dark")document.documentElement.classList.add("dark");else document.documentElement.classList.remove("dark");}catch{}
+      window.addEventListener("storage",e=>{if(e.key==="theme")document.documentElement.classList.toggle("dark",e.newValue==="dark");});
+    })();
+  </script>
+
+  <style is:global>
+    /* ══ BASE DARK ══ */
+    .orders-admin-page{min-height:100vh;padding:108px 20px 40px;background:#0a0b0e;}
+    .orders-admin-shell{width:100%;max-width:1600px;margin:0 auto;border:1px solid rgba(255,255,255,0.1);border-radius:16px;background:#111318;box-shadow:0 24px 60px rgba(0,0,0,0.5);padding:20px;}
+    .orders-admin-header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:16px;margin-bottom:16px;}
+    .orders-admin-kicker{margin:0;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;color:#3b82f6;font-weight:700;}
+    .orders-admin-header h1{margin:4px 0 2px;font-size:2rem;color:#f7f7f7;line-height:1.1;}
+    .orders-admin-subtitle{margin:0;color:rgba(255,255,255,0.5);font-size:0.82rem;}
+    .orders-admin-back{text-decoration:none;color:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.04);border-radius:10px;padding:9px 14px;font-size:0.8rem;font-weight:600;transition:all 0.15s;white-space:nowrap;}
+    .orders-admin-back:hover{background:rgba(255,255,255,0.08);color:#fff;}
+    /* stats */
+    .stats-bar{display:flex;gap:8px;flex-wrap:wrap;}
+    .stat-chip{font-size:0.72rem;font-weight:700;padding:3px 10px;border-radius:20px;background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.1);}
+    .stat-chip--green{background:rgba(22,163,74,0.15);color:#86efac;border-color:rgba(22,163,74,0.3);}
+    .stat-chip--yellow{background:rgba(245,158,11,0.15);color:#fcd34d;border-color:rgba(245,158,11,0.3);}
+    .stat-chip--blue{background:rgba(59,130,246,0.15);color:#93c5fd;border-color:rgba(59,130,246,0.3);}
+    /* card */
+    .orders-list-section{margin-top:12px;}
+    .orders-card{border:1px solid rgba(255,255,255,0.1);border-radius:12px;background:#0f1114;padding:16px;}
+    .orders-list-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+    .orders-list-header h2{margin:0;font-size:1.2rem;color:#f3f3f3;}
+    /* toolbar */
+    .orders-toolbar{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;border:1px solid rgba(255,255,255,0.1);background:#14161a;border-radius:10px;padding:10px 12px;margin-bottom:12px;}
+    .orders-toolbar-left,.orders-toolbar-right{display:inline-flex;align-items:center;gap:6px;font-size:0.74rem;color:rgba(255,255,255,0.6);}
+    .orders-toolbar-right{justify-self:end;}
+    .orders-toolbar-center{display:inline-flex;gap:5px;justify-self:center;flex-wrap:wrap;}
+    .toolbar-select,.toolbar-search{margin:0;padding:6px 8px;font-size:0.74rem;border-radius:6px;border:1px solid rgba(255,255,255,0.15);min-width:64px;background:#16181d;color:#f0f0f0;}
+    .toolbar-search{width:260px;}
+    .mini-btn{border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.05);color:#ddd;border-radius:6px;padding:5px 10px;font-size:0.7rem;font-weight:700;cursor:pointer;transition:all 0.15s;}
+    .mini-btn:hover{background:rgba(255,255,255,0.1);}
+    .mini-btn.success{color:#86efac;border-color:rgba(22,163,74,0.4);}
+    .mini-btn.danger{color:#fca5a5;border-color:rgba(239,68,68,0.4);}
+    .mini-btn.info{color:#93c5fd;border-color:rgba(59,130,246,0.4);}
+    /* table */
+    .orders-table-wrap{overflow:auto;max-height:65vh;border:1px solid rgba(255,255,255,0.1);border-radius:10px;}
+    .orders-table{width:100%;border-collapse:collapse;min-width:1800px;font-size:0.76rem;background:#0f1114;}
+    .orders-table th{position:sticky;top:0;background:#171a21;color:rgba(255,255,255,0.55);font-size:0.64rem;text-transform:uppercase;letter-spacing:0.07em;font-weight:700;z-index:1;padding:9px 10px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.08);white-space:nowrap;}
+    .orders-table td{border-bottom:1px solid rgba(255,255,255,0.06);padding:10px 10px;vertical-align:top;}
+    .orders-table tbody tr:hover td{background:rgba(255,255,255,0.03);}
+    /* cell styles — default dark */
+    .orders-table td{color:#f0f2f8;}
+    .td-pedido{color:#93c5fd;font-weight:700;font-size:0.8rem;}
+    .td-fecha{color:rgba(255,255,255,0.6);font-size:0.72rem;white-space:nowrap;}
+    .td-cliente strong{color:#fff;}
+    .td-correo{color:rgba(255,255,255,0.7);font-size:0.73rem;}
+    .td-cant{color:rgba(255,255,255,0.8);text-align:center;}
+    .td-total{color:#86efac;font-weight:700;}
+    .td-tarjeta{color:#c4b5fd;font-family:'SF Mono',monospace;font-size:0.72rem;}
+    .td-dir{color:rgba(255,255,255,0.65);font-size:0.72rem;max-width:200px;}
+    .td-items{color:rgba(255,255,255,0.6);font-size:0.72rem;max-width:200px;}
+    /* badges */
+    .order-badge{display:inline-block;font-size:0.65rem;font-weight:700;padding:2px 8px;border-radius:20px;white-space:nowrap;}
+    .badge-green{background:rgba(22,163,74,0.15);color:#86efac;border:1px solid rgba(22,163,74,0.3);}
+    .badge-blue{background:rgba(59,130,246,0.15);color:#93c5fd;border:1px solid rgba(59,130,246,0.3);}
+    .badge-yellow{background:rgba(245,158,11,0.15);color:#fcd34d;border:1px solid rgba(245,158,11,0.3);}
+    .badge-red{background:rgba(239,68,68,0.12);color:#fca5a5;border:1px solid rgba(239,68,68,0.3);}
+    .badge-gray{background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.5);border:1px solid rgba(255,255,255,0.1);}
+    /* empty */
+    .orders-loading,.orders-empty{text-align:center;padding:40px;color:rgba(255,255,255,0.3);font-size:0.82rem;}
+    .orders-empty--error{color:#fca5a5;}
+    /* pagination */
+    .pagination-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 4px 4px;}
+    .pagination-info{font-size:0.72rem;color:rgba(255,255,255,0.45);}
+    .pagination-controls{display:flex;align-items:center;gap:4px;}
+    .page-btn{min-width:32px;height:32px;border-radius:8px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.7);font-size:0.78rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:all 0.15s;padding:0 6px;}
+    .page-btn:hover:not(.disabled):not(.active){background:rgba(255,255,255,0.1);color:#fff;}
+    .page-btn.active{background:linear-gradient(135deg,#2563eb,#3b82f6);border-color:transparent;color:#fff;box-shadow:0 2px 8px rgba(59,130,246,0.4);}
+    .page-btn.disabled{opacity:0.3;cursor:not-allowed;}
+    .page-ellipsis{color:rgba(255,255,255,0.3);font-size:0.78rem;padding:0 4px;user-select:none;}
+
+    /* ══ LIGHT MODE ══ */
+    html:not(.dark) .orders-admin-page{background:#f1f5f9;}
+    html:not(.dark) .orders-admin-shell{background:#fff;border-color:rgba(15,23,42,0.1);box-shadow:0 8px 32px rgba(15,23,42,0.08);}
+    html:not(.dark) .orders-admin-header{border-bottom-color:rgba(15,23,42,0.1);}
+    html:not(.dark) .orders-admin-header h1{color:#0f172a;}
+    html:not(.dark) .orders-admin-subtitle{color:rgba(15,23,42,0.5);}
+    html:not(.dark) .orders-admin-back{border-color:rgba(15,23,42,0.2);background:rgba(15,23,42,0.04);color:rgba(15,23,42,0.7);}
+    html:not(.dark) .stat-chip{background:rgba(15,23,42,0.06);color:rgba(15,23,42,0.6);border-color:rgba(15,23,42,0.12);}
+    html:not(.dark) .stat-chip--green{background:rgba(22,163,74,0.1);color:#15803d;border-color:rgba(22,163,74,0.25);}
+    html:not(.dark) .stat-chip--yellow{background:rgba(217,119,6,0.1);color:#b45309;border-color:rgba(217,119,6,0.25);}
+    html:not(.dark) .stat-chip--blue{background:rgba(37,99,235,0.08);color:#1d4ed8;border-color:rgba(37,99,235,0.25);}
+    html:not(.dark) .orders-card{background:#fff;border-color:rgba(15,23,42,0.1);}
+    html:not(.dark) .orders-list-header h2{color:#0f172a;}
+    html:not(.dark) .orders-toolbar{background:#f8fafc;border-color:rgba(15,23,42,0.1);}
+    html:not(.dark) .orders-toolbar-left{color:rgba(15,23,42,0.6);}
+    html:not(.dark) .orders-toolbar-right{color:rgba(15,23,42,0.6);}
+    html:not(.dark) .toolbar-select{background:#fff;border-color:rgba(15,23,42,0.18);color:#0f172a;}
+    html:not(.dark) .toolbar-search{background:#fff;border-color:rgba(15,23,42,0.18);color:#0f172a;}
+    html:not(.dark) .mini-btn{background:#fff;border-color:rgba(15,23,42,0.18);color:#334155;}
+    html:not(.dark) .mini-btn.success{color:#15803d;border-color:rgba(22,163,74,0.4);background:#fff;}
+    html:not(.dark) .mini-btn.danger{color:#b91c1c;border-color:rgba(220,38,38,0.35);background:#fff;}
+    html:not(.dark) .mini-btn.info{color:#1d4ed8;border-color:rgba(37,99,235,0.35);background:#fff;}
+    html:not(.dark) .orders-table-wrap{border-color:rgba(15,23,42,0.1);}
+    html:not(.dark) .orders-table{background:#fff;}
+    html:not(.dark) .orders-table th{background:#f1f5f9;color:rgba(15,23,42,0.55);border-bottom-color:rgba(15,23,42,0.08);}
+    html:not(.dark) .orders-table td{border-bottom-color:rgba(15,23,42,0.06);color:#1e293b;}
+    html:not(.dark) .orders-table tbody tr:hover td{background:rgba(15,23,42,0.02);}
+    html:not(.dark) .td-pedido{color:#1d4ed8;}
+    html:not(.dark) .td-fecha{color:rgba(15,23,42,0.5);}
+    html:not(.dark) .td-cliente strong{color:#0f172a;}
+    html:not(.dark) .td-correo{color:rgba(15,23,42,0.65);}
+    html:not(.dark) .td-cant{color:#1e293b;}
+    html:not(.dark) .td-total{color:#15803d;}
+    html:not(.dark) .td-tarjeta{color:#6d28d9;}
+    html:not(.dark) .td-dir{color:rgba(15,23,42,0.65);}
+    html:not(.dark) .td-items{color:rgba(15,23,42,0.6);}
+    html:not(.dark) .badge-green{background:rgba(22,163,74,0.1);color:#15803d;border-color:rgba(22,163,74,0.25);}
+    html:not(.dark) .badge-blue{background:rgba(37,99,235,0.08);color:#1d4ed8;border-color:rgba(37,99,235,0.25);}
+    html:not(.dark) .badge-yellow{background:rgba(217,119,6,0.1);color:#b45309;border-color:rgba(217,119,6,0.25);}
+    html:not(.dark) .badge-red{background:rgba(220,38,38,0.08);color:#b91c1c;border-color:rgba(220,38,38,0.2);}
+    html:not(.dark) .badge-gray{background:rgba(15,23,42,0.05);color:rgba(15,23,42,0.45);border-color:rgba(15,23,42,0.12);}
+    html:not(.dark) .orders-loading{color:rgba(15,23,42,0.35);}
+    html:not(.dark) .orders-empty{color:rgba(15,23,42,0.35);}
+    html:not(.dark) .pagination-bar{border-top-color:rgba(15,23,42,0.08);}
+    html:not(.dark) .pagination-info{color:rgba(15,23,42,0.5);}
+    html:not(.dark) .page-btn{background:#fff;border-color:rgba(15,23,42,0.15);color:rgba(15,23,42,0.7);}
+    html:not(.dark) .page-btn:hover:not(.disabled):not(.active){background:rgba(15,23,42,0.06);color:#0f172a;}
+    html:not(.dark) .page-ellipsis{color:rgba(15,23,42,0.3);}
+
+    @media(max-width:1100px){
+      .orders-admin-header{flex-direction:column;}
+      .orders-toolbar{grid-template-columns:1fr;}
+      .orders-toolbar-center,.orders-toolbar-right{justify-self:start;}
+      .toolbar-search{width:100%;}
+    }
+    @media(max-width:600px){.pagination-bar{flex-direction:column;align-items:flex-start;}}
+  </style>
+</BaseLayout>

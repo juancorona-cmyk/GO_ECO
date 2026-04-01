@@ -11,6 +11,17 @@
 }
 
 @font-face {
+<<<<<<< HEAD
+=======
+  font-family: 'NeueMontreal';
+  src: url('../fonts/NeueMontreal-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   font-family: 'Moisette';
   src: url('../fonts/Moisette-Regular.otf') format('opentype');
   font-weight: normal;
@@ -95,7 +106,11 @@ body, html {
   width: 100%; height: 100%;
   object-fit: cover; opacity: 0;
   /* ✅ Reducido de 1.6s → 0.3s */
+<<<<<<< HEAD
   transition: opacity 0.5s var(--ease-elegant);
+=======
+  transition: opacity 0.7s var(--ease-elegant);
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   pointer-events: none;
 }
 
@@ -502,6 +517,7 @@ html.dark .arrows button {
     .carousel .list .item .introduce { bottom: 24dvh; min-height: clamp(260px, 40dvh, 400px); }
   }
 
+<<<<<<< HEAD
 }
 /* =========================================
    FIX PARA TABLET (iPad Mini y similares)
@@ -552,4 +568,6 @@ html.dark .arrows button {
     margin-bottom: 25px;
     font-size: 1.1rem;
   }
+=======
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 }

@@ -6,16 +6,27 @@
     xmlns:xmpMM="http://ns.adobe.com/xap/1.0/mm/"
     xmlns:stEvt="http://ns.adobe.com/xap/1.0/sType/ResourceEvent#"
     xmlns:dc="http://purl.org/dc/elements/1.1/"
+<<<<<<< HEAD
     xmlns:xmp="http://ns.adobe.com/xap/1.0/"
     xmlns:crs="http://ns.adobe.com/camera-raw-settings/1.0/"
     xmlns:photoshop="http://ns.adobe.com/photoshop/1.0/"
+=======
+    xmlns:crs="http://ns.adobe.com/camera-raw-settings/1.0/"
+    xmlns:photoshop="http://ns.adobe.com/photoshop/1.0/"
+    xmlns:xmp="http://ns.adobe.com/xap/1.0/"
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
    exif:ExifVersion="0231"
    tiff:Orientation="1"
    xmpMM:DocumentID="76F09E18B3E69CFBC84B4A7A425A1475"
    xmpMM:OriginalDocumentID="76F09E18B3E69CFBC84B4A7A425A1475"
+<<<<<<< HEAD
    xmpMM:InstanceID="xmp.iid:a10c9ff5-4434-3440-b826-3db778823f57"
    dc:format="image/webp"
    xmp:MetadataDate="2026-03-05T15:40:34-06:00"
+=======
+   xmpMM:InstanceID="xmp.iid:234869b1-74f6-234c-b71a-f522639d9001"
+   dc:format="image/webp"
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
    crs:Version="18.2"
    crs:ProcessVersion="15.4"
    crs:WhiteBalance="As Shot"
@@ -117,7 +128,12 @@
    crs:HasCrop="False"
    crs:AlreadyApplied="False"
    photoshop:SidecarForExtension="WEBP"
+<<<<<<< HEAD
    photoshop:EmbeddedXMPDigest="00000000000000000000000000000000">
+=======
+   photoshop:EmbeddedXMPDigest="00000000000000000000000000000000"
+   xmp:MetadataDate="2026-03-03T11:08:40-06:00">
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
    <xmpMM:History>
     <rdf:Seq>
      <rdf:li
@@ -126,12 +142,15 @@
       stEvt:when="2026-03-03T11:08:40-06:00"
       stEvt:softwareAgent="Adobe Photoshop Camera Raw 18.2 (Windows)"
       stEvt:changed="/metadata"/>
+<<<<<<< HEAD
      <rdf:li
       stEvt:action="saved"
       stEvt:instanceID="xmp.iid:a10c9ff5-4434-3440-b826-3db778823f57"
       stEvt:when="2026-03-05T15:40:34-06:00"
       stEvt:softwareAgent="Adobe Photoshop Camera Raw 18.2 (Windows)"
       stEvt:changed="/metadata"/>
+=======
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
     </rdf:Seq>
    </xmpMM:History>
    <crs:ToneCurvePV2012>

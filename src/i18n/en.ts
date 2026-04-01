@@ -8,11 +8,21 @@ export const en = {
     home: 'Home',
     products: 'Products',
     catalog: 'Catalog',
+<<<<<<< HEAD
     about: 'About Us',
     company: 'The Company',
     social: 'Social Impact',
     distributor: 'Distributor',
     contact: 'Contact'
+=======
+    promos: 'Promotions',
+    about: 'About',
+    company: 'The Company',
+    social: 'Social Impact',
+    distributor: 'Distributor',
+    contact: 'Contact',
+    login: 'Log In'
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   },
 
   // =================================================
@@ -20,7 +30,11 @@ export const en = {
   // =================================================
   hero: {
     title: "Welcome",
+<<<<<<< HEAD
     subtitle: "Quality that endures"
+=======
+    subtitle: "Quality that lasts"
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   },
 
   // =================================================
@@ -42,6 +56,7 @@ export const en = {
   // CHATBOT (BotGo)
   // =================================================
   chatbot: {
+<<<<<<< HEAD
     // ── General messages ──
     greeting:            'Hello! I\'m BotGo 🤖. How can I help you today?',
     placeholder:         'Type a message...',
@@ -79,6 +94,18 @@ export const en = {
     install: "Install",
     notNow: "Not now",
     timeLabel: "now"
+=======
+    greeting: 'Hi! I\'m BotGo 🤖. How can I help you today?',
+    placeholder: 'Type a message...',
+    listeningState: 'Listening...',
+    thinking: 'Thinking...',
+    errorMsg: 'Connection error.',
+    salesBtn: 'Get a Quote on WhatsApp',
+    voiceAssistantTitle: 'Virtual Assistant',
+    voiceCode: 'en-US',
+    waStart: 'Hello Grupo Ortiz, I would like a quote',
+    pdfBtn: 'View PDF catalog',
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   },
 
   // =================================================
@@ -166,7 +193,11 @@ export const en = {
       {
         id: "2",
         name: "ROPE",
+<<<<<<< HEAD
         desc: "Resistance and durability for industrial and fishing lashing. Made with high-quality materials for heavy-duty use.",
+=======
+        desc: "Strength and durability for industrial and fishing lashing. Made with high-quality materials for intensive use.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         image: "/images/catalogo/img2.webp",
         catalogs: {
           es: "https://drive.google.com/file/d/14GrV9P1ViQKvFp3BucYjgmryRgWKLEZh/view?usp=sharing",
@@ -186,7 +217,11 @@ export const en = {
       {
         id: "4",
         name: "MESH BAG",
+<<<<<<< HEAD
         desc: "Open-mesh fabric for maximum agricultural ventilation. Versatile solutions for packing and transporting farm products.",
+=======
+        desc: "Open-mesh fabric for maximum agricultural ventilation. Versatile solutions for packaging and transporting field products.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         image: "/images/catalogo/img4.webp",
         catalogs: {
           es: "https://drive.google.com/file/d/1OQKGpnRCfA2yFdAlT6q7GczYua2FFFVU/view?usp=sharing",
@@ -195,8 +230,13 @@ export const en = {
       },
       {
         id: "5",
+<<<<<<< HEAD
         name: "WOVEN SACK",
         desc: "Flat-woven polypropylene for bulk packaging. Superior resistance for bulk products.",
+=======
+        name: "WOVEN BAG",
+        desc: "Flat woven polypropylene for bulk packaging. Superior strength for bulk products.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         image: "/images/catalogo/img5.webp",
         catalogs: {
           es: "https://drive.google.com/file/d/16S43-PUrQECO9q2J1fOgbN-YeIxQ2GhP/view?usp=sharing",
@@ -205,7 +245,11 @@ export const en = {
       },
       {
         id: "6",
+<<<<<<< HEAD
         name: "EDGE PROTECTOR",
+=======
+        name: "CORNER PROTECTOR",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         desc: "Structural protection and stability for pallets. Essential reinforcement in logistics and load storage.",
         image: "/images/catalogo/img6.webp",
         catalogs: {
@@ -233,11 +277,16 @@ export const en = {
     {
       img: "carrusel/img1.webp",
       division: "STRETCH FILM",
+<<<<<<< HEAD
       descripcion: "High optical clarity stretch film meeting strict quality standards. Ensures load integrity and cost efficiency. Our line includes a Biodegradable option, formulated to degrade 90% faster.",
+=======
+      descripcion: "High optical clarity stretch film meeting quality standards. Ensures load integrity and cost efficiency. Our line includes a Biodegradable option, formulated to degrade 90% faster.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       slug: "stretch-film",
       video: "carrusel/stretch-film.mp4"
     },
     {
+<<<<<<< HEAD
       img: "carrusel/img4.webp",
       division: "MESH BAG",
       descripcion: "High-resistance, durable circular-woven polypropylene raffia mesh bags. Ventilated design ideal for fruits and vegetables.",
@@ -248,34 +297,65 @@ export const en = {
       img: "carrusel/img2.webp",
       division: "ROPE",
       descripcion: "High-performance polypropylene filament (PP) rope. The perfect balance: extreme lightness without sacrificing breaking resistance.",
+=======
+      img: "carrusel/img2.webp",
+      division: "ROPE",
+      descripcion: "High-performance Polypropylene (PP) Filament Rope. Perfect balance: extreme lightness without sacrificing breaking strength.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       slug: "cuerdas",
       video: "carrusel/cuerdas.mp4"
     },
     {
       img: "carrusel/img3.webp",
       division: "RAFFIA",
+<<<<<<< HEAD
       descripcion: "High-performance polypropylene film (PP) raffia. Very lightweight with high breaking resistance. Flexible and versatile.",
+=======
+      descripcion: "High-performance Polypropylene (PP) Film Raffia. Very lightweight with high breaking strength. Flexible and versatile.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       slug: "rafias",
       video: "carrusel/rafia.mp4"
     },
     {
+<<<<<<< HEAD
       img: "carrusel/img5.webp",
       division: "WOVEN SACK",
       descripcion: "Premium quality raffia sacks. Robust packaging solution for food, chemicals and fertilizers.",
+=======
+      img: "carrusel/img4.webp",
+      division: "MESH BAG",
+      descripcion: "Polypropylene Raffia mesh bags in flat weave with reinforced 'L'-type seam. Ventilated design ideal for fruits and vegetables.",
+      slug: "arpillas",
+      video: "carrusel/arpillas.mp4"
+    },
+    {
+      img: "carrusel/img5.webp",
+      division: "WOVEN BAG",
+      descripcion: "Premium quality Raffia bags. Robust packaging solution for food, chemicals, and fertilizers.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       slug: "sacos",
       video: "carrusel/sacos.mp4"
     },
     {
       img: "carrusel/img6.webp",
+<<<<<<< HEAD
       division: "EDGE PROTECTOR",
       descripcion: "Cardboard edge protectors to optimize logistics. Structural resistance and greater load stability.",
+=======
+      division: "CORNER PROTECTOR",
+      descripcion: "Cardboard corner protectors to optimize logistics. Structural resistance and greater load stability.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       slug: "esquineros",
       video: "carrusel/esquineros.mp4"
     },
     {
       img: "carrusel/img7.webp",
       division: "FLEXIBLE",
+<<<<<<< HEAD
       descripcion: "Neo Empaques International specializes in advanced flexible packaging solutions, designed to optimize preservation and product presentation across multiple industries.",
+=======
+      descripcion: "Neo Empaques International specializes in advanced flexible packaging solutions, designed to optimize the preservation and presentation of products across multiple industries.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       slug: "empaques-flexibles",
       video: "carrusel/bobina-impresa.mp4"
     }
@@ -292,14 +372,20 @@ export const en = {
     specs_labels: {
       width: "Width",
       length: "Length",
+<<<<<<< HEAD
       gauge: "Gauge",
       weight: "Weight",
+=======
+      gauge: "Gauge/Microns",
+      weight: "Roll Weight",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       type: "Use"
     },
 
     products: [
       {
         name: 'PREMIUM STRETCH',
+<<<<<<< HEAD
         img: '/images/stretch/premium.png',
         video: "/videos/stretch/fondo.mp4",
         link: '#',
@@ -309,6 +395,17 @@ export const en = {
           '/images/stretch/premium2.png',
           '/images/stretch/premium.png',
           '/images/stretch/premium3.png'
+=======
+        img: '/images/stretch/stretch.png',
+        video: "/videos/stretch/fondo.mp4",
+        link: '#',
+        description: "Designed for manual palletizing, this moderate-stretch film offers a practical and efficient solution for securing loads without automatic machinery. Its composition ensures good resistance and reliable performance in packaging processes.",
+        specs_values: { width: "19-30 cm", length: "1000-15000", gauge: "40-110", weight: "10-40 kg", type: "Manual" },
+        gallery: [
+          '/images/stretch/stretch2.png',
+          '/images/stretch/stretch.png',
+          '/images/stretch/stretch3.png'
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         ]
       },
       {
@@ -316,8 +413,13 @@ export const en = {
         img: '/images/stretch/stretch.png',
         video: "/videos/stretch/fondo.mp4",
         link: '#',
+<<<<<<< HEAD
         description: "Designed to be applied with traditional wrapping machines, this stretch film offers high yield and excellent performance in automated palletizing processes. Its formulation guarantees resistance and stability in load securing.",
         specs_values: { width: "18-30 in", length: "2000-15000 ft", gauge: "50-110", weight: "10-49 kg", type: "Automatic" },
+=======
+        description: "Designed for use with low and medium-speed wrapping machines, this stretch film offers high performance and excellent results in automated palletizing processes. Its formulation ensures resistance and stability in load securing.",
+        specs_values: { width: "18-30 cm", length: "2000-15000", gauge: "50-110", weight: "10-49 kg", type: "Automatic" },
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         gallery: [
           '/images/stretch/stretch2.png',
           '/images/stretch/stretch.png',
@@ -326,6 +428,7 @@ export const en = {
       },
       {
         name: 'PRE-STRETCHED MANUAL',
+<<<<<<< HEAD
         img: '/images/stretch/prestirado.png',
         video: "/videos/stretch/fondo.mp4",
         link: '#',
@@ -376,11 +479,47 @@ export const en = {
         link: '#',
         description: "Specially formulated for manual wrapping applications with limited stretch, this stretch film offers high performance and great reliability in packaging processes. Its composition guarantees stability and efficiency in load securing.",
         specs_values: { width: "17-30 in", length: "1000-15000 ft", gauge: "40-90", weight: "10-40 kg", type: "Manual", color: "Black/Color" },
+=======
+        img: '/images/stretch/stretch.png',
+        video: "/videos/stretch/fondo.mp4",
+        link: '#',
+        description: "Designed for high-performance manual application, this pre-stretched film stands out for offering one of the thinnest gauges on the market. Its technology eliminates the need for extra force when wrapping, enabling immediate use and improving palletizing efficiency.",
+        specs_values: { width: "16-17 cm", length: "7000-25000", gauge: "40-120", weight: "10-40 kg", type: "Manual" },
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         gallery: [
           '/images/stretch/stretch2.png',
           '/images/stretch/stretch.png',
           '/images/stretch/stretch3.png'
         ]
+<<<<<<< HEAD
+=======
+      },
+      {
+        name: 'MANUAL BANDING',
+        img: '/images/stretch/manual.png',
+        video: "/videos/stretch/fondo.mp4",
+        link: '#',
+        description: "Designed for manual wrapping application with moderate stretch, this traditional stretch film offers excellent performance in packaging and load-securing processes. Its composition ensures resistance and stability for general applications.",
+        specs_values: { width: "3-12 cm", length: "7000-25000", gauge: "40-120", weight: "10-40 kg", type: "Manual" },
+        gallery: [
+          '/images/stretch/stretch2.png',
+          '/images/stretch/manual.png',
+          '/images/stretch/rigido3.png'
+        ]
+      },
+      {
+        name: 'RIGID MANUAL',
+        img: '/images/stretch/rigido.png',
+        video: "/videos/stretch/fondo.mp4",
+        link: '#',
+        description: "Specially formulated for manual wrapping applications with limited stretch, this stretch film offers high performance and great reliability in packaging processes. Its composition ensures stability and efficiency in load securing.",
+        specs_values: { width: "17-30 cm", length: "1000-15000", gauge: "40-90", weight: "10-40 kg", type: "Manual", color: "Black/Color" },
+        gallery: [
+          '/images/stretch/rigido2.png',
+          '/images/stretch/rigido.png',
+          '/images/stretch/rigido3.png'
+        ]
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       }
     ]
   },
@@ -408,7 +547,11 @@ export const en = {
         img: '/images/cuerdas/CuerdaT1.webp',
         video: "/videos/cuerdas/cuerda-1.mp4",
         link: '#',
+<<<<<<< HEAD
         description: "Made with polypropylene and an advanced UV filter, this rope is ideal for activities with high sun exposure. Its specialized formulation slows natural wear and extends service life, guaranteeing greater resistance and durability against the elements. It is the perfect hardware rope for providing firmness, safety and reliable performance in general applications and demanding work.",
+=======
+        description: "Made with polypropylene and an advanced UV filter, this rope is ideal for activities with high sun exposure. Its specialized formulation slows natural wear and extends service life, ensuring greater resistance and durability against the elements. It is the perfect hardware rope for firmness, safety, and reliable performance in general and demanding applications.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         specs_values: { load: "1,980 m", mat: "PP-UV", weight: "18 kg", resist: "175 kg", charge: "4-19 mm" },
         gallery: [
           '/images/cuerdas/CuerdaT1-2.png',
@@ -421,7 +564,11 @@ export const en = {
         img: '/images/cuerdas/CuerdaNegra.webp',
         video: "/videos/cuerdas/CuerdaI.mp4",
         link: '#',
+<<<<<<< HEAD
         description: "Made with polypropylene (PP) and a UV stabilizer, this rope is ideal for the maritime sector and activities with high sun exposure. Its specialized formulation slows UV-induced degradation, extending service life and guaranteeing greater weather resistance. It is the perfect solution for providing firmness and stability in agricultural macro-tunnels.",
+=======
+        description: "Made with polypropylene (PP) and a UV stabilizer, this rope is ideal for the marine sector and activities with high sun exposure. Its specialized formulation slows UV-induced degradation, extending service life and ensuring greater weather resistance. It is the perfect solution for providing firmness and stability in agricultural macrotunnels.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         specs_values: { load: "3,240 m", mat: "PP-UV", weight: "18 kg", resist: "105 kg", charge: "3-8 mm" },
         gallery: [
           '/images/cuerdas/CuerdaNegra6-1.png',
@@ -434,7 +581,11 @@ export const en = {
         img: '/images/cuerdas/CuerdaEco.png',
         video: "/videos/cuerdas/CuerdaE.mp4",
         link: '#',
+<<<<<<< HEAD
         description: "Made with high-quality polypropylene (PP), this rope is available in a wide variety of presentations, gauges and colors, in plain or combined versions, reinforced or branded. Its versatility and resistance make it a reliable option for multiple applications in industries, factories, warehouses, wholesale markets, hardware stores, and machining areas.",
+=======
+        description: "Made with high-quality polypropylene (PP), this rope is available in a wide variety of presentations, gauges, and colors, in smooth or combined versions, with reinforcement or branding. Its versatility and resistance make it a reliable option for multiple applications in industries, factories, warehouses, supply markets, hardware stores, and machining areas.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         specs_values: { load: "3,240 m", mat: "PP-UV", weight: "18 kg", resist: "105 kg", charge: "3-8 mm" },
         gallery: [
           '/images/cuerdas/CuerdaEco1.png',
@@ -462,8 +613,13 @@ export const en = {
 
     products: [
       {
+<<<<<<< HEAD
         name: "TYING RAFFIA",
         description: "Made with 100% virgin polypropylene, this raffia offers high resistance and excellent yield, maintaining its physical properties even in outdoor conditions. Its quality guarantees durability and reliable performance in demanding applications. It is widely used in the agricultural, poultry and horticultural sectors.",
+=======
+        name: "BALING RAFFIA",
+        description: "Made with 100% virgin polypropylene, this raffia offers high resistance and excellent yield, maintaining its physical properties even in outdoor conditions. Its quality ensures durability and reliable performance in demanding applications. It is widely used in the agricultural, poultry, and horticulture sectors.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         img: "/images/rafias/atar.png",
         video: "/videos/rafia/fondoN.mp4",
         specs_values: {
@@ -480,7 +636,11 @@ export const en = {
       },
       {
         name: "ECO RAFFIA",
+<<<<<<< HEAD
         description: "Made with high-quality polypropylene, this raffia offers excellent resistance and maintains its physical properties even in outdoor conditions. Its reliable yield makes it an ideal option for agricultural, poultry and horticultural applications.",
+=======
+        description: "Made with high-quality polypropylene, this raffia offers excellent resistance and maintains its physical properties even in outdoor conditions. Its reliable performance makes it an ideal option for agricultural, poultry, and horticulture applications.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         img: "/images/rafias/Eco.png",
         video: "/videos/rafia/fondoE.mp4",
         specs_values: {
@@ -497,7 +657,11 @@ export const en = {
       },
       {
         name: "BLACK FIBRILLATED RAFFIA",
+<<<<<<< HEAD
         description: "Made with high-quality polypropylene, this raffia offers great resistance and maintains its physical properties even in outdoor conditions. Its excellent yield makes it ideal for industrial, hardware and packaging applications, as well as for the agricultural, poultry and horticultural sectors.",
+=======
+        description: "Made with high-quality polypropylene, this raffia offers great resistance and maintains its physical properties even in outdoor conditions. Its excellent performance makes it ideal for industrial, hardware, and packaging applications, as well as for the agricultural, poultry, and horticulture sectors.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         img: "/images/rafias/negra.png",
         video: "/videos/rafia/fondoR.mp4",
         specs_values: {
@@ -518,7 +682,11 @@ export const en = {
   // =================================================
   // PAGE: MESH BAGS
   // =================================================
+<<<<<<< HEAD
 arpillas: {
+=======
+  arpillas: {
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
     meta_title: "Mesh Bags | Grupo Ortiz",
     back_aria: "Back",
     specs_title: "TECHNICAL SPECIFICATIONS",
@@ -527,16 +695,27 @@ arpillas: {
       construction: "Construction",
       sizes: "Width",
       colors: "Colors",
+<<<<<<< HEAD
       features: "Closure type"
+=======
+      features: "Closure Type"
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
     },
 
     products: [
       {
         name: 'CIRCULAR MESH BAG',
+<<<<<<< HEAD
         img: '/images/arpillas/arpilla.webp',
         video: "/videos/arpilla/circular.mp4",
         link: '#',
         description: "Manufactured with 100% virgin polypropylene and raffia construction, this mesh bag offers high resistance and excellent performance in packaging and storage applications. Its quality guarantees durability and reliable performance in handling various products.",
+=======
+        img: '/images/arpillas/arpilla.png',
+        video: "/videos/arpilla/circular.mp4",
+        link: '#',
+        description: "Made with 100% virgin polypropylene and raffia construction, this mesh bag offers high resistance and excellent performance in packaging and storage applications. Its quality ensures durability and reliable performance in handling a variety of products.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         specs_values: {
           sizes: "23-70 cm",
           colors: "4",
@@ -544,16 +723,28 @@ arpillas: {
         },
         gallery: [
           '/images/arpillas/circular2.png',
+<<<<<<< HEAD
           '/images/arpillas/arpilla.webp',
+=======
+          '/images/arpillas/arpilla.png',
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
           '/images/arpillas/circular3.png'
         ]
       },
       {
+<<<<<<< HEAD
         name: 'CIRCULAR MONOFILAMENT MESH BAG',
         img: '/images/arpillas/arpilla2.webp',
         video: "/videos/arpilla/mono.mp4",
         link: '#',
         description: "Manufactured with 100% virgin polypropylene and raffia/monofilament construction, this mesh bag offers high resistance and excellent performance in packaging and storage applications. Its structure provides durability and reliable performance in the handling and protection of various products.",
+=======
+        name: 'MONOFILAMENT MESH BAG',
+        img: '/images/arpillas/arpilla2.png',
+        video: "/videos/arpilla/mono.mp4",
+        link: '#',
+        description: "Made with 100% virgin polypropylene and raffia/monofilament construction, this mesh bag offers high resistance and excellent performance in packaging and storage applications. Its structure provides durability and reliable performance in handling and protecting various products.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         specs_values: {
           construction: "Monofilament",
           sizes: "23-70 cm",
@@ -562,16 +753,28 @@ arpillas: {
         },
         gallery: [
           '/images/arpillas/mono2.png',
+<<<<<<< HEAD
           '/images/arpillas/arpilla2.webp',
+=======
+          '/images/arpillas/arpilla2.png',
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
           '/images/arpillas/mono3.png'
         ]
       },
       {
+<<<<<<< HEAD
         name: 'SIDE SEAM MESH BAG',
         img: '/images/arpillas/arpilla3.webp',
         video: "/videos/arpilla/costura.mp4",
         link: '#',
         description: "Manufactured with 100% virgin polypropylene and raffia/monofilament construction, this mesh bag offers high resistance and excellent performance in packaging and storage applications. Its structure guarantees durability and reliability in the handling of different products.",
+=======
+        name: 'SIDE-SEWN MESH BAG',
+        img: '/images/arpillas/arpilla3.png',
+        video: "/videos/arpilla/costura.mp4",
+        link: '#',
+        description: "Made with 100% virgin polypropylene and raffia/monofilament construction, this mesh bag offers high resistance and excellent performance in packaging and storage applications. Its structure ensures durability and reliability in handling a variety of products.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         specs_values: {
           type: "Side",
           construction: "Monofilament",
@@ -581,16 +784,27 @@ arpillas: {
         },
         gallery: [
           '/images/arpillas/lateral1.png',
+<<<<<<< HEAD
           '/images/arpillas/arpilla3.webp',
+=======
+          '/images/arpillas/arpilla3.png',
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
           '/images/arpillas/lateral3.png'
         ]
       },
       {
         name: 'LAMINATED LABEL MESH BAG',
+<<<<<<< HEAD
         img: '/images/arpillas/arpilla4.webp',
         video: "/videos/arpilla/etiqueta.mp4",
         link: '#',
         description: "Manufactured with 100% virgin polypropylene and raffia/raffia construction, this mesh bag offers high resistance and excellent performance in packaging and storage processes. Its weave guarantees durability and reliability for demanding applications in both the domestic and export markets.",
+=======
+        img: '/images/arpillas/arpilla4.png',
+        video: "/videos/arpilla/etiqueta.mp4",
+        link: '#',
+        description: "Made with 100% virgin polypropylene and raffia/raffia construction, this mesh bag offers high resistance and excellent performance in packaging and storage processes. Its weave ensures durability and reliability for demanding applications in both domestic and export markets.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         specs_values: {
           type: "Laminated",
           construction: "Raffia",
@@ -600,17 +814,31 @@ arpillas: {
         },
         gallery: [
           '/images/arpillas/laminado1.png',
+<<<<<<< HEAD
           '/images/arpillas/arpilla4.webp',
+=======
+          '/images/arpillas/arpilla4.png',
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
           '/images/arpillas/laminado3.png'
         ]
       }
     ]
+<<<<<<< HEAD
 },
   // =================================================
   // PAGE: WOVEN SACKS
   // =================================================
   sacos: {
     meta_title: "Woven Sacks | Grupo Ortiz",
+=======
+  },
+
+  // =================================================
+  // PAGE: WOVEN BAGS
+  // =================================================
+  sacos: {
+    meta_title: "Woven Bags | Grupo Ortiz",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
     back_aria: "Back to products",
     specs_title: "TECHNICAL SPECIFICATIONS",
 
@@ -623,12 +851,20 @@ arpillas: {
 
     products: [
       {
+<<<<<<< HEAD
         name: 'UNLAMINATED WOVEN SACK',
+=======
+        name: 'UNLAMINATED RAFFIA BAG',
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         img: '/images/sacos/saco2.png',
         model: '/models/saco_blanco.glb',
         video: "/videos/saco/slaminar.mp4",
         link: '#',
+<<<<<<< HEAD
         description: "Made with interlaced polypropylene tapes, unlaminated woven sacks offer great resistance and excellent durability in packaging and storage applications. Their structure can withstand heavy loads without tearing, guaranteeing reliable performance in demanding work.",
+=======
+        description: "Made with interlaced polypropylene strips, unlaminated raffia bags offer great resistance and excellent durability in packaging and storage applications. Their structure can withstand heavy loads without tearing, ensuring reliable performance in demanding work.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         specs_values: {
           load: "35-80 cm",
           unit: "49-115 cm",
@@ -642,11 +878,19 @@ arpillas: {
         ]
       },
       {
+<<<<<<< HEAD
         name: 'TRANSPARENT SACK',
         img: '/images/sacos/saco.png',
         video: "/videos/saco/transp.mp4",
         link: '#',
         description: "Made with polypropylene tapes and a transparent finish, these sacks offer high resistance and allow excellent visibility of the packaged product. Their structure guarantees durability and reliable performance in storage and transport applications.",
+=======
+        name: 'TRANSPARENT BAG',
+        img: '/images/sacos/saco.png',
+        video: "/videos/saco/transp.mp4",
+        link: '#',
+        description: "Made with polypropylene strips and a transparent finish, these bags offer high resistance and allow excellent visibility of the packaged product. Their structure ensures durability and reliable performance in storage and transport applications.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         specs_values: {
           load: "35-80 kg",
           unit: "49-115 cm",
@@ -660,6 +904,7 @@ arpillas: {
         ]
       },
       {
+<<<<<<< HEAD
         name: 'ECO WOVEN SACK',
         img: '/images/sacos/saco3.png',
         video: "/videos/saco/eco.mp4",
@@ -667,6 +912,15 @@ arpillas: {
         description: "Made with recycled material from the waste of the same production process, these sacks offer resistance and good durability at a more accessible cost. Their manufacture allows reliable performance in general packaging and storage applications.",
         specs_values: {
           load: "45-80 kg",
+=======
+        name: 'ECO RAFFIA BAG',
+        img: '/images/sacos/saco3.png',
+        video: "/videos/saco/eco.mp4",
+        link: '#',
+        description: "Made from recycled material sourced from the waste of the production process itself, these bags offer resistance and good durability at a more affordable cost. Their manufacture allows for reliable performance in general packaging and storage applications.",
+        specs_values: {
+          load: "30-80 kg",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
           unit: "49-115 cm",
           mat: "PP",
           weight: "120-200 kgf"
@@ -681,33 +935,58 @@ arpillas: {
   },
 
   // =================================================
+<<<<<<< HEAD
   // PAGE: EDGE PROTECTORS
   // =================================================
   esquineros: {
     meta_title: "Edge Protectors | Grupo Ortiz",
+=======
+  // PAGE: CORNER PROTECTORS
+  // =================================================
+  esquineros: {
+    meta_title: "Corner Protectors | Grupo Ortiz",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
     back_aria: "Back",
     specs_title: "TECHNICAL SPECIFICATIONS",
 
     specs_labels: {
+<<<<<<< HEAD
       tab:      "Tab",
       thick:    "Thickness",
       length:   "Length",
       tabyd:    "Tab (yd)",
+=======
+      tab:      "Flap",
+      thick:    "Thickness",
+      length:   "Length",
+      tabyd:    "Flap (yd)",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       thickyd:  "Thickness (yd)",
       lengthyd: "Length (yd)"
     },
 
     products: [
       {
+<<<<<<< HEAD
         name: "BROWN KRAFT EDGE PROTECTOR",
         description: "Designed to protect edges and corners during transport and storage, this edge protector distributes pressure evenly, preventing deformation and damage to merchandise. Its structure offers resistance and stability in demanding packaging applications.",
+=======
+        name: "BROWN KRAFT CORNER PROTECTOR",
+        description: "Designed to protect edges and corners during transport and storage, this corner protector distributes pressure evenly, preventing deformation and damage to merchandise. Its structure offers resistance and stability in demanding packaging applications.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         img: "/images/esquinero/esquinero.png",
         video: "/videos/esquinero/esquinero.mp4",
         link: "#",
         specs_values: {
+<<<<<<< HEAD
           tab:    "1.5 in",
           thick:  "0.08 mm",
           length: "11.81 cm"
+=======
+          tab:    "1.5",
+          thick:  "0.08",
+          length: "11.81"
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         },
         gallery: [
           '/images/esquinero/esquinero2.png',
@@ -716,15 +995,26 @@ arpillas: {
         ]
       },
       {
+<<<<<<< HEAD
         name: "WHITE KRAFT EDGE PROTECTOR",
         description: "Designed to protect edges and corners during transport and storage, this edge protector distributes pressure evenly, preventing deformation and damage to merchandise. Its structure offers resistance and stability in demanding packaging applications.",
+=======
+        name: "WHITE KRAFT CORNER PROTECTOR",
+        description: "Designed to protect edges and corners during transport and storage, this corner protector distributes pressure evenly, preventing deformation and damage to merchandise. Its structure offers resistance and stability in demanding packaging applications.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         img: "/images/esquinero/esquinerob.png",
         video: "/videos/esquinero/esquinero.mp4",
         link: "#",
         specs_values: {
+<<<<<<< HEAD
           tab:    "1.5 in",
           thick:  "0.08 mm",
           length: "11.81 cm"
+=======
+          tab:    "1.5",
+          thick:  "0.08",
+          length: "11.81"
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         },
         gallery: [
           '/images/esquinero/esquinerob2.png',
@@ -746,7 +1036,11 @@ arpillas: {
     specs_labels: {
       lamination: "Lamination",
       finish:     "Finish",
+<<<<<<< HEAD
       size:       "Dimensions up to",
+=======
+      size:       "Size up to",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       zipper:     "Zipper",
       type:       "Type"
     },
@@ -754,7 +1048,11 @@ arpillas: {
     products: [
       {
         name: "PRINTED ROLL",
+<<<<<<< HEAD
         description: "Our rolls feature a wide variety of laminations, gauges and finishes. With printing options of up to 10 inks and 133 lines per inch. Maximum development: 1,140 mm. Maximum print width: 1,450 mm. Compatible with automatic packaging machinery to optimize production efficiency.",
+=======
+        description: "Our rolls feature a wide variety of laminations, gauges, and finishes. With printing options up to 10 colors and 133 lines per inch. Maximum development: 1,140 mm. Maximum print width: 1,450 mm. Compatible with automatic packaging machinery to optimize production efficiency.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         img: "/images/flexible/bobina-impresa.png",
         video: "/videos/flexible/bobinaf.mp4",
         gallery: [
@@ -772,7 +1070,11 @@ arpillas: {
       },
       {
         name: "STAND UP POUCH",
+<<<<<<< HEAD
         description: "Versatile stand-up pouch bags with laminated structure and high moisture and oxygen barrier. Ideal for dry or wet foods, powders, liquids, cosmetics and chemicals. Available in Natural, Matte and Metallic finishes, in sizes from 150 g to 1 kg, with optional zipper closure and window.",
+=======
+        description: "Versatile stand-up pouches with laminated structure and high barrier against moisture and oxygen. Ideal for dry or wet foods, powders, liquids, cosmetics, and chemicals. Available in Natural, Matte, and Metallic finishes, in sizes from 150g to 1kg, with optional zipper closure and window.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         img: "/images/flexible/standup-generica.png",
         video: "/videos/flexible/standup.mp4",
         gallery: [
@@ -789,8 +1091,13 @@ arpillas: {
         }
       },
       {
+<<<<<<< HEAD
         name: "PRINTED STAND UP POUCH",
         description: "Line of bags with attractive decorative designs: Red Berries, Flowers, Fruits, Wheat, Blue Gift and Pink Gift. Zipper closure, resistant structure and Natural or Metallic finishes. Available in sizes from 150 g to 1 kg. Ideal for those seeking high-quality, visually appealing packaging.",
+=======
+        name: "STAND UP POUCH X ORIGANICS",
+        description: "Line of bags with attractive decorative designs: Red Fruits, Flowers, Fruits, Wheat, Blue Gift, and Pink Gift. Zipper closure, resistant structure, and Natural or Metallic finishes. Available in sizes from 150g to 1kg. Ideal for those seeking high-quality, visually appealing packaging.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         img: "/images/flexible/standup-origanics.png",
         video: "/videos/flexible/standup-origanics.mp4",
         gallery: [
@@ -807,8 +1114,13 @@ arpillas: {
         }
       },
       {
+<<<<<<< HEAD
         name: "VACUUM BAG",
         description: "Designed to maximize freshness and shelf life of meats, cheeses, cold cuts and fresh products. Their hermetic seal eliminates air, retains the product's natural properties and prevents loss of flavor, texture and quality. Made with high-resistance, high-barrier materials.",
+=======
+        name: "HIGH VACUUM BAG",
+        description: "Designed to maximize freshness and shelf life of meats, cheeses, cold cuts, and fresh products. The airtight seal eliminates air, retains the product's natural properties, and prevents loss of flavor, texture, and quality. Made with high-resistance, high-barrier materials.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         img: "/images/flexible/bolsa-alto-vacio.png",
         video: "/videos/flexible/bolsa-alto-vacio.mp4",
         gallery: [
@@ -835,23 +1147,40 @@ arpillas: {
     hero: {
       subtitle: "Wholesale Portal",
       title: "Multiply <br>your <span>Profits</span>",
+<<<<<<< HEAD
       desc: "Distribute high-demand products backed by the leading manufacturer. Guaranteed stock, no middlemen and 24h logistics.",
       cta: "Get Started Now"
     },
     cards: [
       { icon: "ri-stack-line",        title: "Full Stock",     desc: "Capacity to fulfill large orders instantly. Your warehouse always fully stocked." },
       { icon: "ri-truck-line",        title: "24h Shipping",   desc: "Own logistics. Your customers won't wait — we deliver in record time." },
+=======
+      desc: "Distribute high-demand products backed by the leading manufacturer. Guaranteed stock, no middlemen, and 24h logistics.",
+      cta: "Get Started"
+    },
+    cards: [
+      { icon: "ri-stack-line",        title: "Full Stock",     desc: "Capacity to fulfill large orders instantly. Your warehouse always stocked." },
+      { icon: "ri-truck-line",        title: "24h Shipping",   desc: "Own logistics. Your customers don't wait — we deliver in record time." },
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       { icon: "ri-shield-check-line", title: "Guarantee",      desc: "Physical exchanges with no red tape or questions. Full brand backing." },
       { icon: "ri-line-chart-line",   title: "Better Margins", desc: "Factory-direct prices designed to maximize your net profit." }
     ],
     stats: [
+<<<<<<< HEAD
       { val: 25, symbol: "k", label: "Monthly Tonnes"  },
+=======
+      { val: 25, symbol: "k", label: "Monthly Tons"    },
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       { val: 35, symbol: "+", label: "Years of History" },
       { val: 15, symbol: "M", label: "Total Sales"      }
     ],
     form: {
       title: "Registration <br>Request",
+<<<<<<< HEAD
       desc: "Join the network. Complete your profile so we can assign your zone and preferred price list.",
+=======
+      desc: "Join the network. Complete your profile to be assigned a territory and preferential price list.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       support_label: "DIRECT SUPPORT",
       labels: {
         name:     "Contact Name",
@@ -860,8 +1189,13 @@ arpillas: {
         email:    "Email Address",
         products: "PRODUCTS OF INTEREST"
       },
+<<<<<<< HEAD
       products_list: ["Sacks", "Flexible", "Raffia", "Edge Protector", "Ropes", "Stretch", "Other", "All"],
       btn:         "SEND REQUEST",
+=======
+      products_list: ["Bags", "Flexible", "Raffia", "Corner Protector", "Ropes", "Stretch", "Other", "All"],
+      btn:         "SUBMIT REQUEST",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       success_msg: "Request Sent"
     }
   },
@@ -873,6 +1207,7 @@ arpillas: {
     meta_title: "About Us | Grupo Ortiz",
 
     timeline: {
+<<<<<<< HEAD
       title_white:   "OUR",
       title_orange:  "JOURNEY",
       nav_prev:      "Previous",
@@ -888,15 +1223,76 @@ arpillas: {
         { year: "2005", title: "International Expansion", short: "Americas and Europe",   img: "/images/tiempo/timeline-2005.webp",  description: "In 2005, we began exporting to the Americas and Europe, marking a decisive step in our international expansion. This achievement positioned the company as a benchmark in the plastics polymer industry, strengthening our global presence and consolidating our competitiveness in international markets." },
         { year: "2015", title: "Sustainability",         short: "Recycling plant",        img: "/images/tiempo/timeline-2015.webp",  description: "In 2015, we implemented a recycling plant and strengthened our sustainability programs, reaffirming our commitment to the environment. This strategic initiative optimized resource use, promoted responsible practices and consolidated our vision of responsible growth." },
         { year: "2026", title: "Present",                short: "Industrial leader",      img: "/images/tiempo/timeline-2026.webp",  description: "In 2026, we have 17 production plants, more than 4,000 employees and an annual capacity of 220,000 tonnes. This sustained growth consolidates us as leaders in the plastics industry, backed by solid infrastructure, specialized human talent and a strategic vision oriented toward the future." }
+=======
+      title_white: "OUR",
+      title_orange: "JOURNEY",
+      nav_prev: "Previous",
+      nav_next: "Next",
+      events: [
+        {
+          year: "1959",
+          title: "The Beginning",
+          short: "Founded in Morelia",
+          img: "tiempo/timeline-1959.webp",
+          description: "Since 1959, Grupo Ortiz has been part of Mexico's industrial development. Founded in Morelia by Nicandro Ortiz, the group was born with a firm vision: to combine cutting-edge technology with the talent and dedication of its people to build a solid, innovative company committed to quality."
+        },
+        {
+          year: "1970",
+          title: "Industrial Expansion",
+          short: "Bags and mesh bags",
+          img: "tiempo/timeline-1970.webp",
+          description: "In 1970, we began producing polypropylene bags and mesh bags, marking a key stage in our industrial growth. This strategic step strengthened our operational capacity, expanded our commercial presence, and consolidated our footprint in the national market."
+        },
+        {
+          year: "1985",
+          title: "Technological Innovation",
+          short: "European machinery",
+          img: "tiempo/timeline-1985.webp",
+          description: "In 1985, we incorporated state-of-the-art European machinery, strengthening our industrial infrastructure and optimizing our production processes. This strategic investment raised our quality standards, increased operational efficiency, and reaffirmed our commitment to technological innovation."
+        },
+        {
+          year: "1995",
+          title: "Diversification",
+          short: "New product lines",
+          img: "tiempo/timeline-1995.webp",
+          description: "In 1995, we expanded our production lines by adding stretch film, flexible packaging, and specialized industrial products. This strategic expansion diversified our portfolio, strengthened our competitiveness in the sector, and allowed us to meet new demands in the national market."
+        },
+        {
+          year: "2005",
+          title: "International Expansion",
+          short: "Americas and Europe",
+          img: "tiempo/timeline-2005.webp",
+          description: "In 2005, we began exporting to the Americas and Europe, marking a decisive step in our international expansion. This achievement positioned the company as a reference in the plastics polymer industry, strengthening our global presence and consolidating our competitiveness in international markets."
+        },
+        {
+          year: "2015",
+          title: "Sustainability",
+          short: "Recycling plant",
+          img: "tiempo/timeline-2015.webp",
+          description: "In 2015, we implemented a recycling plant and strengthened our sustainability programs, reaffirming our commitment to the environment. This strategic initiative optimized resource utilization, promoted responsible practices, and consolidated our vision for responsible growth."
+        },
+        {
+          year: "2026",
+          title: "Present",
+          short: "Industry leader",
+          img: "tiempo/timeline-2026.webp",
+          description: "In 2026, we operate 17 production plants, employ more than 4,000 people, and have an annual capacity of 220,000 tons. This sustained growth consolidates us as leaders in the plastics industry, backed by solid infrastructure, specialized human talent, and a strategic vision oriented toward the future."
+        }
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       ]
     },
 
     filosofia: {
       label: "Our Principles",
       title: "GO Philosophy",
+<<<<<<< HEAD
       img:   "/images/about/GO.webp",
       items: [
         "Obsession with customer satisfaction, not competition.",
+=======
+      items: [
+        "Obsession with customer satisfaction, not with the competition.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         "Passion for constant invention and innovation.",
         "Operational excellence in every process.",
         "Long-term thinking with immediate results.",
@@ -907,27 +1303,44 @@ arpillas: {
     vision: {
       label: "Where we are headed",
       title: "Vision",
+<<<<<<< HEAD
       img:   "/images/about/GO2.webp",
       items: [
         "To be the most customer-oriented company on the planet.",
         "To offer a complete integrated solution for any business.",
         "To be the only packaging solution for any business on the planet.",
+=======
+      items: [
+        "To be the most customer-oriented company on the planet.",
+        "To offer a complete integrated solution for any business.",
+        "To be the sole packaging solution for any business on the planet.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         "To grow with a global presence without losing our human focus."
       ]
     },
 
     infraestructura: {
       title_white:  "Infrastructure",
+<<<<<<< HEAD
       title_orange: "that backs you",
       stats: [
         { number: "13",     label: "Production Plants",       desc: "Strategically located facilities to serve national and international markets.", icon: "number" },
         { number: "+3,000", label: "Employees",               desc: "Specialized team driving every production process.", icon: "number" },
         { number: "260",    label: "Logistics Units",         desc: "Own fleet guaranteeing efficient distribution and safe deliveries nationally and internationally.", icon: "number" },
         { number: "Global", label: "International Presence",  desc: "Export and distribution across the Americas and Europe.", icon: "globe" }
+=======
+      title_orange: "that backs us",
+      stats: [
+        { number: "10",      label: "Production Plants",        desc: "Strategically located facilities to serve national and international markets.", icon: "number" },
+        { number: "+3,000",  label: "Team Members",             desc: "Specialized team that drives every production process.", icon: "number" },
+        { number: "260",     label: "Logistics Units",          desc: "Own fleet that ensures efficient distribution and safe deliveries nationally and internationally.", icon: "number" },
+        { number: "Global",  label: "International Presence",   desc: "Export and distribution in the Americas and Europe.", icon: "globe" }
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       ]
     },
 
     plantas: {
+<<<<<<< HEAD
       title:           "Our Plants",
       subtitle:        "13 Production Plants",
       map_img:         "/images/about/mexico_map.png",
@@ -937,6 +1350,13 @@ arpillas: {
       locations: [
         { key: "monterrey", number: "1 PLANT",   badge: "Monterrey, Nuevo León" },
         { key: "michoacan", number: "12 PLANTS", badge: "Morelia, Michoacán"    }
+=======
+      title:    "Our Plants",
+      subtitle: "17 Production Plants",
+      locations: [
+        { key: "monterrey", number: "1 PLANT",   badge: "Monterrey, Nuevo León" },
+        { key: "michoacan", number: "16 PLANTS", badge: "Morelia, Michoacán"    }
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       ]
     },
 
@@ -949,10 +1369,48 @@ arpillas: {
       btn_tour:     "View 3D Tour",
       btn_soon:     "Coming Soon",
       items: [
+<<<<<<< HEAD
         { id: "extrusoras", num: "01", title: "Stretch Film",         tag: "Morelia, Mich.", desc: "High-capacity extrusion lines where polypropylene is transformed into precision flat yarn.",                                       thumb: "/images/virtual/RT.webp", link: "https://my.matterport.com/show/?m=YoM2tyXMeyb&ss=2&sr=2.97,.12&play=1&qs=1&ts=1", soon: true  },
         { id: "telares",    num: "02", title: "Mesh Bags",            tag: "Morelia, Mich.", desc: "State-of-the-art looms that weave yarn to produce polypropylene fabric with maximum uniformity.",                                   thumb: "/images/virtual/RA.webp", link: "https://my.matterport.com/show/?m=2xCe1VajMjj&ss=1&sr=2.28,-1.47&play=1&qs=1&ts=1", soon: false },
         { id: "laminado",   num: "03", title: "Laminating & Printing", tag: "Morelia, Mich.", desc: "Laminating and flexographic area where sacks receive finishes, printing and final quality treatment.",                             thumb: "/images/virtual/RS.webp", link: "", soon: true  },
         { id: "reciclado",  num: "04", title: "Recycling Plant",      tag: "Morelia, Mich.", desc: "Our polypropylene recycling center, committed to circular economy and environmental responsibility.",                                link: "", soon: true  }
+=======
+        {
+          id: "extrusoras", num: "01",
+          title: "Stretch Film",
+          tag:   "Morelia, Mich.",
+          desc:  "High-capacity extrusion lines where polypropylene is transformed into precision flat yarn.",
+          thumb: "/images/virtual/RT.webp",
+          link:  "https://my.matterport.com/show/?m=YoM2tyXMeyb&ss=2&sr=2.97,.12&play=1&qs=1&ts=1",
+          soon:  true
+        },
+        {
+          id: "telares", num: "02",
+          title: "Mesh Bags",
+          tag:   "Morelia, Mich.",
+          desc:  "State-of-the-art looms that weave yarn to produce polypropylene fabric with maximum uniformity.",
+          link:  "https://my.matterport.com/show/?m=2xCe1VajMjj&ss=1&sr=2.28,-1.47&play=1&qs=1&ts=1",
+          thumb: "/images/virtual/RA.webp",
+          soon:  false
+        },
+        {
+          id: "laminado", num: "03",
+          title: "Laminating & Printing",
+          tag:   "Morelia, Mich.",
+          desc:  "Laminating and flexography area where bags receive finishing, printing, and final quality treatment.",
+          link:  "",
+          thumb: "/images/virtual/RS.webp",
+          soon:  true
+        },
+        {
+          id: "reciclado", num: "04",
+          title: "Recycling Plant",
+          tag:   "Morelia, Mich.",
+          desc:  "Our polypropylene recycling center, committed to the circular economy and the environment.",
+          link:  "",
+          soon:  true
+        }
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       ]
     },
 
@@ -962,6 +1420,7 @@ arpillas: {
       planta_label:  "PLANT",
       plantas_label: "PLANTS",
       items: [
+<<<<<<< HEAD
         { num: "04", label: "Jackets", width: 100, delay: 0 },
         { num: "02", label: "Mesh Bags",         width: 50,  delay: 100 },
         { num: "01", label: "Rope",              width: 25,  delay: 200 },
@@ -972,6 +1431,18 @@ arpillas: {
         { num: "01", label: "Freight",           width: 25,  delay: 700 },
         { num: "01", label: "Disposables",       width: 25,  delay: 800 },
         { num: "01", label: "Bags",              width: 25,  delay: 900 }
+=======
+        { num: "04", label: "Bag Production",          width: 100, delay: 0   },
+        { num: "02", label: "Mesh Bag Production",     width: 50,  delay: 100 },
+        { num: "01", label: "Rope and Raffia",         width: 25,  delay: 200 },
+        { num: "02", label: "Stretch Film",            width: 50,  delay: 300 },
+        { num: "01", label: "Flexible Packaging",      width: 25,  delay: 400 },
+        { num: "01", label: "Recycling",               width: 25,  delay: 500 },
+        { num: "03", label: "Corner Protectors",       width: 75,  delay: 600 },
+        { num: "01", label: "Strapping",               width: 25,  delay: 700 },
+        { num: "01", label: "Disposables",             width: 25,  delay: 800 },
+        { num: "01", label: "Bags",                    width: 25,  delay: 900 }
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       ]
     },
 
@@ -979,6 +1450,7 @@ arpillas: {
       title:    "Our Values",
       subtitle: "The pillars of our culture",
       items: [
+<<<<<<< HEAD
         { title: "Responsibility",  description: "We fulfill our commitments with ethics and professionalism, being aware of the impact our actions have on clients, employees and communities." },
         { title: "Trust",           description: "We build solid relationships based on transparency, honesty and keeping our promises, generating confidence in every interaction."              },
         { title: "Passion",         description: "We love what we do and reflect it in every product, process and innovation, driving excellence with enthusiasm and genuine dedication."        },
@@ -986,6 +1458,15 @@ arpillas: {
         { title: "Discipline",      description: "We follow rigorous processes and quality standards with order and method, guaranteeing consistency and excellence in every delivery."           },
         { title: "Proactivity",     description: "We anticipate needs and take action before problems arise, creating innovative solutions that generate continuous value."                       },
         { title: "Respect",         description: "We value the diversity, dignity and contribution of every person, fostering an environment of collaboration, inclusion and equal treatment."    }
+=======
+        { title: "Responsibility",  description: "We fulfill our commitments with ethics and professionalism, being mindful of the impact of our actions on clients, team members, and communities." },
+        { title: "Trust",           description: "We build strong relationships based on transparency, honesty, and keeping our promises, generating confidence in every interaction."                  },
+        { title: "Passion",         description: "We love what we do and we reflect it in every product, process, and innovation, driving excellence with genuine enthusiasm and dedication."          },
+        { title: "Perseverance",    description: "We face challenges with determination and consistency, remaining firm in our goals until achieving extraordinary results."                           },
+        { title: "Discipline",      description: "We follow rigorous processes and quality standards with order and method, ensuring consistency and excellence in every delivery."                    },
+        { title: "Proactivity",     description: "We anticipate needs and take action before problems arise, creating innovative solutions that generate continuous value."                            },
+        { title: "Respect",         description: "We value the diversity, dignity, and contribution of each person, fostering an environment of collaboration, inclusion, and fair treatment."         }
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       ]
     }
   },
@@ -1000,7 +1481,11 @@ arpillas: {
     customer_service: "Customer Service",
     be_distributor:   "Become a Distributor",
     catalog:          "Catalog",
+<<<<<<< HEAD
     cta_button:       "I Want to be a Distributor",
+=======
+    cta_button:       "I Want to Be a Distributor",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
     rights:           "All rights reserved."
   },
 
@@ -1012,6 +1497,7 @@ arpillas: {
 
     hero: {
       eyebrow:          "SOCIAL IMPACT",
+<<<<<<< HEAD
       title_top:        "Building Together",
       title_bottom:     "A BETTER WORLD",
       subtitle:         "We support families, empower women, give second chances and care for the planet. Every step we take seeks to transform lives and build a future full of hope.",
@@ -1019,10 +1505,19 @@ arpillas: {
       stat_recycled:    "Tonnes Recycled",
       stat_initiatives: "Active Initiatives",
       video:            "/videos/waves2.mp4",
+=======
+      title_top:    "We Build Together",
+      title_bottom: "A BETTER WORLD",
+      subtitle:         "We support families, empower women, give second chances, and care for the planet. Every step we take aims to transform lives and build a future full of hope.",
+      stat_female:      "% Female Workforce",
+      stat_recycled:    "Tons Recycled",
+      stat_initiatives: "Active Initiatives"
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
     },
 
     ods: {
       title:       "OUR NORTH STAR",
+<<<<<<< HEAD
       subtitle:    "2030 Agenda",
       description: "We are guided by the UN Sustainable Development Goals to build a more just, prosperous and sustainable world.",
       cards: [
@@ -1034,6 +1529,19 @@ arpillas: {
         { n: 6,  title: "Clean Water",                 link: "https://sdgs.un.org/goals/goal6",  img: "/images/odc/6.png"  },
         { n: 7,  title: "Affordable Energy",           link: "https://sdgs.un.org/goals/goal7",  img: "/images/odc/7.png"  },
         { n: 8,  title: "Decent Work",                 link: "https://sdgs.un.org/goals/goal8",  img: "/images/odc/8.png"  },
+=======
+      subtitle:    "Agenda 2030",
+      description: "We are guided by the UN Sustainable Development Goals to build a more just, prosperous, and sustainable world.",
+      cards: [
+        { n: 1,  title: "No Poverty",                  link: "https://sdgs.un.org/goals/goal1",  img: "/images/odc/1.png"  },
+        { n: 2,  title: "Zero Hunger",                 link: "https://sdgs.un.org/goals/goal2",  img: "/images/odc/2.png"  },
+        { n: 3,  title: "Good Health and Well-Being",  link: "https://sdgs.un.org/goals/goal3",  img: "/images/odc/3.png"  },
+        { n: 4,  title: "Quality Education",           link: "https://sdgs.un.org/goals/goal4",  img: "/images/odc/4.png"  },
+        { n: 5,  title: "Gender Equality",             link: "https://sdgs.un.org/goals/goal5",  img: "/images/odc/5.png"  },
+        { n: 6,  title: "Clean Water and Sanitation",  link: "https://sdgs.un.org/goals/goal6",  img: "/images/odc/6.png"  },
+        { n: 7,  title: "Affordable and Clean Energy", link: "https://sdgs.un.org/goals/goal7",  img: "/images/odc/7.png"  },
+        { n: 8,  title: "Decent Work and Growth",      link: "https://sdgs.un.org/goals/goal8",  img: "/images/odc/8.png"  },
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         { n: 9,  title: "Industry and Innovation",     link: "https://sdgs.un.org/goals/goal9",  img: "/images/odc/9.png"  },
         { n: 10, title: "Reduced Inequalities",        link: "https://sdgs.un.org/goals/goal10", img: "/images/odc/10.png" },
         { n: 11, title: "Sustainable Cities",          link: "https://sdgs.un.org/goals/goal11", img: "/images/odc/11.png" },
@@ -1042,7 +1550,11 @@ arpillas: {
         { n: 14, title: "Life Below Water",            link: "https://sdgs.un.org/goals/goal14", img: "/images/odc/14.png" },
         { n: 15, title: "Life on Land",                link: "https://sdgs.un.org/goals/goal15", img: "/images/odc/15.png" },
         { n: 16, title: "Peace and Justice",           link: "https://sdgs.un.org/goals/goal16", img: "/images/odc/16.png" },
+<<<<<<< HEAD
         { n: 17, title: "Partnerships for the Goals", link: "https://sdgs.un.org/goals/goal17", img: "/images/odc/17.png" },
+=======
+        { n: 17, title: "Partnerships for the Goals",  link: "https://sdgs.un.org/goals/goal17", img: "/images/odc/17.png" },
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       ]
     },
 
@@ -1066,7 +1578,11 @@ arpillas: {
         {
           label: "PILLAR 03",
           title: "SOCIAL EARTH",
+<<<<<<< HEAD
           desc:  "Comprehensive commitment to clients, employees and communities, generating positive social impact and real opportunities.",
+=======
+          desc:  "A comprehensive commitment to clients, employees, and communities, generating positive social impact and real opportunities.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
           img:   "/images/impacto/social.webp"
         }
       ]
@@ -1075,6 +1591,7 @@ arpillas: {
     oceanos: {
       hero_title:           "Committed to a cleaner",
       hero_title_highlight: "future for our oceans",
+<<<<<<< HEAD
       hero_video:           "/videos/waves.mp4",
       intro: "At Grupo Ortiz, we believe in a world where the oceans shine again. By supporting global initiatives like The Ocean Cleanup and the Tom Ford Plastic Innovation Prize powered by Lonely Whale, we work to reduce plastic in our seas. Every purchase you make with us is a step toward a cleaner planet and a sustainable future for all. Together we save the oceans!",
       features: [
@@ -1082,11 +1599,23 @@ arpillas: {
         { title: "We promote sustainable innovation", desc: "Through programs like the Tom Ford Plastic Innovation Prize."                      },
         { title: "We encourage responsible products", desc: "that reduce environmental impact on the oceans."                                   },
         { title: "We inspire collective action",      desc: "inviting clients and partners to be part of the change."                           }
+=======
+      intro: "At Grupo Ortiz, we believe in a world where the oceans shine again. By supporting global initiatives like The Ocean Cleanup and the Tom Ford Plastic Innovation Prize powered by Lonely Whale, we work to reduce plastic in our seas. Every purchase you make with us is a step toward a cleaner planet and a sustainable future for all. Together we save the oceans!",
+      features: [
+        { title: "We support global cleanup",          desc: "Collaborating with initiatives like The Ocean Cleanup."                              },
+        { title: "We promote sustainable innovation",  desc: "Through programs like the Tom Ford Plastic Innovation Prize."                        },
+        { title: "We encourage responsible products",  desc: "that reduce environmental impact on the oceans."                                     },
+        { title: "We inspire collective action",       desc: "inviting clients and partners to be part of the change."                             }
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       ],
       partners: [
         {
           title:  "Tom Ford Innovation",
+<<<<<<< HEAD
           desc:   "This global initiative seeks to revolutionize the plastics industry by rewarding and promoting innovative solutions that replace single-use plastics. Its focus is on sustainable and scalable alternatives that reduce environmental impact, protect the oceans and drive a shift toward more responsible materials for the planet.",
+=======
+          desc:   "This global initiative seeks to revolutionize the plastics industry by rewarding and promoting innovative solutions that replace single-use plastics. Its focus is on sustainable and scalable alternatives that reduce environmental impact, protect the oceans, and drive a shift toward more responsible materials for the planet.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
           btn:    "LEARN MORE",
           link:   "https://unwrapthefuture.org/",
           video:  "/videos/impacto/oceancleanup.mp4",
@@ -1094,7 +1623,11 @@ arpillas: {
         },
         {
           title:  "Ocean Cleanup",
+<<<<<<< HEAD
           desc:   "Dedicated to cleaning the world's oceans, this organization develops advanced technology to remove accumulated plastics from the seas and prevent new plastic from entering through rivers, the main source of pollution. Its mission is to restore the health of marine ecosystems, protecting biodiversity and ensuring a clean future for coming generations.",
+=======
+          desc:   "Dedicated to cleaning the world's oceans, this organization develops advanced technology to remove plastics accumulated in the seas and prevent their arrival by intervening in rivers, the main sources of pollution. Its mission is to restore the health of marine ecosystems, protecting biodiversity and ensuring a clean future for generations to come.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
           btn:    "LEARN MORE",
           link:   "https://theoceancleanup.com/",
           video:  "/videos/impacto/tomford.mp4",
@@ -1104,9 +1637,15 @@ arpillas: {
     },
 
     stats: {
+<<<<<<< HEAD
       recycled: "Tonnes Recycled",
       female:   "% Female Workforce",
       families: "Families Supported"
+=======
+      recycled: "Tons Recycled",
+      female:   "% Female Workforce",
+      families: "Families Benefited"
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
     },
 
     timeline: {
@@ -1114,24 +1653,41 @@ arpillas: {
       subtitle: "Lasting positive impact",
       items: [
         {
+<<<<<<< HEAD
           num: "01", title: "HOPE HOME",
+=======
+          num: "01", title: "HOUSE OF HOPE",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
           desc:       "Support for Casa Hogar in Tacámbaro, Michoacán. Every child deserves a home full of love.",
           desc_short: "Support for Casa Hogar in Tacámbaro, Michoacán.",
           img:        "/images/impacto/hogar.mp4",
           isVideo:    true,
+<<<<<<< HEAD
           poster:     "/images/impacto/hogar.mp4"
         },
         {
           num: "02", title: "GO PANTRY",
           desc:       "United for the community. Delivering food baskets with love.",
           desc_short: "Delivering food baskets with love to the community.",
+=======
+          poster:     "/images/impacto/hogar.webp"
+        },
+        {
+          num: "02", title: "GO PANTRY",
+          desc:       "United for the community. Delivering pantry baskets with love.",
+          desc_short: "Delivering pantry baskets with love to the community.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
           img:        "/images/impacto/despensas.webp",
           isVideo:    false
         },
         {
           num: "03", title: "ZERO FOOTPRINT",
           desc:       "Zero-waste policy. Turning waste into opportunities.",
+<<<<<<< HEAD
           desc_short: "Zero-waste policy. Turning waste into opportunities.",
+=======
+          desc_short: "Zero-waste policy. Transforming waste.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
           img:        "/images/impacto/composta.webp",
           isVideo:    false
         },
@@ -1143,9 +1699,15 @@ arpillas: {
           isVideo:    false
         },
         {
+<<<<<<< HEAD
           num: "05", title: "GO SHINE",
           desc:       "Performance gifts for the GO team. Recognizing effort.",
           desc_short: "Recognition of the GO team for their performance.",
+=======
+          num: "05", title: "SHINE GO",
+          desc:       "Performance gifts for the GO team. Recognizing effort.",
+          desc_short: "Recognition for the GO team for their performance.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
           img:        "/images/impacto/woman.webp",
           isVideo:    false
         },
@@ -1162,7 +1724,11 @@ arpillas: {
     cta: {
       title:        "Together",
       title_orange: "We Transform",
+<<<<<<< HEAD
       desc:         "We are the strategic partner your company needs to grow with technology, experience and results.",
+=======
+      desc:         "We are the strategic partner your company needs to grow with technology, experience, and results.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       contact:      "Contact Us",
       products:     "View Products"
     }
@@ -1172,20 +1738,35 @@ arpillas: {
   // PAGE: HOME (Index)
   // =================================================
   home: {
+<<<<<<< HEAD
     meta_title: "Grupo Ortiz | Polymer and Packaging Manufacturer in Mexico",
     meta_description: "Over 65 years manufacturing stretch film, sacks, ropes, raffia, mesh bags and flexible packaging. Leader in plastic polymers in Mexico and Latin America.",
+=======
+    meta_title: "Home | Grupo Ortiz",
+
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
     hero: {
       eyebrow:      "Since 1959",
       title_top:    "WE ARE THE LEADING",
       title_bot:    "MANUFACTURER IN LATIN AMERICA",
+<<<<<<< HEAD
       video: "home_zv3jjz",
       subtitle:     "More than 65 years manufacturing high-engineering solutions for industries across five continents.",
+=======
+      video:        "background.mp4",
+      subtitle:     "More than 65 years manufacturing high-engineering solutions for industries on five continents.",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       btn_products: "Our Products",
       btn_about:    "Learn More",
       stats: [
         { number: 65,   label: "Years of Experience" },
+<<<<<<< HEAD
         { number: 3000, prefix: "+", label: "Employees"   },
         { number: 5,    prefix: "",  label: "Continents"  }
+=======
+        { number: 3000, prefix: "+", label: "Team Members"   },
+        { number: 5,    prefix: "",  label: "Continents"     }
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       ]
     },
 
@@ -1195,6 +1776,7 @@ arpillas: {
       title_em:  "specialization",
       link_text: "View products",
       items: [
+<<<<<<< HEAD
         { title: "Mesh Bag",          tag: "Division 01", description: "Polypropylene raffia mesh bags in flat and circular weave. Ventilated design ideal for fruits, vegetables and agricultural products.",                              img: "/images/divisiones/arpilla.webp",        color: "#2d8a4e", slug: "arpillas",           soon: false },
         { title: "Rope",              tag: "Division 02", description: "High-tenacity polypropylene ropes for agricultural, industrial and marine use. Great weather resistance with built-in UV filter.",                                  img: "/images/divisiones/cuerdas.webp",        color: "#1a5f8a", slug: "cuerdas",            soon: false },
         { title: "Raffia",            tag: "Division 03", description: "High-performance polypropylene raffia. Very lightweight with high breaking resistance and versatility for agriculture, poultry and horticulture.",                 img: "/images/divisiones/rafia.webp",          color: "#8a6d2d", slug: "rafias",             soon: false },
@@ -1203,11 +1785,54 @@ arpillas: {
         { title: "Stretch Film",      tag: "Division 06", description: "High optical clarity stretch film. Ensures load integrity with cost efficiency. Includes biodegradable option.",                                                   img: "/images/divisiones/film-estirable.webp", color: "#2c5f8a", slug: "stretch-film",       soon: false },
         { title: "Edge Protector",    tag: "Division 07", description: "Kraft cardboard edge protectors for edge protection during storage and transport. Uniform pressure distribution and maximum load stability.",                     img: "/images/divisiones/esquineros.webp",     color: "#7b3fa0", slug: "esquineros",         soon: false },
         { title: "Disposable",        tag: "Division 10", description: "Polypropylene disposable products for industrial, food and hospital use. Hygienic, economical and high-resistance solutions.",                                    img: "/images/divisiones/desechables.webp",    color: "#e05500", slug: "desechables",        soon: true  }
+=======
+        {
+          title: "Mesh Bag",         tag: "Division 01",
+          description: "Polypropylene raffia mesh bags in flat and circular weave. Ventilated design ideal for fruits, vegetables, and agricultural products.",
+          img: "/images/divisiones/arpilla.webp",           color: "#2d8a4e",  slug: "arpillas",           soon: false
+        },
+        {
+          title: "Rope",             tag: "Division 02",
+          description: "High-tenacity polypropylene ropes for agricultural, industrial, and marine use. High weather resistance with built-in UV filter.",
+          img: "/images/divisiones/cuerdas.webp",           color: "#1a5f8a",  slug: "cuerdas",            soon: false
+        },
+        {
+          title: "Raffia",           tag: "Division 03",
+          description: "High-performance polypropylene raffia. Very lightweight, high breaking strength, and versatile for agriculture, poultry farming, and horticulture.",
+          img: "/images/divisiones/rafia.webp",             color: "#8a6d2d",  slug: "rafias",             soon: false
+        },
+        {
+          title: "Flexible Packaging", tag: "Division 04",
+          description: "High-barrier films and specialized lamination. Optimal protection for food and industrial products with cutting-edge technology.",
+          img: "/images/divisiones/bolsa.webp",             color: "#0d7377",  slug: "empaques-flexibles", soon: false
+        },
+        {
+          title: "Woven Bag",        tag: "Division 05",
+          description: "Premium quality raffia bags. Robust packaging solution for food, chemicals, fertilizers, and bulk products.",
+          img: "/images/divisiones/sacos.webp",             color: "#3a7d44",  slug: "sacos",              soon: false
+        },
+        {
+          title: "Stretch Film",     tag: "Division 06",
+          description: "High optical clarity stretch film. Ensures load integrity with cost efficiency. Includes a biodegradable option.",
+          img: "/images/divisiones/film-estirable.webp",    color: "#2c5f8a",  slug: "stretch-film",       soon: false
+        },
+        {
+          title: "Corner Protector", tag: "Division 07",
+          description: "Kraft cardboard corner protectors for edge protection during storage and transport. Even pressure distribution and maximum load stability.",
+          img: "/images/divisiones/esquineros.webp",        color: "#7b3fa0",  slug: "esquineros",         soon: false
+        },
+        {
+          title: "Disposables",      tag: "Division 10",
+          description: "Polypropylene disposable products for industrial, food, and hospital use. Hygienic, economical, and highly resistant solutions.",
+          img: "/images/divisiones/desechables.webp",       color: "#e05500",  slug: "desechables",        soon: true
+        }
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       ]
     },
 
     porque: {
       tag:           "Why choose us",
+<<<<<<< HEAD
       title:         "Over 65 years",
       title_em:      "of leadership",
       body:          "We are a benchmark in the plastics polymer industry in Mexico and Latin America, with certified processes and global response capacity.",
@@ -1220,6 +1845,20 @@ arpillas: {
       features: [
         { title: "Certified Quality",     description: "Products that meet the highest international manufacturing standards."         },
         { title: "Constant Innovation",   description: "Permanent investment in R&D to maintain the sector's technological leadership." },
+=======
+      title:         "More than 65 years",
+      title_em:      "of leadership",
+      body:          "We are a benchmark in the plastics polymer industry in Mexico and Latin America, with certified processes and global response capacity.",
+      btn:           "Our History",
+      badge1_label:  "Business Units",
+      badge1_number: 10,
+      badge2_label:  "Divisions",
+      badge2_number: 6,
+      img:           "/images/planta-produccion.webp",
+      features: [
+        { title: "Certified Quality",     description: "Products that meet the highest international manufacturing standards."          },
+        { title: "Constant Innovation",   description: "Ongoing investment in R&D to maintain technological leadership in the sector." },
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
         { title: "Global Reach",          description: "Active presence on 5 continents with an efficient distribution network."       }
       ]
     },
@@ -1229,10 +1868,17 @@ arpillas: {
       title:    "Our",
       title_em: "Certifications",
       items: [
+<<<<<<< HEAD
         { code: "Kosher Pareve",     name: "KMD Mexico",     img: "/images/certificaciones/KOSHER.jpeg"   },
         { code: "FSSC 22000",        name: "LRQA Certified", img: "/images/certificaciones/LRQA.png"      },
         { code: "AIB International", name: "Since 1919",     img: "/images/certificaciones/AIB.png"       },
         { code: "ISO 9001",          name: "Bureau Veritas", img: "/images/certificaciones/CERTIFIED.png" }
+=======
+        { code: "Kosher Pareve", name: "KMD México",     img: "/images/certificaciones/KOSHER.jpeg"   },
+        { code: "FSSC 22000",    name: "LRQA Certified", img: "/images/certificaciones/LRQA.png"      },
+        { code: "AIB International", name: "Since 1919", img: "/images/certificaciones/AIB.png"       },
+        { code: "ISO 9001",      name: "Bureau Veritas", img: "/images/certificaciones/CERTIFIED.png" }
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       ]
     },
 
@@ -1240,12 +1886,20 @@ arpillas: {
       card1: {
         eyebrow: "Our Approach",
         title:   "Innovation",
+<<<<<<< HEAD
         text:    "We invest in R&D to deliver products that exceed the expectations of the global market with cutting-edge technology."
+=======
+        text:    "We invest in R&D to deliver products that exceed global market expectations with cutting-edge technology."
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       },
       card2: {
         eyebrow: "Our Commitment",
         title:   "Sustainability",
+<<<<<<< HEAD
         text:    "Environmentally responsible processes, active recycling programs and carbon footprint reduction throughout the entire supply chain."
+=======
+        text:    "Environmentally responsible processes, active recycling programs, and carbon footprint reduction throughout the entire supply chain."
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       }
     },
 
@@ -1253,6 +1907,7 @@ arpillas: {
       tag:      "Global Presence",
       title:    "We export to the",
       title_em: "world",
+<<<<<<< HEAD
       desc:     "Our products reach clients in more than 30 countries, consolidating our position as leaders in plastic polymers.",
       video: "camion_n1nitn",
       stats: [
@@ -1260,6 +1915,15 @@ arpillas: {
         { number: 30,   prefix: "+", label: "Countries"  },
         { number: 3000, prefix: "+", label: "People"     },
         { number: 5,    prefix: "",  label: "Continents" }
+=======
+      desc:     "Our products reach customers in more than 30 countries, consolidating our position as leaders in plastic polymers.",
+      video:    "/camion.mp4",
+      stats: [
+        { number: 65,   label: "Years"       },
+        { number: 30,   prefix: "+", label: "Countries"   },
+        { number: 3000, prefix: "+", label: "People"      },
+        { number: 5,    prefix: "",  label: "Continents"  }
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       ]
     },
 

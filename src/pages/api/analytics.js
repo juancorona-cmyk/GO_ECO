@@ -1,6 +1,10 @@
 // src/pages/api/analytics.js
+<<<<<<< HEAD
 import { logInteraction, readAllData, resetData, saveLead, readLeads, resetLeads, saveRecruitmentLead } from '../../lib/analytics-db';
 import { notifyNewDistribuidor, notifyNewVacante } from '../../lib/notify';
+=======
+import { logInteraction, readAllData, resetData, saveLead, readLeads, resetLeads } from '../../lib/analytics-db';
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
 
 export const prerender = false;
 
@@ -69,7 +73,11 @@ function filterByDateRange(data, from, to) {
 // ── POST ──────────────────────────────────────────────────────────────────────
 export async function POST({ request }) {
   try {
+<<<<<<< HEAD
     const body            = await request.json();
+=======
+    const body           = await request.json();
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
     const { action = '' } = body;
 
     // ── GET analytics con filtro opcional ────────────────────────────────────
@@ -123,6 +131,7 @@ export async function POST({ request }) {
       }
 
       await saveLead({ nombre, empresa, whatsapp, email, productos });
+<<<<<<< HEAD
 
       console.log('📲 Enviando notificación distribuidor para:', nombre);
       await notifyNewDistribuidor({ nombre, empresa, whatsapp, productos });
@@ -153,6 +162,8 @@ export async function POST({ request }) {
       await notifyNewVacante({ nombre, puesto, whatsapp, email, mensaje });
       console.log('✅ Notificación vacante enviada');
 
+=======
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
       return json({ ok: true });
     }
 
@@ -162,7 +173,11 @@ export async function POST({ request }) {
       return json({ ok: true, leads });
     }
 
+<<<<<<< HEAD
     // ── RESET leads de distribuidores ─────────────────────────────────────────
+=======
+    // ── RESET leads ───────────────────────────────────────────────────────────
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
     if (action === 'resetLeads') {
       await resetLeads();
       return json({ ok: true });

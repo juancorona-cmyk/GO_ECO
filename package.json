@@ -3,7 +3,11 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
+<<<<<<< HEAD
     "dev": "astro dev --host",
+=======
+    "dev": "astro dev",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
@@ -11,10 +15,18 @@
   },
   "dependencies": {
     "@astrojs/mdx": "^4.3.12",
+<<<<<<< HEAD
     "@astrojs/react": "^4.4.2",
     "@astrojs/rss": "^4.0.14",
     "@astrojs/sitemap": "^3.6.0",
     "@astrojs/vercel": "^9.0.4",
+=======
+    "@astrojs/node": "^9.5.1",
+    "@astrojs/react": "^4.4.2",
+    "@astrojs/rss": "^4.0.14",
+    "@astrojs/sitemap": "^3.6.0",
+    "@getbrevo/brevo": "^5.0.3",
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
     "@google/generative-ai": "^0.24.1",
     "@gsap/react": "^2.1.2",
     "@libsql/client": "^0.17.0",
@@ -24,6 +36,7 @@
     "@types/react-dom": "^19.2.3",
     "aos": "^2.3.4",
     "astro": "^5.16.4",
+<<<<<<< HEAD
     "astro-cloudinary": "^1.3.5",
     "cesium": "^1.136.0",
     "google-tts-api": "^2.0.2",
@@ -40,11 +53,37 @@
     "sharp": "^0.34.3",
     "three": "^0.182.0",
     "vanilla-tilt": "^1.8.1"
+=======
+    "bcryptjs": "^3.0.3",
+    "cesium": "^1.136.0",
+    "country-state-city": "^3.2.1",
+    "crypto": "^1.0.1",
+    "dotenv": "^17.3.1",
+    "google-tts-api": "^2.0.2",
+    "gsap": "^3.14.2",
+    "lucide-react": "^0.563.0",
+    "motion": "^12.29.2",
+    "msedge-tts": "^2.0.3",
+    "nodemailer": "^6.10.1",
+    "openai": "^6.16.0",
+    "pdfkit": "^0.18.0",
+    "puppeteer": "^24.40.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-markdown": "^10.1.0",
+    "sharp": "^0.34.5",
+    "stripe": "^20.4.1",
+    "three": "^0.182.0"
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   },
   "devDependencies": {
     "@types/cesium": "^1.67.14",
     "@types/three": "^0.181.0",
     "@vite-pwa/astro": "^1.2.0",
+<<<<<<< HEAD
     "@vitejs/plugin-basic-ssl": "^2.2.0"
+=======
+    "@vitejs/plugin-basic-ssl": "^2.1.3"
+>>>>>>> 60fbf85cc13a520b07e5c4b095387f3f26b713dc
   }
 }
